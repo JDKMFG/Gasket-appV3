@@ -98,7 +98,7 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
 
   <div class="jdk-panel" style="padding: 14px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;">
     <div class="jdk-h" style="font-size: 13px; font-weight: bold; margin-bottom: 6px;">Start from a photo (optional)</div>
-    <div style="font-size: 12px; color: #555; line-height: 1.5; margin-bottom: 8px;">Lay the gasket flat on a plain, contrasting surface (white paper works well) with a coin next to it. Take the picture from straight above. Then tap the left and right edges of the coin so we know the scale.</div>
+    <div style="font-size: 12px; color: #555; line-height: 1.5; margin-bottom: 8px;">Lay the gasket flat on a plain, contrasting surface (white paper works well) with a coin next to it, and take the picture from straight above. Then: <b>1.</b> tap the two opposite edges of the coin (you can drag them to fine-tune), <b>2.</b> tap the gasket and we outline it by color. Everything happens right on your photo below.</div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
       <button class="jdk-btn-o" type="button" id="gd-cam" style="padding: 11px 16px; background: #F28C28; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold;">Take a photo</button>
       <span style="font-size: 12px; color: #777;">or choose one:</span>
@@ -109,16 +109,12 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
       <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
         <label style="flex: 1 1 180px; font-size: 12px; font-weight: bold;">The coin in the photo
           <select id="gd-coin" style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff;"><option value="24.26">US quarter (0.955 in)</option><option value="19.05">US penny (0.750 in)</option><option value="21.21">US nickel (0.835 in)</option><option value="17.91">US dime (0.705 in)</option><option value="30.61">US half dollar (1.205 in)</option><option value="26.49">US dollar coin (1.043 in)</option></select></label>
-        <label style="flex: 1 1 160px; font-size: 12px; font-weight: bold;">Edge sensitivity: <span id="gd-sens-out">45</span>
-          <input type="range" id="gd-sens" min="12" max="140" value="45" style="width: 100%; margin-top: 8px;"></label>
+        <label style="flex: 1 1 160px; font-size: 12px; font-weight: bold;">Color match: <span id="gd-sens-out">40</span>
+          <input type="range" id="gd-sens" min="8" max="110" value="40" style="width: 100%; margin-top: 8px;"></label>
         <label style="flex: 1 1 160px; font-size: 12px; font-weight: bold;">Outline detail: <span id="gd-detail-out">medium</span>
           <input type="range" id="gd-detail" min="1" max="5" value="3" style="width: 100%; margin-top: 8px;"></label>
       </div>
-      <div id="gd-pstep" style="margin: 10px 0 6px; font-size: 12px; font-weight: bold; color: #1d5fa8;"></div>
-      <div class="jdk-panel" style="position: relative; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; background: #f3f6fa;"><canvas id="gd-pcv" style="width: 100%; display: block; cursor: crosshair;"></canvas></div>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center;">
-        <button class="jdk-btn-g" type="button" id="gd-repick" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Tap the coin again</button>
-        <button class="jdk-btn-n" type="button" id="gd-use" style="padding: 9px 16px; background: #0F2A43; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">Use this outline</button>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center;">
         <button class="jdk-btn-g" type="button" id="gd-nophoto" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Remove the photo</button>
         <span id="gd-pnote" style="font-size: 12px; color: #555;"></span>
       </div>
@@ -126,28 +122,35 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
   </div>
 
   <div class="jdk-panel" style="margin-top: 14px; padding: 14px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;">
-    <div class="jdk-h" style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Draw your gasket</div>
+    <div class="jdk-h" style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Your gasket</div>
     <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
       <label style="flex: 0 1 130px; font-size: 12px; font-weight: bold;">Measure in
         <select id="gd-units" style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff;"><option value="in">Inches</option><option value="mm">Millimeters</option></select></label>
       <label style="flex: 0 1 150px; font-size: 12px; font-weight: bold;">Snap to
         <select id="gd-snap" style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff;"></select></label>
       <label style="font-size: 13px; padding-bottom: 8px;"><input type="checkbox" id="gd-snappts" checked> Snap to corners and centers</label>
-      <label id="gd-underwrap" style="font-size: 13px; padding-bottom: 8px; display: none;"><input type="checkbox" id="gd-under" checked> Show the photo behind</label>
+      <label id="gd-underwrap" style="font-size: 13px; padding-bottom: 8px; display: none;"><input type="checkbox" id="gd-under" checked> Show the photo</label>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px;">
-      <button type="button" class="gd-tool gd-on jdk-btn-g" data-tool="select" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Select and move</button>
-      <button type="button" class="gd-tool jdk-btn-g" data-tool="line" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Lines</button>
-      <button type="button" class="gd-tool jdk-btn-g" data-tool="circle" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Circle</button>
-      <button type="button" class="gd-tool jdk-btn-g" data-tool="rect" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Rectangle</button>
-      <button type="button" class="gd-tool jdk-btn-g" data-tool="slot" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Slot</button>
-      <span style="flex: 1 1 10px;"></span>
-      <button class="jdk-btn-g" type="button" id="gd-undo" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Undo</button>
-      <button class="jdk-btn-g" type="button" id="gd-redo" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Redo</button>
-      <button class="jdk-btn-g" type="button" id="gd-fit" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Fit to screen</button>
+    <div id="gd-hint" style="font-size: 12px; color: #1d5fa8; min-height: 18px; margin: 10px 0 6px; font-weight: bold;"></div>
+    <div style="display: flex; gap: 8px; align-items: stretch;">
+      <div id="gd-side" style="flex: 0 0 62px; display: flex; flex-direction: column; gap: 6px;">
+        <div id="gd-photoside" style="display: none; flex-direction: column; gap: 6px; padding-bottom: 6px; border-bottom: 2px solid #e3e9f0;">
+          <button type="button" class="gd-tool jdk-btn-g" data-tool="coin" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#9678;</span>Coin</button>
+          <button type="button" class="gd-tool jdk-btn-g" data-tool="tap" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#9758;</span>Tap gasket</button>
+        </div>
+        <button type="button" class="gd-tool gd-on jdk-btn-g" data-tool="select" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#8689;</span>Select</button>
+        <button type="button" class="gd-tool jdk-btn-g" data-tool="line" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#9585;</span>Lines</button>
+        <button type="button" class="gd-tool jdk-btn-g" data-tool="circle" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#9711;</span>Circle</button>
+        <button type="button" class="gd-tool jdk-btn-g" data-tool="rect" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#9645;</span>Rect</button>
+        <button type="button" class="gd-tool jdk-btn-g" data-tool="slot" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#11053;</span>Slot</button>
+        <div style="border-top: 2px solid #e3e9f0; padding-top: 6px; display: flex; flex-direction: column; gap: 6px;">
+          <button class="jdk-btn-g" type="button" id="gd-undo" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#8630;</span>Undo</button>
+          <button class="jdk-btn-g" type="button" id="gd-redo" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#8631;</span>Redo</button>
+          <button class="jdk-btn-g" type="button" id="gd-fit" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; padding: 7px 2px; font-size: 11px; line-height: 1.15; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 8px; cursor: pointer;"><span style="font-size: 18px; line-height: 1;">&#10530;</span>Fit</button>
+        </div>
+      </div>
+      <div style="flex: 1 1 auto; min-width: 0; border: 1px solid #cfd8e3; border-radius: 8px; overflow: hidden; background: #fff;"><canvas id="gd-cv" tabindex="0" style="width: 100%; height: 64vh; min-height: 280px; display: block; cursor: default; touch-action: none; outline: none;"></canvas></div>
     </div>
-    <div id="gd-hint" style="font-size: 12px; color: #1d5fa8; min-height: 18px; margin-bottom: 6px;"></div>
-    <div style="border: 1px solid #cfd8e3; border-radius: 8px; overflow: hidden; background: #fff;"><canvas id="gd-cv" tabindex="0" style="width: 100%; height: 58vh; min-height: 320px; display: block; cursor: default; touch-action: none; outline: none;"></canvas></div>
     <div id="gd-linebar" style="display: none; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; padding: 10px; background: #f3f9ff; border: 1px solid #cfe2f6; border-radius: 8px;">
       <div style="font-size: 12px; font-weight: bold; flex: 1 1 100%;">Next line: type an exact length and angle, or just tap on the drawing</div>
       <label style="flex: 1 1 110px; font-size: 12px; font-weight: bold;">Length <span id="gd-lu"></span><input type="number" id="gd-len" min="0" step="any" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box;"></label>
@@ -156,11 +159,22 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
       <button class="jdk-btn-g" type="button" id="gd-finish" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Finish</button>
       <button class="jdk-btn-g" type="button" id="gd-closeshape" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Close the shape</button>
     </div>
-    <div style="margin-top: 6px; font-size: 11px; color: #888; line-height: 1.5;">Scroll to zoom. Drag the empty background to move around, and pinch with two fingers to zoom. Lines: tap to place points, then Finish to stop, hold Shift for straight and 45&deg; lines. Tap your first point again to close the shape. Delete removes the selected shape.</div>
+    <div style="margin-top: 6px; font-size: 11px; color: #888; line-height: 1.5;">Drag the empty background to move around and pinch with two fingers to zoom. Lines: tap to place points, then Finish to stop; tap your first point again to close the shape. Select a shape to type exact measurements below.</div>
     <div class="jdk-warn" id="gd-warn" style="display: none; margin-top: 10px; padding: 8px 10px; background: #fff4e5; border: 1px solid #f0c987; border-radius: 4px; font-size: 12px; color: #7a4b00; line-height: 1.5;"></div>
     <div id="gd-props" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee;"></div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
       <button class="jdk-btn-g" type="button" id="gd-clear" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Start over</button>
+    </div>
+  </div>
+
+  <div id="gd-confirmbox" style="margin-top: 14px; padding: 14px; background: #fff; border: 2px solid #0F2A43; border-radius: 8px;">
+    <div style="font-size: 14px; font-weight: bold; color: #0F2A43; margin-bottom: 4px;">Confirm your gasket</div>
+    <div style="font-size: 12px; color: #555; line-height: 1.5; margin-bottom: 8px;">This is the gasket exactly as drawn. Measure the outside edge of your real gasket with a ruler or caliper and compare it with the size below.</div>
+    <div id="gd-cempty" style="font-size: 12px; color: #888;">Your outline will show here once you have drawn or traced a closed shape.</div>
+    <div id="gd-cwrap" style="display: none;">
+      <div style="background: #f7f9fb; border: 1px solid #dfe6ee; border-radius: 8px; padding: 6px; text-align: center;"><canvas id="gd-ccv" style="max-width: 100%; display: block; margin: 0 auto;"></canvas></div>
+      <div id="gd-clist" style="margin-top: 10px; font-size: 13px;"></div>
+      <label style="display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 10px; background: #eef6ee; border: 1px solid #b7d8b7; border-radius: 8px; font-size: 13px; line-height: 1.4;"><input type="checkbox" id="gd-ok" style="margin-top: 3px; flex: 0 0 auto;"> <span><b>These measurements are right.</b> The outside size matches my gasket and the holes are where they should be.</span></label>
     </div>
   </div>
 
@@ -540,7 +554,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
   }
 
   // ----- pricing: the same as the Custom Gasket quote -----
-  var MATERIALS = [{ name: 'Neoprene 1/32"', rate: 0.162, thk: 1 / 32 }, { name: 'Neoprene 1/16"', rate: 0.225, thk: 1 / 16 }, { name: 'EPDM 1/32"', rate: 0.18, thk: 1 / 32 }, { name: 'EPDM 1/16"', rate: 0.261, thk: 1 / 16 }, { name: 'Nitrile 1/32"', rate: 0.207, thk: 1 / 32 }, { name: 'Nitrile 1/16"', rate: 0.288, thk: 1 / 16 }];   // rate = dollars per square inch of the gasket's outside area
+  var MATERIALS = [{ name: 'Neoprene 1/32"', rate: 0.162, thk: 1 / 32 }, { name: 'Neoprene 1 mm', rate: 0.178, thk: 1 / 25.4 }, { name: 'Neoprene 1/16"', rate: 0.225, thk: 1 / 16 }, { name: 'EPDM 1/32"', rate: 0.18, thk: 1 / 32 }, { name: 'EPDM 1 mm', rate: 0.2, thk: 1 / 25.4 }, { name: 'EPDM 1/16"', rate: 0.261, thk: 1 / 16 }, { name: 'Nitrile 1/32"', rate: 0.207, thk: 1 / 32 }, { name: 'Nitrile 1 mm', rate: 0.227, thk: 1 / 25.4 }, { name: 'Nitrile 1/16"', rate: 0.288, thk: 1 / 16 }];   // rate = dollars per square inch of the gasket's outside area
   var SETUP_FEE = 5.00, MIN_PRICE = 5.00, SHIPPING = 8.56, FREE_SHIPPING_OVER = 50;
   var QTY_BREAKS = [{ min: 1, mult: 1.00 }, { min: 10, mult: 0.90 }, { min: 50, mult: 0.80 }, { min: 100, mult: 0.70 }, { min: 250, mult: 0.65 }, { min: 500, mult: 0.60 }, { min: 1000, mult: 0.55 }];
   var MM2_PER_IN2 = 645.16, selMat = 0;
@@ -597,10 +611,10 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
   function w2s(x, y) { return [x * V.s + V.ox, y * V.s + V.oy]; }
   function s2w(x, y) { return [(x - V.ox) / V.s, (y - V.oy) / V.s]; }
   function fit() {
-    var r = cv.getBoundingClientRect(), b = allBox();
+    var r = cv.getBoundingClientRect(), b = underOn() ? [0, 0, under.img.width * under.sc, under.img.height * under.sc] : allBox();
     if (!b || b[2] - b[0] < 1e-6) { V.s = 4; V.ox = 30; V.oy = 30; draw(); return; }
-    var w = Math.max(b[2] - b[0], 1), h = Math.max(b[3] - b[1], 1), s = Math.min((r.width - 80) / w, (r.height - 80) / h);
-    V.s = Math.max(0.2, Math.min(s, 200)); V.ox = (r.width - w * V.s) / 2 - b[0] * V.s; V.oy = (r.height - h * V.s) / 2 - b[1] * V.s; draw();
+    var w = Math.max(b[2] - b[0], 1), h = Math.max(b[3] - b[1], 1), mgn = underOn() ? 14 : 80, s = Math.min((r.width - mgn) / w, (r.height - mgn) / h);
+    V.s = Math.max(0.05, Math.min(s, 400)); V.ox = (r.width - w * V.s) / 2 - b[0] * V.s; V.oy = (r.height - h * V.s) / 2 - b[1] * V.s; draw();
   }
   $('fit').addEventListener('click', fit);
 
@@ -628,15 +642,21 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = Math.max(100, r.width), H = Math.max(100, r.height);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-    if (under && $('under').checked) { var o = w2s(under.ox, under.oy); ctx.globalAlpha = 0.5; ctx.drawImage(under.img, o[0], o[1], under.img.width * under.sc * V.s, under.img.height * under.sc * V.s); ctx.globalAlpha = 1; }
+    var uo = underOn(); if (uo) { var o = w2s(under.ox, under.oy); ctx.drawImage(under.img, o[0], o[1], under.img.width * under.sc * V.s, under.img.height * under.sc * V.s); }
     var g = step() || (unit() === 'in' ? MM / 4 : 5), gg = g; while (gg * V.s < 12) gg *= 2;
     var wx0 = s2w(0, 0), wx1 = s2w(W, H), k;
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(43,120,201,0.12)'; ctx.beginPath();
+    ctx.lineWidth = 1; ctx.strokeStyle = uo ? 'rgba(255,255,255,0.55)' : 'rgba(43,120,201,0.12)'; ctx.beginPath();
     for (k = Math.ceil(wx0[0] / gg); k * gg <= wx1[0]; k++) { var xs = Math.round(k * gg * V.s + V.ox) + 0.5; ctx.moveTo(xs, 0); ctx.lineTo(xs, H); }
     for (k = Math.ceil(wx0[1] / gg); k * gg <= wx1[1]; k++) { var ys = Math.round(k * gg * V.s + V.oy) + 0.5; ctx.moveTo(0, ys); ctx.lineTo(W, ys); }
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(15,42,67,0.35)'; ctx.beginPath(); var z = w2s(0, 0); ctx.moveTo(Math.round(z[0]) + 0.5, 0); ctx.lineTo(Math.round(z[0]) + 0.5, H); ctx.moveTo(0, Math.round(z[1]) + 0.5); ctx.lineTo(W, Math.round(z[1]) + 0.5); ctx.stroke();
-    shapes.forEach(function (s, i) { ctx.beginPath(); pathOf(ctx, s); ctx.lineWidth = i === sel ? 2.6 : 2; ctx.strokeStyle = i === sel ? '#F28C28' : '#0F2A43'; ctx.lineJoin = 'round'; ctx.stroke(); });
+    ctx.strokeStyle = uo ? 'rgba(0,0,0,0)' : 'rgba(15,42,67,0.35)'; ctx.beginPath(); var z = w2s(0, 0); ctx.moveTo(Math.round(z[0]) + 0.5, 0); ctx.lineTo(Math.round(z[0]) + 0.5, H); ctx.moveTo(0, Math.round(z[1]) + 0.5); ctx.lineTo(W, Math.round(z[1]) + 0.5); ctx.stroke();
+    shapes.forEach(function (s, i) { ctx.beginPath(); pathOf(ctx, s); ctx.lineJoin = 'round'; if (uo) { ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.stroke(); } ctx.lineWidth = i === sel ? 2.6 : 2; ctx.strokeStyle = i === sel ? '#F28C28' : (uo ? '#0b4fd6' : '#0F2A43'); ctx.stroke(); });
+    if (P && under && P.ca) {
+      var A = w2s(P.ca[0] * under.sc, P.ca[1] * under.sc), Bp = P.cb ? w2s(P.cb[0] * under.sc, P.cb[1] * under.sc) : null;
+      if (Bp) { var cx0 = (A[0] + Bp[0]) / 2, cy0 = (A[1] + Bp[1]) / 2, rr0 = Math.hypot(Bp[0] - A[0], Bp[1] - A[1]) / 2; ctx.beginPath(); ctx.arc(cx0, cy0, rr0, 0, 2 * PI); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.stroke(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#F28C28'; ctx.stroke(); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bp[0], Bp[1]); ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]); pill(ctx, cx0, cy0 - rr0 - 16, 'coin ' + (Math.round(coinMM() * 100) / 100) + ' mm', '#c46a0c'); }
+      [A, Bp].forEach(function (q) { if (!q) return; ctx.beginPath(); ctx.arc(q[0], q[1], 9, 0, 2 * PI); ctx.fillStyle = '#F28C28'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); });
+    }
+    if (P && P.tap && under && tool === 'tap') { var tp = w2s(P.tap[0] * under.sc, P.tap[1] * under.sc); ctx.beginPath(); ctx.arc(tp[0], tp[1], 6, 0, 2 * PI); ctx.fillStyle = '#1d9a55'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); }
     if (draft) {
       ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = '#2b78c9'; ctx.lineWidth = 2;
       if (draft.t === 'line') { ctx.beginPath(); var pts = draft.pts.slice(); pts.forEach(function (q, i) { var p = w2s(q[0], q[1]); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); if (hover) { var hp = w2s(hover[0], hover[1]); ctx.lineTo(hp[0], hp[1]); } ctx.stroke(); ctx.setLineDash([]);
@@ -671,11 +691,11 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
   }
 
   // ---------- tools ----------
-  var HINTS = { select: 'Tap a shape to select it. Drag it to move it, or drag the orange squares to reshape it. Type exact numbers in the panel below the drawing.', line: 'Tap to place the start of a line, then tap each corner. Use Finish to stop. Tap the first point to close the shape.', circle: 'Drag from the center of the circle out to its edge.', rect: 'Drag from one corner to the opposite corner.', slot: 'Drag from one corner to the opposite corner of the slot.' };
+  var HINTS = { select: 'Tap a shape to select it. Drag it to move it, or drag the orange squares to reshape it. Type exact numbers in the panel below the drawing.', line: 'Tap to place the start of a line, then tap each corner. Use Finish to stop. Tap the first point to close the shape.', circle: 'Drag from the center of the circle out to its edge.', rect: 'Drag from one corner to the opposite corner.', slot: 'Drag from one corner to the opposite corner of the slot.', coin: '', tap: '' };
   function setTool(t) {
     if (draft && draft.t === 'line') finishLine(false);
     draft = null; tool = t; document.querySelectorAll('#gd-root .gd-tool').forEach(function (b) { b.classList.toggle('gd-on', b.getAttribute('data-tool') === t); });
-    $('hint').textContent = HINTS[t]; cv.style.cursor = t === 'select' ? 'default' : 'crosshair'; $('linebar').style.display = 'none'; draw();
+    $('hint').textContent = photoHint(); cv.style.cursor = t === 'select' ? 'default' : 'crosshair'; $('linebar').style.display = 'none'; draw();
   }
   document.querySelectorAll('#gd-root .gd-tool').forEach(function (b) { b.addEventListener('click', function () { setTool(b.getAttribute('data-tool')); }); });
   function finishLine(close) {
@@ -717,6 +737,11 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     cv.focus(); try { cv.setPointerCapture(e.pointerId); } catch (err) {} var p = pos(e), w; coarse = e.pointerType === 'touch'; ptrs[e.pointerId] = p;
     if (Object.keys(ptrs).length === 2) { startPinch(); draw(); return; } if (pinch) return;
     if (e.button === 1 || e.button === 2 || spaceDown) { drag = { k: 'pan', sx: p[0], sy: p[1], ox: V.ox, oy: V.oy }; return; }
+    if (P && (tool === 'coin' || tool === 'tap')) {
+      var ch = hitCoin(p[0], p[1]);
+      if (ch >= 0) { drag = { k: 'ch', which: ch }; return; }
+      drag = { k: 'tapwait', sx: p[0], sy: p[1], ox: V.ox, oy: V.oy }; return;
+    }
     if (tool === 'select') {
       var h = hitHandle(p[0], p[1]);
       if (h) { drag = { k: 'h', h: h }; return; }
@@ -740,6 +765,8 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     var p = pos(e);
     if (ptrs[e.pointerId]) ptrs[e.pointerId] = p;
     if (pinch) { var ks = Object.keys(ptrs); if (ks.length >= 2) { var a = ptrs[ks[0]], b = ptrs[ks[1]], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; V.s = Math.max(0.2, Math.min(400, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); V.ox = mid[0] - pinch.w[0] * V.s; V.oy = mid[1] - pinch.w[1] * V.s; draw(); } return; }
+    if (drag && drag.k === 'tapwait') { if (Math.hypot(p[0] - drag.sx, p[1] - drag.sy) > 8) drag.k = 'pan'; else return; }
+    if (drag && drag.k === 'ch') { var q0 = photoPt(p); q0 = [Math.max(0, Math.min(P.W - 1, q0[0])), Math.max(0, Math.min(P.H - 1, q0[1]))]; if (drag.which === 0) P.ca = q0; else P.cb = q0; drag.moved = true; if (P.ca && P.cb) { applyCoin(); if (P.tap) schedTrace(); } draw(); return; }
     if (drag && drag.k === 'pan') { V.ox = drag.ox + (p[0] - drag.sx); V.oy = drag.oy + (p[1] - drag.sy); draw(); return; }
     if (drag && drag.k === 'move') { var w = s2w(p[0], p[1]), dx = w[0] - drag.w[0], dy = w[1] - drag.w[1], st = step(), o = drag.orig, s = shapes[sel]; if (st) { var b = bbox(o); dx = Math.round((b[0] + dx) / st) * st - b[0]; dy = Math.round((b[1] + dy) / st) * st - b[1]; }
       if (s.t === 'line') s.pts = o.pts.map(function (q) { return [q[0] + dx, q[1] + dy]; }); else if (s.t === 'circle') { s.cx = o.cx + dx; s.cy = o.cy + dy; } else { s.x = o.x + dx; s.y = o.y + dy; } drag.moved = true; renderProps(true); draw(); return; }
@@ -750,10 +777,12 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     if (drag && drag.k === 'new') { var q2 = snapPt(p[0], p[1], e); if (draft.t === 'circle') draft.d = 2 * Math.hypot(q2[0] - draft.cx, q2[1] - draft.cy); else { draft.x = Math.min(drag.a[0], q2[0]); draft.y = Math.min(drag.a[1], q2[1]); draft.w = Math.abs(q2[0] - drag.a[0]); draft.h = Math.abs(q2[1] - drag.a[1]); } draw(); return; }
     if (tool !== 'select') { var from = draft && draft.t === 'line' && draft.pts.length ? draft.pts[draft.pts.length - 1] : null; hover = snapPt(p[0], p[1], e, from); if (from && !$('len').matches(':focus') && !$('ang').matches(':focus')) { $('ang').value = Math.round(segAng(from, hover) * 10) / 10; } draw(); }
   });
-  function up() {
+  function up(ev) {
     if (!drag) return;
+    if (drag.k === 'tapwait') { var pw = [drag.sx, drag.sy]; drag = null; photoTap(pw); draw(); return; }
+    if (drag.k === 'ch') { if (drag.moved && P && P.tap) { clearTimeout(tTimer); runAuto(true); } drag = null; draw(); return; }
     if (drag.k === 'new' && draft) { var ok = draft.t === 'circle' ? draft.d > 0.2 : (draft.w > 0.2 && draft.h > 0.2); if (ok) { shapes.push(draft); sel = shapes.length - 1; draft = null; commit(); setTool('select'); } else draft = null; }
-    if ((drag.k === 'move' || drag.k === 'h') && drag.moved) commit();
+    if ((drag.k === 'move' || drag.k === 'h') && drag.moved) { if (shapes[sel]) delete shapes[sel].auto; commit(); }
     drag = null; draw();
   }
   function upPtr(e) { delete ptrs[e.pointerId]; if (pinch) { if (Object.keys(ptrs).length < 2) { pinch = null; drag = null; } draw(); return; } up(); }
@@ -821,7 +850,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
       var nb = [a[0] + L * Math.cos(ang * PI / 180), a[1] - L * Math.sin(ang * PI / 180)], dx = nb[0] - b[0], dy = nb[1] - b[1];
       if (j === 0) { s.pts[0] = nb; } else { var q; for (q = j; q < n; q++) { s.pts[q] = [s.pts[q][0] + dx, s.pts[q][1] + dy]; } }
     }
-    commit(); renderProps(); draw();
+    if (shapes[sel]) delete shapes[sel].auto; commit(); renderProps(); draw();
   }
 
   // ---------- stats, warnings, changes ----------
@@ -832,7 +861,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     if (open) w.push(open + ' line shape' + (open === 1 ? ' is' : 's are') + ' not closed. Select it and tick "Closed shape", or tap the first point again when drawing, so we know where the gasket ends.');
     if (tiny) w.push(tiny + ' hole' + (tiny === 1 ? ' is' : 's are') + ' smaller than 2 mm, which may be too small to cut cleanly.');
     var wb = $('warn'); wb.style.display = w.length ? 'block' : 'none'; wb.innerHTML = w.map(esc).join('<br>');
-    pricing();
+    pricing(); renderConfirm();
     if (!b) { $('stats').textContent = 'Nothing drawn yet. Pick a tool above and draw, or upload a photo.'; return; }
     var cnt = { line: 0, circle: 0, rect: 0, slot: 0 }; shapes.forEach(function (s) { cnt[s.t]++; });
     $('stats').innerHTML = 'Overall size: <b>' + lab(b[2] - b[0]) + ' × ' + lab(b[3] - b[1]) + '</b>. ' + shapes.length + ' shape' + (shapes.length === 1 ? '' : 's') + ' (' + [cnt.line ? cnt.line + ' line' : '', cnt.circle ? cnt.circle + ' circle' : '', cnt.rect ? cnt.rect + ' rectangle' : '', cnt.slot ? cnt.slot + ' slot' : ''].filter(Boolean).join(', ') + ').';
@@ -895,90 +924,179 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="' + n3(W) + 'mm" height="' + n3(H) + 'mm" viewBox="0 0 ' + n3(W) + ' ' + n3(H) + '">\n<!-- JDK Manufacturing gasket drawing. Units are millimetres. Black lines only. -->\n<g fill="none" stroke="#000000" stroke-width="0.1">\n' + els.join('\n') + '\n</g>\n</svg>\n';
   }
 
-  // ---------- photo to rough outline ----------
-  var pcv = $('pcv'), pctx = pcv.getContext('2d'), P = null;
+  // ---------- photo: coin, tap the gasket, color outline (all on the main drawing) ----------
+  var P = null, tTimer = null;
   function box3(src, w, h) { var t = new Uint8Array(w * h), o = new Uint8Array(w * h), x, y, i; for (y = 0; y < h; y++) for (x = 1; x < w - 1; x++) { i = y * w + x; t[i] = (src[i - 1] + src[i] + src[i + 1]) / 3; } for (y = 1; y < h - 1; y++) for (x = 0; x < w; x++) { i = y * w + x; o[i] = (t[i - w] + t[i] + t[i + w]) / 3; } return o; }
   function pnote(t) { $('pnote').textContent = t || ''; }
-  function pstep(t) { $('pstep').textContent = t; }
+  function coinMM() { return num($('coin').value, 24.26); }
+  function coinDist() { return P && P.ca && P.cb ? Math.hypot(P.cb[0] - P.ca[0], P.cb[1] - P.ca[1]) : 0; }
+  function underOn() { return !!(under && $('under').checked); }
+  function setScale(sc) { if (!under) return; V.s = V.s * under.sc / sc; under.sc = sc; if (P) P.sc = sc; }   // the photo stays still on screen while the scale changes
+  function applyCoin() { var d = coinDist(); if (d < 6) return false; setScale(coinMM() / d); return true; }
+  function photoHint() {
+    if (!P) return HINTS[tool];
+    if (tool === 'coin') return !P.ca ? 'Step 1: tap one edge of the coin.' : !P.cb ? 'Step 1: now tap the opposite edge of the coin.' : 'Drag the two orange dots so they sit exactly on opposite edges of the coin.';
+    if (tool === 'tap') return !P.cb ? 'First mark the coin (use the Coin button).' : (P.tap ? 'Not quite right? Tap another spot on the gasket, or change Color match above.' : 'Step 2: tap the gasket and we will outline it by its color.');
+    return HINTS[tool];
+  }
+  function refreshHint() { $('hint').textContent = photoHint(); }
   $('cam').addEventListener('click', function () { $('photocam').value = ''; $('photocam').click(); });
   $('photocam').addEventListener('change', function () { var ff = $('photocam').files[0]; if (!ff) return; try { var dt = new DataTransfer(); dt.items.add(ff); $('photo').files = dt.files; } catch (e) { return; } $('photo').dispatchEvent(new Event('change')); });
   $('photo').addEventListener('change', function () {
     var f = $('photo').files[0]; if (!f) return; var url = URL.createObjectURL(f), im = new Image();
     im.onload = function () {
       var sc = Math.min(1, 1100 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      P = { cv: c, W: c.width, H: c.height, data: c.getContext('2d').getImageData(0, 0, c.width, c.height).data, picks: [], coin: null, polys: null, file: f };
-      $('pbody').style.display = 'block'; pstep('Step 1: tap the LEFT edge of the coin.'); pnote(''); drawPhoto(); URL.revokeObjectURL(url);
+      P = { cv: c, W: c.width, H: c.height, data: c.getContext('2d').getImageData(0, 0, c.width, c.height).data, ca: null, cb: null, tap: null, sc: 200 / c.width, file: f };
+      shapes = shapes.filter(function (s) { return !s.auto; }); sel = -1; commit();
+      under = { img: c, sc: 200 / c.width, ox: 0, oy: 0 }; $('underwrap').style.display = 'inline-block'; $('under').checked = true;
+      $('pbody').style.display = 'block'; $('photoside').style.display = 'flex'; pnote(''); cv.style.height = Math.round(Math.min(window.innerHeight * 0.74, Math.max(300, cv.clientWidth * c.height / c.width + 14))) + 'px'; setTool('coin'); fit(); URL.revokeObjectURL(url);
+      try { $('cv').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
     };
-    im.onerror = function () { pstep('That file could not be read as a picture. Please try a JPG or PNG.'); $('pbody').style.display = 'block'; };
+    im.onerror = function () { $('hint').textContent = 'That file could not be read as a picture. Please try a JPG or PNG.'; };
     im.src = url;
   });
-  $('nophoto').addEventListener('click', function () { P = null; $('photo').value = ''; $('pbody').style.display = 'none'; });
-  $('repick').addEventListener('click', function () { if (!P) return; P.picks = []; P.coin = null; P.polys = null; pstep('Step 1: tap the LEFT edge of the coin.'); pnote(''); drawPhoto(); });
-  function drawPhoto() {
-    if (!P) return; var W = Math.max(200, pcv.clientWidth || 600), k = W / P.W, H = Math.round(P.H * k), dpr = window.devicePixelRatio || 1;
-    pcv.style.height = H + 'px'; pcv.width = Math.round(W * dpr); pcv.height = Math.round(H * dpr); pctx.setTransform(dpr * k, 0, 0, dpr * k, 0, 0); pctx.drawImage(P.cv, 0, 0);
-    if (P.coin) { pctx.strokeStyle = '#F28C28'; pctx.lineWidth = 3 / k; pctx.beginPath(); pctx.arc(P.coin.cx, P.coin.cy, P.coin.r, 0, 2 * PI); pctx.stroke(); }
-    P.picks.forEach(function (p) { pctx.fillStyle = '#F28C28'; pctx.beginPath(); pctx.arc(p[0], p[1], 5 / k, 0, 2 * PI); pctx.fill(); });
-    if (P.polys) { pctx.lineWidth = 2.5 / k; pctx.lineJoin = 'round'; P.polys.forEach(function (pl) { [pl.outer].concat(pl.holes).forEach(function (r, ri) { pctx.strokeStyle = ri ? '#1d9a55' : '#2b78c9'; pctx.beginPath(); for (var i = 0; i < r.length; i += 2) { var x = r[i] / P.sc, y = -r[i + 1] / P.sc; if (i) pctx.lineTo(x, y); else pctx.moveTo(x, y); } pctx.closePath(); pctx.stroke(); }); }); }
-  }
-  pcv.addEventListener('pointerdown', function (e) {
-    if (!P || P.picks.length >= 2) return; var r = pcv.getBoundingClientRect(), k = P.W / r.width, p = [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; P.picks.push(p);
-    if (P.picks.length === 1) pstep('Step 2: tap the RIGHT edge of the coin (the opposite side).');
-    else {
-      var a = P.picks[0], b = P.picks[1], dpx = Math.hypot(b[0] - a[0], b[1] - a[1]); if (dpx < 8) { P.picks = []; pstep('Those clicks were too close together. Click the LEFT edge of the coin.'); drawPhoto(); return; }
-      P.coin = { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: dpx / 2 }; P.sc = num($('coin').value, 24.26) / dpx; pstep('Outline traced. Adjust the sliders until the blue line follows the edge of your part, then click "Use this outline".'); runTrace();
-    }
-    drawPhoto();
+  $('nophoto').addEventListener('click', function () {
+    P = null; under = null; $('photo').value = ''; $('pbody').style.display = 'none'; $('photoside').style.display = 'none'; $('underwrap').style.display = 'none';
+    shapes = shapes.filter(function (s) { return !s.auto; }); sel = -1; cv.style.height = ''; commit(); if (tool === 'coin' || tool === 'tap') setTool('select'); fit();
   });
-  var tTimer = null;
-  function schedTrace() { clearTimeout(tTimer); tTimer = setTimeout(function () { if (P && P.coin) { P.sc = num($('coin').value, 24.26) / (P.coin.r * 2); runTrace(); drawPhoto(); } }, 200); }
-  ['sens', 'detail', 'coin'].forEach(function (id) { $(id).addEventListener('input', function () { $('sens-out').textContent = $('sens').value; $('detail-out').textContent = ['', 'very fine', 'fine', 'medium', 'smooth', 'very smooth'][+$('detail').value]; schedTrace(); }); });
-  function runTrace() {
-    var W = P.W, H = P.H, d = P.data, i, x, y, k, tol = +$('sens').value;
-    var h = {}, best = 0, key = null, sums = {}, add = function (p) { var q = p * 4, kk = (d[q] >> 4) + ',' + (d[q + 1] >> 4) + ',' + (d[q + 2] >> 4); h[kk] = (h[kk] || 0) + 1; var s = sums[kk] || (sums[kk] = [0, 0, 0]); s[0] += d[q]; s[1] += d[q + 1]; s[2] += d[q + 2]; };
-    for (x = 0; x < W; x++) { add(x); add((H - 1) * W + x); } for (y = 1; y < H - 1; y++) { add(y * W); add(y * W + W - 1); }
-    for (var kk in h) if (h[kk] > best) { best = h[kk]; key = kk; } var bg = [sums[key][0] / best, sums[key][1] / best, sums[key][2] / best];
-    var m = new Uint8Array(W * H), cr = P.coin.r * 1.12;
-    for (i = 0; i < W * H; i++) { k = i * 4; var dist = Math.sqrt((d[k] - bg[0]) * (d[k] - bg[0]) + (d[k + 1] - bg[1]) * (d[k + 1] - bg[1]) + (d[k + 2] - bg[2]) * (d[k + 2] - bg[2])); if (dist > tol) m[i] = 255; }
-    for (y = Math.max(0, Math.floor(P.coin.cy - cr)); y <= Math.min(H - 1, Math.ceil(P.coin.cy + cr)); y++) for (x = Math.max(0, Math.floor(P.coin.cx - cr)); x <= Math.min(W - 1, Math.ceil(P.coin.cx + cr)); x++) if ((x - P.coin.cx) * (x - P.coin.cx) + (y - P.coin.cy) * (y - P.coin.cy) <= cr * cr) m[y * W + x] = 0;
+  function schedTrace() { clearTimeout(tTimer); tTimer = setTimeout(function () { if (P && P.tap && P.cb) runAuto(true); }, 220); }
+  $('coin').addEventListener('change', function () { if (P && P.cb) { applyCoin(); schedTrace(); draw(); } });
+  ['sens', 'detail'].forEach(function (id) { $(id).addEventListener('input', function () { $('sens-out').textContent = $('sens').value; $('detail-out').textContent = ['', 'very fine', 'fine', 'medium', 'smooth', 'very smooth'][+$('detail').value]; schedTrace(); }); });
+  function photoPt(p) { var w = s2w(p[0], p[1]); return [w[0] / under.sc, w[1] / under.sc]; }
+  function hitCoin(sx, sy) {
+    if (!P || !under) return -1; var best = -1, bd = coarse ? 28 : 14;
+    [P.ca, P.cb].forEach(function (q, i) { if (!q) return; var s = w2s(q[0] * under.sc, q[1] * under.sc), d = Math.hypot(s[0] - sx, s[1] - sy); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  function photoTap(p) {
+    if (!P || !under) return; var q = photoPt(p); if (q[0] < 0 || q[1] < 0 || q[0] >= P.W || q[1] >= P.H) return;
+    if (tool === 'coin') {
+      if (!P.ca) P.ca = q; else if (!P.cb) { P.cb = q; if (!applyCoin()) { P.cb = null; pnote('Those two taps are too close together. Tap opposite edges of the coin.'); } else { pnote(''); setTool('tap'); return; } }
+      refreshHint(); draw();
+    } else if (tool === 'tap') {
+      if (!P.cb) { refreshHint(); return; }
+      P.tap = q; runAuto(true);
+    }
+  }
+  function ringArea(r) { var a = 0, i, n = r.length / 2; for (i = 0; i < n; i++) { var k = (i + 1) % n; a += r[2 * i] * r[2 * k + 1] - r[2 * k] * r[2 * i + 1]; } return Math.abs(a) / 2; }
+  function runAuto(commitIt) {
+    if (!P || !P.tap || !P.cb || !P.sc) return;
+    var W = P.W, H = P.H, d = P.data, i, x, y, k, tx = Math.max(3, Math.min(W - 4, Math.round(P.tap[0]))), ty = Math.max(3, Math.min(H - 4, Math.round(P.tap[1])));
+    var cc = [(P.ca[0] + P.cb[0]) / 2, (P.ca[1] + P.cb[1]) / 2], cr0 = coinDist() / 2;
+    if (Math.hypot(tx - cc[0], ty - cc[1]) < cr0) { pnote('That is the coin. Tap on the gasket itself.'); return; }
+    var rs = 0, gs = 0, bs = 0, n = 0, dx, dy; for (dy = -3; dy <= 3; dy++) for (dx = -3; dx <= 3; dx++) { k = ((ty + dy) * W + tx + dx) * 4; rs += d[k]; gs += d[k + 1]; bs += d[k + 2]; n++; }
+    rs /= n; gs /= n; bs /= n;
+    var tol = +$('sens').value, t2 = tol * tol, m = new Uint8Array(W * H);
+    for (i = 0; i < W * H; i++) { k = i * 4; var dr = d[k] - rs, dg = d[k + 1] - gs, db = d[k + 2] - bs; if (dr * dr + dg * dg + db * db <= t2) m[i] = 255; }
+    var cr = cr0 * 1.12;
+    for (y = Math.max(0, Math.floor(cc[1] - cr)); y <= Math.min(H - 1, Math.ceil(cc[1] + cr)); y++) for (x = Math.max(0, Math.floor(cc[0] - cr)); x <= Math.min(W - 1, Math.ceil(cc[0] + cr)); x++) if ((x - cc[0]) * (x - cc[0]) + (y - cc[1]) * (y - cc[1]) <= cr * cr) m[y * W + x] = 0;
+    var sm = box3(m, W, H); for (i = 0; i < W * H; i++) m[i] = sm[i] >= 128 ? 255 : 0;
     for (x = 0; x < W; x++) { m[x] = 0; m[(H - 1) * W + x] = 0; } for (y = 0; y < H; y++) { m[y * W] = 0; m[y * W + W - 1] = 0; }
-    // keep only the biggest connected piece (the gasket), so specks and shadows are ignored
-    var lab = new Int32Array(W * H), st = new Int32Array(W * H), bestL = 0, bestN = 0, L = 0, sp, j, n;
-    for (i = 0; i < W * H; i++) { if (!m[i] || lab[i]) continue; L++; sp = 0; st[sp++] = i; lab[i] = L; n = 0; while (sp) { j = st[--sp]; n++; x = j % W; if (x > 0 && m[j - 1] && !lab[j - 1]) { lab[j - 1] = L; st[sp++] = j - 1; } if (x < W - 1 && m[j + 1] && !lab[j + 1]) { lab[j + 1] = L; st[sp++] = j + 1; } if (j >= W && m[j - W] && !lab[j - W]) { lab[j - W] = L; st[sp++] = j - W; } if (j < W * (H - 1) && m[j + W] && !lab[j + W]) { lab[j + W] = L; st[sp++] = j + W; } } if (n > bestN) { bestN = n; bestL = L; } }
-    if (!bestL) { P.polys = null; pnote('Nothing was found. Try a lower edge sensitivity.'); return; }
-    for (i = 0; i < W * H; i++) m[i] = lab[i] === bestL ? 255 : 0;
-    var tolMM = [0, 0.12, 0.25, 0.5, 0.9, 1.6][+$('detail').value], f = box3(m, W, H), sc = P.sc;
-    var polys = maskToPolys(f, W, H, 128, function (px, py) { return [px * sc, -py * sc]; }, tolMM, 3);
-    P.polys = polys; P.tolMM = tolMM;
-    var holes = 0; polys.forEach(function (p) { holes += p.holes.length; });
-    pnote(polys.length ? 'Found the outline and ' + holes + ' hole' + (holes === 1 ? '' : 's') + '.' : 'Nothing was found. Try a lower edge sensitivity.');
+    var start = ty * W + tx, found = m[start] ? start : -1, rad;
+    for (rad = 1; rad <= 8 && found < 0; rad++) for (dy = -rad; dy <= rad && found < 0; dy++) for (dx = -rad; dx <= rad; dx++) { var yy = ty + dy, xx = tx + dx; if (yy >= 0 && yy < H && xx >= 0 && xx < W && m[yy * W + xx]) { found = yy * W + xx; break; } }
+    if (found < 0) { pnote('Nothing matched that color. Raise Color match, or tap a different spot on the gasket.'); return; }
+    var lab = new Uint8Array(W * H), st = new Int32Array(W * H), sp = 0, cnt = 0, j, mnx = W, mny = H, mxx = 0, mxy = 0;
+    st[sp++] = found; lab[found] = 1;
+    while (sp) { j = st[--sp]; cnt++; x = j % W; y = (j - x) / W; if (x < mnx) mnx = x; if (x > mxx) mxx = x; if (y < mny) mny = y; if (y > mxy) mxy = y;
+      if (x > 0 && m[j - 1] && !lab[j - 1]) { lab[j - 1] = 1; st[sp++] = j - 1; } if (x < W - 1 && m[j + 1] && !lab[j + 1]) { lab[j + 1] = 1; st[sp++] = j + 1; }
+      if (j >= W && m[j - W] && !lab[j - W]) { lab[j - W] = 1; st[sp++] = j - W; } if (j < W * (H - 1) && m[j + W] && !lab[j + W]) { lab[j + W] = 1; st[sp++] = j + W; } }
+    if (cnt > W * H * 0.55 || mnx <= 2 || mny <= 2 || mxx >= W - 3 || mxy >= H - 3) { pnote('That matched the background or reached the edge of the photo. Tap directly on the gasket, or lower Color match.'); return; }
+    if (cnt < 150) { pnote('Only a tiny area matched. Raise Color match, or tap a different spot on the gasket.'); return; }
+    for (i = 0; i < W * H; i++) m[i] = lab[i] ? 255 : 0;
+    var f = box3(m, W, H), sc = P.sc, tolMM = [0, 0.12, 0.25, 0.5, 0.9, 1.6][+$('detail').value];
+    var polys = maskToPolys(f, W, H, 128, function (px, py) { return [px * sc, -py * sc]; }, tolMM, 7);
+    if (!polys.length) { pnote('No outline was found. Raise Color match, or tap a different spot on the gasket.'); return; }
+    var out = [], holes = 0;
+    polys.forEach(function (pl) { [pl.outer].concat(pl.holes).forEach(function (r, ri) { var s = ringToShape(r); s.auto = true; out.push(s); if (ri) holes++; }); });
+    shapes = shapes.filter(function (s) { return !s.auto; }).concat(out); sel = -1;
+    pnote('Outlined the gasket and ' + holes + ' hole' + (holes === 1 ? '' : 's') + '. Check it against your photo.');
+    if (commitIt) { commit(); refreshHint(); } else { changed(); }
+    draw();
   }
   function ringToShape(r) {   // r: flat [x, y, ...] in mm with y pointing up. Round rings become circles.
     var pts = [], i, cx = 0, cy = 0; for (i = 0; i < r.length; i += 2) pts.push([r[i], -r[i + 1]]);
     pts.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= pts.length; cy /= pts.length;
     var rr = 0, mx = 0, mn = 1e9; pts.forEach(function (p) { var d = Math.hypot(p[0] - cx, p[1] - cy); rr += d; mx = Math.max(mx, d); mn = Math.min(mn, d); }); rr /= pts.length;
     pts.forEach(function (p, q) { var b = pts[(q + 1) % pts.length], d = Math.hypot((p[0] + b[0]) / 2 - cx, (p[1] + b[1]) / 2 - cy); mn = Math.min(mn, d); });   // the middle of every side must also sit on the circle
-    if (pts.length >= 8 && (mx - mn) / rr < 0.12) return { t: 'circle', cx: cx, cy: cy, d: 2 * rr };
+    var vmn = 1e9, vmx = 0; pts.forEach(function (p) { var dd = Math.hypot(p[0] - cx, p[1] - cy); vmn = Math.min(vmn, dd); vmx = Math.max(vmx, dd); });
+    if ((pts.length >= 8 && (mx - mn) / rr < 0.12) || (pts.length >= 7 && (vmx - vmn) / rr < 0.14 && area2(pts) / (PI * rr * rr) > 0.86)) return { t: 'circle', cx: cx, cy: cy, d: 2 * rr };
     return { t: 'line', pts: pts, closed: true };
   }
-  $('use').addEventListener('click', function () {
-    if (!P || !P.polys || !P.polys.length) { pnote('Click the coin first so we can trace an outline.'); return; }
-    var out = [], minx = 1e9, miny = 1e9;
-    P.polys.forEach(function (pl) { [pl.outer].concat(pl.holes).forEach(function (r) { var s = ringToShape(r); out.push(s); var b = bbox(s); minx = Math.min(minx, b[0]); miny = Math.min(miny, b[1]); }); });
-    var sx = 20 - minx, sy = 20 - miny;
-    out.forEach(function (s) { if (s.t === 'line') s.pts = s.pts.map(function (p) { return [p[0] + sx, p[1] + sy]; }); else if (s.t === 'circle') { s.cx += sx; s.cy += sy; } });
-    under = { img: P.cv, sc: P.sc, ox: sx, oy: sy }; $('underwrap').style.display = 'inline-block'; $('under').checked = true;
-    shapes = shapes.concat(out); sel = -1; commit(); fit(); setTool('select');
-    $('hint').textContent = 'Your traced outline is in the drawing. The photo shows faintly behind it. Select any line to fix its measurements, move points, or delete extra ones.';
-    cv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
+
+  // ---------- the confirm box: filled outline with measurements ----------
+  var lastSig = '';
+  function sdesc(s) { if (s.t === 'circle') return '⌀ ' + lab(s.d); var b = bbox(s); return lab(b[2] - b[0]) + ' × ' + lab(b[3] - b[1]); }
+  function confInfo() {
+    var items = []; shapes.forEach(function (s) { var p = polyOf(s); if (p) items.push({ s: s, p: p, a: area2(p) }); });
+    if (!items.length) return null;
+    items.forEach(function (q, i) { var depth = 0; items.forEach(function (o, k) { if (k !== i && o.a > q.a && inPoly(q.p[0], o.p)) depth++; }); q.depth = depth; });
+    var outers = items.filter(function (q) { return q.depth === 0; }).sort(function (a, b) { return b.a - a.a; }), holes = items.filter(function (q) { return q.depth === 1; });
+    return { items: items, main: outers[0], holes: holes, extra: outers.slice(1) };
+  }
+  function confRows(ci) {
+    var rows = [], mb = bbox(ci.main.s), mcx = (mb[0] + mb[2]) / 2, mcy = (mb[1] + mb[3]) / 2;
+    rows.push({ k: ci.main.s.t === 'circle' ? 'Outside diameter' : 'Outside size', v: sdesc(ci.main.s), big: true });
+    var center = null, others = [];
+    ci.holes.forEach(function (h) { if (!center && inPoly([mcx, mcy], h.p) && h.a > 0.12 * ci.main.a) center = h; else others.push(h); });
+    if (center) rows.push({ k: center.s.t === 'circle' ? 'Inside diameter (center opening)' : 'Center opening', v: sdesc(center.s) });
+    var groups = {}, order = [];
+    others.forEach(function (h) { var key = sdesc(h.s); if (!groups[key]) { groups[key] = []; order.push(key); } groups[key].push(h); });
+    order.forEach(function (key) {
+      var g = groups[key], txt = g.length + ' × ' + key, extra = '';
+      if (g.length >= 3 && g.every(function (h) { return h.s.t === 'circle'; })) {
+        var rs = g.map(function (h) { return Math.hypot(h.s.cx - mcx, h.s.cy - mcy); }), mean = rs.reduce(function (a, b) { return a + b; }, 0) / rs.length, dev = Math.max.apply(null, rs.map(function (r) { return Math.abs(r - mean); }));
+        if (mean > 0 && dev / mean < 0.04) extra = ' on a bolt circle of ⌀ ' + lab(2 * mean);
+      }
+      rows.push({ k: g.length === 1 ? 'Hole' : 'Holes', v: txt + extra });
+    });
+    if (ci.extra.length) rows.push({ k: 'Other separate pieces', v: String(ci.extra.length) });
+    var ab = allBox(); if (ci.main.s.t !== 'circle' || others.length) rows.push({ k: 'Overall size', v: lab(ab[2] - ab[0]) + ' × ' + lab(ab[3] - ab[1]) });
+    return rows;
+  }
+  function dimLine(c, x0, y0, x1, y1, t) {
+    c.save(); c.strokeStyle = '#c46a0c'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+    var a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a) * 6, ny = Math.cos(a) * 6; [[x0, y0], [x1, y1]].forEach(function (q) { c.beginPath(); c.moveTo(q[0] - nx, q[1] - ny); c.lineTo(q[0] + nx, q[1] + ny); c.stroke(); });
+    c.restore(); pill(c, (x0 + x1) / 2, (y0 + y1) / 2, t, '#c46a0c');
+  }
+  function renderConfirm() {
+    var ci = confInfo(), empty = $('cempty'), wrap = $('cwrap');
+    if (!ci || !ci.main) { empty.style.display = ''; wrap.style.display = 'none'; lastSig = ''; return; }
+    empty.style.display = 'none'; wrap.style.display = 'block';
+    var rows = confRows(ci), sig = JSON.stringify(rows) + unit(); if (sig !== lastSig) { $('ok').checked = false; lastSig = sig; }
+    var b = bbox(ci.main.s), bw = Math.max(b[2] - b[0], 1), bh = Math.max(b[3] - b[1], 1), mg = 62, availW = Math.max(240, (wrap.clientWidth || 320) - 16), s = (availW - 2 * mg) / bw;
+    if (bh * s + 2 * mg > 440) s = (440 - 2 * mg) / bh;
+    var CW = Math.round(bw * s + 2 * mg), CH = Math.round(bh * s + 2 * mg), cvv = $('ccv'), dpr = window.devicePixelRatio || 1, c = cvv.getContext('2d');
+    cvv.style.width = CW + 'px'; cvv.style.height = CH + 'px'; cvv.width = Math.round(CW * dpr); cvv.height = Math.round(CH * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, CW, CH);
+    var X = function (x) { return (x - b[0]) * s + mg; }, Y = function (y) { return (y - b[1]) * s + mg; };
+    c.beginPath(); ci.items.forEach(function (q) { q.p.forEach(function (pt, i) { if (i) c.lineTo(X(pt[0]), Y(pt[1])); else c.moveTo(X(pt[0]), Y(pt[1])); }); c.closePath(); });
+    c.fillStyle = '#4a6a8a'; c.fill('evenodd'); c.lineWidth = 2; c.strokeStyle = '#0F2A43'; c.lineJoin = 'round'; c.stroke();
+    var bot = Y(b[3]) + 26, rgt = X(b[2]) + 26;
+    c.save(); c.strokeStyle = 'rgba(196,106,12,0.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(b[0]), Y(b[3])); c.lineTo(X(b[0]), bot + 6); c.moveTo(X(b[2]), Y(b[3])); c.lineTo(X(b[2]), bot + 6); c.stroke(); c.restore();
+    dimLine(c, X(b[0]), bot, X(b[2]), bot, ci.main.s.t === 'circle' ? 'OD ⌀ ' + lab(ci.main.s.d) : lab(bw));
+    if (ci.main.s.t !== 'circle') { c.save(); c.strokeStyle = 'rgba(196,106,12,0.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(b[2]), Y(b[1])); c.lineTo(rgt + 6, Y(b[1])); c.moveTo(X(b[2]), Y(b[3])); c.lineTo(rgt + 6, Y(b[3])); c.stroke(); c.restore(); dimLine(c, rgt, Y(b[1]), rgt, Y(b[3]), lab(bh)); }
+    var mcx = (b[0] + b[2]) / 2, mcy = (b[1] + b[3]) / 2, many = ci.holes.length > 7, seen = {};
+    ci.holes.forEach(function (h) {
+      var hb = bbox(h.s), hx = (hb[0] + hb[2]) / 2, hy = (hb[1] + hb[3]) / 2, key = sdesc(h.s), isCenter = inPoly([mcx, mcy], h.p) && h.a > 0.12 * ci.main.a;
+      if (!isCenter) { if (seen[key]) return; seen[key] = 1; }
+      var cntK = ci.holes.filter(function (q) { return sdesc(q.s) === key; }).length, px0 = X(hx), py0 = Y(hy);
+      if (!isCenter) { var dxh = hx - mcx, dyh = hy - mcy, dl = Math.hypot(dxh, dyh) || 1, off = (hb[2] - hb[0]) * s / 2 + 18; px0 += dxh / dl * off; py0 += dyh / dl * off; c.beginPath(); c.moveTo(X(hx), Y(hy)); c.lineTo(px0, py0); c.lineWidth = 1; c.strokeStyle = '#0F2A43'; c.stroke(); }
+      pill(c, px0, py0, (isCenter ? 'ID ' : (cntK > 1 ? cntK + '× ' : '')) + sdesc(h.s), '#0F2A43');
+    });
+    var h = '<table style="border-collapse: collapse; width: 100%;">'; rows.forEach(function (r, i) { h += '<tr style="border-top: ' + (i ? '1px solid #e6edf5' : 'none') + ';"><td style="padding: 6px 6px; color: #555;">' + esc(r.k) + '</td><td style="padding: 6px 6px; font-weight: bold; text-align: right;' + (r.big ? ' font-size: 17px; color: #0F2A43;' : '') + '">' + esc(r.v) + '</td></tr>'; }); h += '</table>';
+    $('clist').innerHTML = h; window.__gdConfirmRows = rows;
+  }
+  window.addEventListener('resize', function () { clearTimeout(window.__crt); window.__crt = setTimeout(renderConfirm, 150); });
 
   // ---------- sending ----------
   function val(id) { return $(id).value.trim(); }
   function b64text(s) { var u = new TextEncoder().encode(s), str = '', k, CH = 0x8000; for (k = 0; k < u.length; k += CH) str += String.fromCharCode.apply(null, u.subarray(k, k + CH)); return btoa(str); }
   function b64buf(buf) { var u = new Uint8Array(buf), str = '', k, CH = 0x8000; for (k = 0; k < u.length; k += CH) str += String.fromCharCode.apply(null, u.subarray(k, k + CH)); return btoa(str); }
   function guard() { if (!shapes.length) { say('Draw something first.', true); return false; } return true; }
-  function summary() {
+  function confirmed() { if ($('cwrap').style.display === 'none') return true; if ($('ok').checked) return true; say('Please tick the box in "Confirm your gasket" so we know the measurements are right.', true); try { $('confirmbox').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} return false; }
+  function confText() { var ci = confInfo(); if (!ci) return ''; return '\nCustomer confirmed these measurements: ' + ($('ok').checked ? 'YES' : 'no') + '\n' + confRows(ci).map(function (r) { return '  ' + r.k + ': ' + r.v; }).join('\n'); }
+  function summary() { return summary0() + confText(); }
+  function summary0() {
     var b = allBox();
     var g = gasketGeo(), m = MATERIALS[selMat], q = quote(g, m, qtyNow());
     return 'Service: custom gasket drawing\nOverall size: ' + lab(b[2] - b[0]) + ' x ' + lab(b[3] - b[1]) + ' (' + n3((b[2] - b[0]) / MM) + ' x ' + n3((b[3] - b[1]) / MM) + ' in)\nShapes: ' + shapes.length + (g.open ? ' (' + g.open + ' open lines not counted)' : '') + '\nOutside area: ' + (Math.round(g.outer / MM2_PER_IN2 * 100) / 100) + ' sq in, cut-outs: ' + g.holes + ', material used: ' + (Math.round(g.net / MM2_PER_IN2 * 100) / 100) + ' sq in\nMaterial: ' + m.name + ' (volume ' + (Math.round(q.volCm3 * 100) / 100) + ' cm3 / ' + (Math.round(q.volIn3 * 1000) / 1000) + ' in3 each)\nQuantity: ' + qtyNow() + '\nEstimated price each: ' + money(q.each) + ', startup fee ' + money(SETUP_FEE) + ', shipping ' + (q.ship ? money(q.ship) : 'free') + ', estimated total ' + money(q.total) + '\nCompany: ' + (val('company') || '(not given)') + (P && P.coin ? '\nStarted from a photo with a ' + $('coin').options[$('coin').selectedIndex].text + ' for scale' : '');
@@ -986,6 +1104,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
   var sendBtn = $('send');
   sendBtn.addEventListener('click', function () {
     if (!guard()) return;
+    if (!confirmed()) return;
     if (!val('name')) { say('Please enter your name.', true); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) { say('Please enter a valid email address so we can reply.', true); return; }
     sendBtn.disabled = true; sendBtn.style.opacity = '0.6'; say('Sending… please keep this page open.');
@@ -993,6 +1112,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
       try {
         var files = [], total = 0, skipped = [], LIMIT = 13500000, add = function (name, b) { if (total + b.length > LIMIT) { skipped.push(name); return; } total += b.length; files.push({ name: name, base64: b }); };
         add('gasket-drawing.svg', b64text(svgText()));
+        try { add('gasket-confirm.png', $('ccv').toDataURL('image/png').split(',')[1]); } catch (e0) {}
         if (photoBuf) add(photoName, b64buf(photoBuf));
         var note = skipped.length ? '\n(Not attached because the files were too large: ' + skipped.join(', ') + ')' : '';
         fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: val('name'), email: val('email'), hp: val('hp'), files: files, subject: 'Gasket drawing - ' + (val('company') || val('name')) + ' - ' + qtyNow() + ' pcs - ' + MATERIALS[selMat].name, details: summary() + note }) })
