@@ -1050,7 +1050,11 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
       if (g.hole) {   // holes become perfect circles, as wide as the hole is across
         var hx0 = 1e9, hx1 = -1e9, hy0 = 1e9, hy1 = -1e9; for (q = 0; q < r.length; q += 2) { hx0 = Math.min(hx0, r[q]); hx1 = Math.max(hx1, r[q]); hy0 = Math.min(hy0, r[q + 1]); hy1 = Math.max(hy1, r[q + 1]); }
         var hw = hx1 - hx0, hh = hy1 - hy0;
-        if (Math.max(hw, hh) / Math.max(0.01, Math.min(hw, hh)) < 1.6) s = { t: 'circle', cx: (hx0 + hx1) / 2, cy: -(hy0 + hy1) / 2, d: Math.max(hw, hh) };
+        var hcx = (hx0 + hx1) / 2, hcy = (hy0 + hy1) / 2, rmin = 1e9, rmax = 0, rsum = 0, rn = 0, rr2;
+        for (q = 0; q < r.length; q += 2) { rr2 = Math.hypot(r[q] - hcx, r[q + 1] - hcy); rmin = Math.min(rmin, rr2); rmax = Math.max(rmax, rr2); rsum += rr2; rn++; }
+        var small = Math.max(hw, hh) < 0.09 * Math.hypot(bx1 - bx0, by1 - by0) && Math.max(hw, hh) / Math.max(0.01, Math.min(hw, hh)) < 1.35;
+        var round = small || (rmax - rmin) / (rsum / rn) < 0.2 && Math.max(hw, hh) / Math.max(0.01, Math.min(hw, hh)) < 1.35 && g.a / (PI / 4 * hw * hh) > 0.85 && g.a / (PI / 4 * hw * hh) < 1.15;
+        if (round) s = { t: 'circle', cx: hcx, cy: -hcy, d: Math.max(hw, hh) };   // only real round holes; square or odd-shaped openings keep their own outline
         holes++;
       }
       if (s.t === 'line') s.pts = straighten(s.pts, tolS);
