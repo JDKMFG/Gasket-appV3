@@ -566,7 +566,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
   }
 
   // ----- pricing: the same as the Custom Gasket quote -----
-  var MATERIALS = [{ name: 'Neoprene 1/32"', rate: 0.162, thk: 1 / 32 }, { name: 'Neoprene 1 mm', rate: 0.178, thk: 1 / 25.4 }, { name: 'Neoprene 1/16"', rate: 0.225, thk: 1 / 16 }, { name: 'EPDM 1/32"', rate: 0.18, thk: 1 / 32 }, { name: 'EPDM 1 mm', rate: 0.2, thk: 1 / 25.4 }, { name: 'EPDM 1/16"', rate: 0.261, thk: 1 / 16 }, { name: 'Nitrile 1/32"', rate: 0.207, thk: 1 / 32 }, { name: 'Nitrile 1 mm', rate: 0.227, thk: 1 / 25.4 }, { name: 'Nitrile 1/16"', rate: 0.288, thk: 1 / 16 }];   // rate = dollars per square inch of the gasket's outside area
+  var MATERIALS = [{ name: 'Neoprene 1/32"', rate: 0.162, thk: 1 / 32 }, { name: 'Neoprene 1 mm', rate: 0.178, thk: 1 / 25.4 }, { name: 'Neoprene 1/16"', rate: 0.225, thk: 1 / 16 }, { name: 'EPDM foam 1/32"', rate: 0.18, thk: 1 / 32 }, { name: 'EPDM foam 1 mm', rate: 0.2, thk: 1 / 25.4 }, { name: 'EPDM foam 1/16"', rate: 0.261, thk: 1 / 16 }, { name: 'Nitrile 1/32"', rate: 0.207, thk: 1 / 32 }, { name: 'Nitrile 1 mm', rate: 0.227, thk: 1 / 25.4 }, { name: 'Nitrile 1/16"', rate: 0.288, thk: 1 / 16 }];   // rate = dollars per square inch of the gasket's outside area
   var SETUP_FEE = 5.00, MIN_PRICE = 5.00, SHIPPING = 8.56, FREE_SHIPPING_OVER = 50;
   var QTY_BREAKS = [{ min: 1, mult: 1.00 }, { min: 10, mult: 0.90 }, { min: 50, mult: 0.80 }, { min: 100, mult: 0.70 }, { min: 250, mult: 0.65 }, { min: 500, mult: 0.60 }, { min: 1000, mult: 0.55 }];
   var MM2_PER_IN2 = 645.16, selMat = 0;
@@ -882,7 +882,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
   ['snap', 'snappts', 'under'].forEach(function (id) { $(id).addEventListener('change', draw); });
   $('clear').addEventListener('click', function () { if (shapes.length && !window.confirm('Remove everything you drew?')) return; shapes = []; sel = -1; draft = null; commit(); setTool('select'); });
 
-  // ---------- gasket area, volume and price ----------
+  // ---------- gasket area and price ----------
   function polyOf(s) {
     var pts = [], i, r, cs;
     if (s.t === 'line') return s.closed && s.pts.length > 2 ? s.pts.slice() : null;
@@ -901,24 +901,40 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     polys.forEach(function (q, i) { var depth = 0; polys.forEach(function (o, k) { if (k !== i && o.a > q.a && inPoly(q.p[0], o.p)) depth++; }); if (depth % 2 === 0) net += q.a; else net -= q.a; if (depth === 0) { outer += q.a; outers++; } if (depth === 1) holes++; });
     return { outer: outer, net: Math.max(0, net), holes: holes, outers: outers, n: polys.length, open: open };
   }
+  var ICON = {
+    water: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z" fill="#2f8fd8"/><path d="M9.2 14.5a3 3 0 0 0 2 2.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+    oil: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z" fill="#2b2b2b"/><path d="M9.2 14.5a3 3 0 0 0 2 2.8" stroke="#f2b134" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+    hydronic: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="3.2" height="14" rx="1.4" fill="#e2641b"/><rect x="8" y="5" width="3.2" height="14" rx="1.4" fill="#e2641b"/><rect x="13" y="5" width="3.2" height="14" rx="1.4" fill="#e2641b"/><rect x="18" y="5" width="3.2" height="14" rx="1.4" fill="#e2641b"/><rect x="2" y="3" width="20" height="2" rx="1" fill="#a8460f"/><rect x="2" y="19" width="20" height="2" rx="1" fill="#a8460f"/></svg>'
+  };
+  ICON.air = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#5b7a99" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></g></svg>';
+  var USES = { water: 'Water', oil: 'Oil / fuel', hydronic: 'Hydronic (hot water heating)', air: 'Air seals' };
+  function matInfo(m) {   // general guide values for solid (non-foam) rubber sheet
+    if (/^EPDM/.test(m.name)) return { lo: -40, hi: 200, uses: ['air'], foam: true, note: 'Closed-cell foam for air seals' };
+    if (/^Nitrile/.test(m.name)) return { lo: -20, hi: 210, uses: ['oil', 'water'], note: 'Oil, fuel and natural gas' };
+    return { lo: -20, hi: 220, uses: ['water', 'oil'], note: 'Water, weather, light oil' };
+  }
+  function cF(f) { return Math.round((f - 32) * 5 / 9); }
+  function tempText(mi) { return mi.lo + ' to ' + mi.hi + ' °F (' + cF(mi.lo) + ' to ' + cF(mi.hi) + ' °C)'; }
+  function iconsHtml(mi) { return mi.uses.map(function (u) { return '<span title="' + USES[u] + '" style="display: inline-flex; flex-direction: column; align-items: center; margin-right: 6px; font-size: 9px; color: #555; line-height: 1.1;">' + ICON[u] + '<span>' + (u === 'hydronic' ? 'Hydronic' : u === 'oil' ? 'Oil' : u === 'air' ? 'Air seals' : 'Water') + '</span></span>'; }).join(''); }
   function money(v) { return '$' + v.toFixed(2); }
   function qtyNow() { return Math.max(1, Math.floor(parseFloat($('qty').value) || 1)); }
   function quote(g, m, qty) {
     var basis = g.outer / MM2_PER_IN2, mult = 1; QTY_BREAKS.forEach(function (b) { if (qty >= b.min) mult = b.mult; });
     var each = Math.max(MIN_PRICE, basis * m.rate) * mult, sub = SETUP_FEE + each * qty, ship = sub > FREE_SHIPPING_OVER ? 0 : SHIPPING;
-    return { each: each, mult: mult, sub: sub, ship: ship, total: sub + ship, volIn3: g.net / MM2_PER_IN2 * m.thk, volCm3: g.net * m.thk * MM / 1000 };
+    return { each: each, mult: mult, sub: sub, ship: ship, total: sub + ship };
   }
   function pricing() {
     var g = gasketGeo(), box = $('pricebox'), qty = qtyNow();
     if (!g.outers) { box.innerHTML = '<div style="font-size: 12px; color: #888;">Draw a closed gasket outline (a closed line shape, circle, rectangle or slot) to see prices.</div>'; $('pricefoot').textContent = ''; $('pnote2').textContent = ''; return; }
-    var h = '<table style="border-collapse: collapse; width: 100%; font-size: 13px;"><tr style="text-align: left; color: #555; font-size: 11px;"><th style="padding: 4px 6px;"></th><th style="padding: 4px 6px;">Material</th><th style="padding: 4px 6px;">Volume of one gasket</th><th style="padding: 4px 6px;">Price each</th><th style="padding: 4px 6px;">Total for ' + qty + '</th></tr>';
+    var h = '<table style="border-collapse: collapse; width: 100%; font-size: 13px;"><tr style="text-align: left; color: #555; font-size: 11px;"><th style="padding: 4px 6px;"></th><th style="padding: 4px 6px;">Material and temperature</th><th style="padding: 4px 6px;">Used for</th><th style="padding: 4px 6px;">Price each</th><th style="padding: 4px 6px;">Total for ' + qty + '</th></tr>';
     MATERIALS.forEach(function (m, i) {
       var q = quote(g, m, qty), on = i === selMat;
-      h += '<tr data-mat="' + i + '" style="cursor: pointer; ' + (on ? 'background: #eaf3fc;' : '') + ' border-top: 1px solid #e6edf5;"><td style="padding: 7px 6px;"><input type="radio" name="gd-matpick" ' + (on ? 'checked' : '') + '></td><td style="padding: 7px 6px; font-weight: bold;">' + esc(m.name) + '</td><td style="padding: 7px 6px;">' + (Math.round(q.volCm3 * 100) / 100) + ' cm³ (' + (Math.round(q.volIn3 * 1000) / 1000) + ' in³)</td><td style="padding: 7px 6px; font-weight: bold;">' + money(q.each) + '</td><td style="padding: 7px 6px;">' + money(q.total) + '</td></tr>';
+      h += '<tr data-mat="' + i + '" style="cursor: pointer; ' + (on ? 'background: #eaf3fc;' : '') + ' border-top: 1px solid #e6edf5;"><td style="padding: 7px 6px;"><input type="radio" name="gd-matpick" ' + (on ? 'checked' : '') + '></td><td style="padding: 7px 6px;"><b>' + esc(m.name) + '</b><div style="font-size: 11px; color: #555; margin-top: 2px;">' + tempText(matInfo(m)).replace(' (', '<br>(') + '</div></td><td style="padding: 7px 6px;">' + iconsHtml(matInfo(m)) + '</td><td style="padding: 7px 6px; font-weight: bold;">' + money(q.each) + '</td><td style="padding: 7px 6px;">' + money(q.total) + '</td></tr>';
     });
     box.innerHTML = h + '</table>';
     box.querySelectorAll('tr[data-mat]').forEach(function (tr) { tr.addEventListener('click', function () { selMat = +tr.getAttribute('data-mat'); pricing(); }); });
     var sq = quote(g, MATERIALS[selMat], qty);
+    box.insertAdjacentHTML('beforeend', '<div style="font-size: 11px; color: #666; line-height: 1.4; margin-top: 8px;">Neoprene and nitrile are solid rubber sheet; nitrile is for oil, fuel and gas. EPDM foam is a closed-cell foam for air seals (not for pressurized liquid or oil). Temperature ranges are general guides for continuous use. Tell us your fluid and temperature if you are unsure.</div>');
     $('pricefoot').innerHTML = '<b>' + esc(MATERIALS[selMat].name) + ':</b> ' + money(sq.each) + ' each' + (sq.mult < 1 ? ' (' + Math.round((1 - sq.mult) * 100) + '% quantity discount applied)' : '') + ' + ' + money(SETUP_FEE) + ' startup fee (once per order) + ' + (sq.ship ? money(sq.ship) + ' est. shipping (free over $' + FREE_SHIPPING_OVER + ')' : 'free shipping') + ' = <b>' + money(sq.total) + '</b>';
     $('pnote2').textContent = 'Outside area ' + (Math.round(g.outer / MM2_PER_IN2 * 100) / 100) + ' sq in (price is based on this). Material used ' + (Math.round(g.net / MM2_PER_IN2 * 100) / 100) + ' sq in after ' + g.holes + ' cut-out' + (g.holes === 1 ? '' : 's') + '.' + (g.open ? ' ' + g.open + ' open line' + (g.open === 1 ? '' : 's') + ' not counted.' : '');
   }
@@ -1099,17 +1115,29 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
 
   // ---------- the confirm box: filled outline with measurements ----------
   var lastSig = '';
-  function sdesc(s) { if (s.t === 'circle') return '⌀ ' + lab(s.d); var b = bbox(s); return lab(b[2] - b[0]) + ' × ' + lab(b[3] - b[1]); }
+  var frameAng = 0;   // the gasket's own straight axis, so a crooked photo does not inflate the sizes
+  function toUV(pt) { var ca = Math.cos(frameAng), sa = Math.sin(frameAng); return [pt[0] * ca + pt[1] * sa, -pt[0] * sa + pt[1] * ca]; }
+  function frameBox(pts, ang) { var ca = Math.cos(ang), sa = Math.sin(ang), x0 = 1e18, x1 = -1e18, y0 = 1e18, y1 = -1e18; pts.forEach(function (p) { var u = p[0] * ca + p[1] * sa, v = -p[0] * sa + p[1] * ca; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }); return [x0, y0, x1, y1]; }
+  function bestAngle(pts) {   // the angle that wraps the outline in the smallest rectangle (wall to wall), longest side first
+    var n = pts.length, best = 0, bA = 1e30, i;
+    for (i = 0; i < n; i++) { var k = (i + 1) % n, dx = pts[k][0] - pts[i][0], dy = pts[k][1] - pts[i][1]; if (Math.hypot(dx, dy) < 1e-6) continue; var a = Math.atan2(dy, dx), fb = frameBox(pts, a), ar = (fb[2] - fb[0]) * (fb[3] - fb[1]); if (ar < bA - 1e-9) { bA = ar; best = a; } }
+    var f = frameBox(pts, best); if (f[3] - f[1] > f[2] - f[0]) best += Math.PI / 2;
+    while (best > Math.PI / 2) best -= Math.PI; while (best <= -Math.PI / 2) best += Math.PI;
+    if (Math.abs(best) < 0.0035) best = 0;
+    return best;
+  }
+  function sdesc(s) { if (s.t === 'circle') return '⌀ ' + lab(s.d); var p = polyOf(s); if (!p) { var b = bbox(s); return lab(b[2] - b[0]) + ' × ' + lab(b[3] - b[1]); } var fb = frameBox(p, frameAng); return lab(fb[2] - fb[0]) + ' × ' + lab(fb[3] - fb[1]); }
   function confInfo() {
     var items = []; shapes.forEach(function (s) { var p = polyOf(s); if (p) items.push({ s: s, p: p, a: area2(p) }); });
     if (!items.length) return null;
     items.forEach(function (q, i) { var depth = 0; items.forEach(function (o, k) { if (k !== i && o.a > q.a && inPoly(q.p[0], o.p)) depth++; }); q.depth = depth; });
     var outers = items.filter(function (q) { return q.depth === 0; }).sort(function (a, b) { return b.a - a.a; }), holes = items.filter(function (q) { return q.depth === 1; });
+    frameAng = outers[0].s.t === 'circle' ? 0 : bestAngle(outers[0].p);
     return { items: items, main: outers[0], holes: holes, extra: outers.slice(1) };
   }
   function confRows(ci) {
     var rows = [], mb = bbox(ci.main.s), mcx = (mb[0] + mb[2]) / 2, mcy = (mb[1] + mb[3]) / 2;
-    rows.push({ k: ci.main.s.t === 'circle' ? 'Outside diameter' : 'Outside size', v: sdesc(ci.main.s), big: true });
+    rows.push({ k: ci.main.s.t === 'circle' ? 'Outside diameter' : 'Outside size (wall to wall)', v: sdesc(ci.main.s), big: true });
     var center = null, others = [];
     ci.holes.forEach(function (h) { if (!center && inPoly([mcx, mcy], h.p) && h.a > 0.12 * ci.main.a) center = h; else others.push(h); });
     if (center) rows.push({ k: center.s.t === 'circle' ? 'Inside diameter (center opening)' : 'Center opening', v: sdesc(center.s) });
@@ -1124,7 +1152,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
       rows.push({ k: g.length === 1 ? 'Hole' : 'Holes', v: txt + extra });
     });
     if (ci.extra.length) rows.push({ k: 'Other separate pieces', v: String(ci.extra.length) });
-    var ab = allBox(); if (ci.main.s.t !== 'circle' || others.length) rows.push({ k: 'Overall size', v: lab(ab[2] - ab[0]) + ' × ' + lab(ab[3] - ab[1]) });
+    var allp = []; ci.items.forEach(function (q) { if (q.depth === 0) q.p.forEach(function (pt) { allp.push(pt); }); }); var ab = frameBox(allp, frameAng); if (ci.main.s.t !== 'circle' || others.length) rows.push({ k: 'Overall size', v: lab(ab[2] - ab[0]) + ' × ' + lab(ab[3] - ab[1]) });
     return rows;
   }
   function dimLine(c, x0, y0, x1, y1, t) {
@@ -1137,30 +1165,30 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     if (!ci || !ci.main) { empty.style.display = ''; wrap.style.display = 'none'; lastSig = ''; return; }
     empty.style.display = 'none'; wrap.style.display = 'block';
     var rows = confRows(ci), sig = JSON.stringify(rows) + unit(); if (sig !== lastSig) { $('ok').checked = false; lastSig = sig; }
-    var b = bbox(ci.main.s), bw = Math.max(b[2] - b[0], 1), bh = Math.max(b[3] - b[1], 1), mg = 62, availW = Math.max(240, (wrap.clientWidth || 320) - 16), s = (availW - 2 * mg) / bw;
+    var b = ci.main.s.t === 'circle' ? bbox(ci.main.s) : frameBox(ci.main.p, frameAng), bw = Math.max(b[2] - b[0], 1), bh = Math.max(b[3] - b[1], 1), mg = 62, availW = Math.max(240, (wrap.clientWidth || 320) - 16), s = (availW - 2 * mg) / bw;
     if (bh * s + 2 * mg > 440) s = (440 - 2 * mg) / bh;
     var CW = Math.round(bw * s + 2 * mg), CH = Math.round(bh * s + 2 * mg), cvv = $('ccv'), dpr = window.devicePixelRatio || 1, c = cvv.getContext('2d');
     cvv.style.width = CW + 'px'; cvv.style.height = CH + 'px'; cvv.width = Math.round(CW * dpr); cvv.height = Math.round(CH * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.fillStyle = '#ffffff'; c.fillRect(0, 0, CW, CH);
     var X = function (x) { return (x - b[0]) * s + mg; }, Y = function (y) { return (y - b[1]) * s + mg; };
-    c.beginPath(); ci.items.forEach(function (q) { q.p.forEach(function (pt, i) { if (i) c.lineTo(X(pt[0]), Y(pt[1])); else c.moveTo(X(pt[0]), Y(pt[1])); }); c.closePath(); });
+    c.beginPath(); ci.items.forEach(function (q) { q.p.forEach(function (pt0, i) { var pt = toUV(pt0); if (i) c.lineTo(X(pt[0]), Y(pt[1])); else c.moveTo(X(pt[0]), Y(pt[1])); }); c.closePath(); });
     c.fillStyle = '#4a6a8a'; c.fill('evenodd'); c.lineWidth = 2; c.strokeStyle = '#0F2A43'; c.lineJoin = 'round'; c.stroke();
     var bot = Y(b[3]) + 26, rgt = X(b[2]) + 26;
     c.save(); c.strokeStyle = 'rgba(196,106,12,0.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(b[0]), Y(b[3])); c.lineTo(X(b[0]), bot + 6); c.moveTo(X(b[2]), Y(b[3])); c.lineTo(X(b[2]), bot + 6); c.stroke(); c.restore();
     dimLine(c, X(b[0]), bot, X(b[2]), bot, ci.main.s.t === 'circle' ? 'OD ⌀ ' + lab(ci.main.s.d) : lab(bw));
     if (ci.main.s.t !== 'circle') { c.save(); c.strokeStyle = 'rgba(196,106,12,0.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(b[2]), Y(b[1])); c.lineTo(rgt + 6, Y(b[1])); c.moveTo(X(b[2]), Y(b[3])); c.lineTo(rgt + 6, Y(b[3])); c.stroke(); c.restore(); dimLine(c, rgt, Y(b[1]), rgt, Y(b[3]), lab(bh)); }
-    var mcx = (b[0] + b[2]) / 2, mcy = (b[1] + b[3]) / 2, many = ci.holes.length > 7, seen = {};
+    var mcx = (b[0] + b[2]) / 2, mcy = (b[1] + b[3]) / 2, many = ci.holes.length > 7, seen = {}, mbx = bbox(ci.main.s), mxx = (mbx[0] + mbx[2]) / 2, mxy = (mbx[1] + mbx[3]) / 2;
     ci.holes.forEach(function (h) {
-      var hb = bbox(h.s), hx = (hb[0] + hb[2]) / 2, hy = (hb[1] + hb[3]) / 2, key = sdesc(h.s), isCenter = inPoly([mcx, mcy], h.p) && h.a > 0.12 * ci.main.a;
+      var hb0 = bbox(h.s), huv = toUV([(hb0[0] + hb0[2]) / 2, (hb0[1] + hb0[3]) / 2]), hb = [huv[0] - (hb0[2] - hb0[0]) / 2, 0, huv[0] + (hb0[2] - hb0[0]) / 2, 0], hx = huv[0], hy = huv[1], key = sdesc(h.s), isCenter = inPoly([mxx, mxy], h.p) && h.a > 0.12 * ci.main.a;
       if (!isCenter) { if (seen[key]) return; seen[key] = 1; }
       var cntK = ci.holes.filter(function (q) { return sdesc(q.s) === key; }).length, px0 = X(hx), py0 = Y(hy);
       if (!isCenter) { var dxh = hx - mcx, dyh = hy - mcy, dl = Math.hypot(dxh, dyh) || 1, off = (hb[2] - hb[0]) * s / 2 + 18; px0 += dxh / dl * off; py0 += dyh / dl * off; c.beginPath(); c.moveTo(X(hx), Y(hy)); c.lineTo(px0, py0); c.lineWidth = 1; c.strokeStyle = '#0F2A43'; c.stroke(); }
       pill(c, px0, py0, (isCenter ? 'ID ' : (cntK > 1 ? cntK + '× ' : '')) + sdesc(h.s), '#0F2A43');
     });
     var h = '<table style="border-collapse: collapse; width: 100%;">'; rows.forEach(function (r, i) { h += '<tr style="border-top: ' + (i ? '1px solid #e6edf5' : 'none') + ';"><td style="padding: 6px 6px; color: #555;">' + esc(r.k) + '</td><td style="padding: 6px 6px; font-weight: bold; text-align: right;' + (r.big ? ' font-size: 17px; color: #0F2A43;' : '') + '">' + esc(r.v) + '</td></tr>'; }); h += '</table>';
-    $('clist').innerHTML = h; window.__gdConfirmRows = rows; $('scalelab').textContent = ci.main.s.t === 'circle' ? 'diameter' : 'width'; $('scaleu').textContent = unit() === 'in' ? 'in' : 'mm'; $('scaleto').placeholder = fmt(mainDim(ci));
+    $('clist').innerHTML = h; window.__gdConfirmRows = rows; $('scalelab').textContent = ci.main.s.t === 'circle' ? 'diameter' : 'longest side'; $('scaleu').textContent = unit() === 'in' ? 'in' : 'mm'; $('scaleto').placeholder = fmt(mainDim(ci));
   }
-  function mainDim(ci) { var b = bbox(ci.main.s); return ci.main.s.t === 'circle' ? ci.main.s.d : b[2] - b[0]; }
+  function mainDim(ci) { if (ci.main.s.t === 'circle') return ci.main.s.d; var fb = frameBox(ci.main.p, frameAng); return fb[2] - fb[0]; }
   function scaleAll(k) {
     shapes.forEach(function (s) { if (s.t === 'line') s.pts = s.pts.map(function (p) { return [p[0] * k, p[1] * k]; }); else if (s.t === 'circle') { s.cx *= k; s.cy *= k; s.d *= k; } else { s.x *= k; s.y *= k; s.w *= k; s.h *= k; if (s.r) s.r *= k; } });
     if (under && P) { P.calib = (P.calib || 1) * k; setScale(under.sc * k); }
@@ -1185,7 +1213,7 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
   function summary0() {
     var b = allBox();
     var g = gasketGeo(), m = MATERIALS[selMat], q = quote(g, m, qtyNow());
-    return 'Service: custom gasket drawing\nOverall size: ' + lab(b[2] - b[0]) + ' x ' + lab(b[3] - b[1]) + ' (' + n3((b[2] - b[0]) / MM) + ' x ' + n3((b[3] - b[1]) / MM) + ' in)\nShapes: ' + shapes.length + (g.open ? ' (' + g.open + ' open lines not counted)' : '') + '\nOutside area: ' + (Math.round(g.outer / MM2_PER_IN2 * 100) / 100) + ' sq in, cut-outs: ' + g.holes + ', material used: ' + (Math.round(g.net / MM2_PER_IN2 * 100) / 100) + ' sq in\nMaterial: ' + m.name + ' (volume ' + (Math.round(q.volCm3 * 100) / 100) + ' cm3 / ' + (Math.round(q.volIn3 * 1000) / 1000) + ' in3 each)\nQuantity: ' + qtyNow() + '\nEstimated price each: ' + money(q.each) + ', startup fee ' + money(SETUP_FEE) + ', shipping ' + (q.ship ? money(q.ship) : 'free') + ', estimated total ' + money(q.total) + '\nCompany: ' + (val('company') || '(not given)') + (P && P.coin ? '\nStarted from a photo with a ' + $('coin').options[$('coin').selectedIndex].text + ' for scale' : '');
+    return 'Service: custom gasket drawing\nOverall size: ' + lab(b[2] - b[0]) + ' x ' + lab(b[3] - b[1]) + ' (' + n3((b[2] - b[0]) / MM) + ' x ' + n3((b[3] - b[1]) / MM) + ' in)\nShapes: ' + shapes.length + (g.open ? ' (' + g.open + ' open lines not counted)' : '') + '\nOutside area: ' + (Math.round(g.outer / MM2_PER_IN2 * 100) / 100) + ' sq in, cut-outs: ' + g.holes + ', material used: ' + (Math.round(g.net / MM2_PER_IN2 * 100) / 100) + ' sq in\nMaterial: ' + m.name + ' (' + (matInfo(m).foam ? 'foam, ' : 'solid sheet, ') + tempText(matInfo(m)) + ')\nQuantity: ' + qtyNow() + '\nEstimated price each: ' + money(q.each) + ', startup fee ' + money(SETUP_FEE) + ', shipping ' + (q.ship ? money(q.ship) : 'free') + ', estimated total ' + money(q.total) + '\nCompany: ' + (val('company') || '(not given)') + (P && P.coin ? '\nStarted from a photo with a ' + $('coin').options[$('coin').selectedIndex].text + ' for scale' : '');
   }
   var sendBtn = $('send');
   sendBtn.addEventListener('click', function () {
