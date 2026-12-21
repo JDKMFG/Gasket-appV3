@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JDK Gasket Drawing</title>
+<meta name="theme-color" content="#0F2A43">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JDK Gaskets">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html, body { margin: 0; padding: 0; background: #F7F5EF; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#app-head { background: #0F2A43; color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 50; }
+#app-head img { width: 32px; height: 32px; border-radius: 8px; }
+#app-head b { font: bold 16px Arial, Helvetica, sans-serif; }
+#app-head span { font: 12px Arial, Helvetica, sans-serif; opacity: .8; display: block; }
+#app-main { padding: 12px; }
+#gd-root h2 { display: none; }
+#gd-root button, #gd-root select, #gd-root input { min-height: 40px; }
+#gd-root input, #gd-root select, #gd-root textarea { font-size: 16px !important; }
+#gd-root input[type=range] { min-height: 30px; }
+</style>
+</head>
+<body>
+<div id="app-head"><img src="icon-192.png" alt=""><div><b>JDK Gasket Drawing</b><span>JDK Manufacturing, Loveland CO</span></div></div>
+<div id="app-main">
+<!-- JDK Manufacturing: gasket drawing tool. Paste into a Square "Embed Code" block. Everything runs in the visitor's browser; nothing is uploaded unless they click "Send my drawing". -->
+<style class="jdk-brand">
+.jdk-ui { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #1b2a3a; }
+.jdk-ui h2, .jdk-ui h3 { display: inline-block; color: #0F2A43 !important; font-size: 25px !important; margin: 0 0 12px !important; padding-bottom: 5px; border-bottom: 4px solid #F28C28; letter-spacing: .2px; }
+.jdk-ui h2 + p, .jdk-ui h3 + p { color: #4a5b6c !important; }
+.jdk-ui .jdk-drop { border: 2px dashed #7db1e6 !important; border-radius: 18px !important; background: #f3f9ff !important; }
+.jdk-ui .jdk-drop input[type=file] { border: 0 !important; background: transparent !important; }
+.jdk-ui .jdk-drop.jdk-over, .jdk-ui .jdk-drop:hover { background: #e6f1fc !important; }
+/* panels */
+.jdk-ui .jdk-panel { border: 1.5px solid #b7d3ee !important; border-radius: 18px !important; box-shadow: 0 4px 16px rgba(15,42,67,.07); }
+.jdk-ui .jdk-panel .jdk-panel { box-shadow: none !important; border-radius: 14px !important; }
+.jdk-ui .jdk-view { border-radius: 16px !important; box-shadow: inset 0 0 0 1px rgba(43,120,201,.08) !important; }
+.jdk-ui .jdk-soft { background: #f1f7fe !important; border: 1.5px solid #cfe2f5 !important; border-radius: 14px !important; }
+.jdk-ui .jdk-warn { border-radius: 14px !important; }
+/* section headings get a blue bubble */
+.jdk-ui .jdk-h { color: #0F2A43 !important; font-size: 14.5px !important; letter-spacing: .2px; }
+.jdk-ui .jdk-h::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #2b78c9; box-shadow: 0 0 0 4px #d6e8fa; margin: 0 11px 0 3px; vertical-align: 1px; }
+.jdk-ui label { color: #16385a; }
+/* fields */
+.jdk-ui input[type=text], .jdk-ui input[type=number], .jdk-ui input[type=email], .jdk-ui input[type=tel], .jdk-ui input:not([type]), .jdk-ui select, .jdk-ui textarea {
+  border: 1.5px solid #b7d3ee !important; border-radius: 999px !important; background-color: #f6faff !important; color: #0F2A43 !important; padding: 9px 15px !important; outline: none; transition: border-color .15s, box-shadow .15s; }
+.jdk-ui textarea { border-radius: 16px !important; }
+.jdk-ui select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b78c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 15px center !important; background-size: 12px 8px !important; padding-right: 38px !important; cursor: pointer; }
+.jdk-ui .jdk-combo { position: relative; }
+.jdk-ui .jdk-combo input[type=text] { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b78c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 15px center !important; background-size: 12px 8px !important; padding-right: 38px !important; cursor: text; }
+.jdk-ui .jdk-pop { position: absolute; left: 0; right: 0; top: 100%; margin-top: 6px; z-index: 50; background: #fff; border: 1.5px solid #b7d3ee; border-radius: 16px; box-shadow: 0 10px 28px rgba(15,42,67,.2); padding: 6px; max-height: 260px; overflow-y: auto; min-width: 150px; }
+.jdk-ui .jdk-opt { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 999px; font-size: 13px; color: #0F2A43; cursor: pointer; font-weight: 600; }
+.jdk-ui .jdk-opt:hover, .jdk-ui .jdk-opt.jdk-cur { background: #e6f1fc; }
+.jdk-ui .jdk-opt.jdk-sel { background: #0F2A43; color: #fff; }
+.jdk-ui .jdk-off { font-size: 11px; font-weight: bold; color: #1a6b3a; background: #e3f5ea; border-radius: 999px; padding: 2px 9px; }
+.jdk-ui .jdk-opt.jdk-sel .jdk-off { background: #F28C28; color: #fff; }
+.jdk-ui input:focus, .jdk-ui select:focus, .jdk-ui textarea:focus { border-color: #2b78c9 !important; box-shadow: 0 0 0 4px rgba(43,120,201,.2) !important; }
+.jdk-ui input:hover:not(:focus), .jdk-ui select:hover:not(:focus) { border-color: #7db1e6 !important; }
+.jdk-ui input[type=file] { border: 2px dashed #7db1e6 !important; border-radius: 18px !important; background: #f3f9ff !important; padding: 14px !important; color: #0F2A43 !important; cursor: pointer; }
+.jdk-ui input[type=file]::file-selector-button { background: #0F2A43; color: #fff; border: 0; border-radius: 999px; padding: 8px 18px; margin-right: 14px; cursor: pointer; font-weight: bold; font-family: inherit; }
+.jdk-ui input[type=file]::-webkit-file-upload-button { background: #0F2A43; color: #fff; border: 0; border-radius: 999px; padding: 8px 18px; margin-right: 14px; cursor: pointer; font-weight: bold; }
+.jdk-ui input[type=checkbox], .jdk-ui input[type=radio], .jdk-ui input[type=range] { accent-color: #2b78c9; }
+.jdk-ui input[type=checkbox], .jdk-ui input[type=radio] { width: 17px; height: 17px; vertical-align: -3px; margin-right: 6px; cursor: pointer; }
+.jdk-ui input[type=color] { border: 2px solid #b7d3ee !important; border-radius: 12px !important; padding: 2px !important; background: #fff !important; cursor: pointer; }
+.jdk-ui summary { display: inline-block; list-style: none; padding: 6px 15px; border: 1.5px solid #b7d3ee; border-radius: 999px; color: #1d5fa8 !important; background: #f3f9ff; font-weight: bold; cursor: pointer; }
+.jdk-ui summary::-webkit-details-marker { display: none; }
+.jdk-ui summary:hover { background: #e3f0fc; }
+/* buttons */
+.jdk-ui button { font-family: inherit; transition: transform .12s, filter .12s, box-shadow .12s, background .12s; }
+.jdk-ui .jdk-btn-o { background: linear-gradient(#f89d3f, #f28c28) !important; border-radius: 999px !important; padding: 12px 28px !important; letter-spacing: .3px; box-shadow: 0 4px 12px rgba(242,140,40,.38); }
+.jdk-ui .jdk-btn-n { border-radius: 999px !important; box-shadow: 0 4px 12px rgba(15,42,67,.28); letter-spacing: .2px; }
+.jdk-ui .jdk-btn-o:hover, .jdk-ui .jdk-btn-n:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.jdk-ui .jdk-btn-g { background: #fff !important; border: 1.5px solid #2b78c9 !important; color: #1d5fa8 !important; border-radius: 999px !important; font-weight: bold; }
+.jdk-ui .jdk-btn-g:hover { background: #eaf3fc !important; }
+.jdk-ui button:disabled { cursor: default; filter: grayscale(.2); }
+/* tabs (quote tools page) */
+.jdk-ui [role=tablist] { border-bottom: 0 !important; gap: 10px !important; }
+.jdk-ui [role=tab] { border-radius: 999px !important; border: 1.5px solid #b7d3ee !important; background: #f1f7fe !important; color: #0F2A43 !important; padding: 10px 8px !important; box-shadow: none; }
+.jdk-ui [role=tab][aria-selected=true] { background: #0F2A43 !important; color: #fff !important; border-color: #0F2A43 !important; box-shadow: 0 4px 12px rgba(15,42,67,.28); }
+.jdk-ui [role=tab]:hover { filter: brightness(.97); }
+</style>
+<div class="jdk-ui">
+<style>
+#gd-root button.gd-on { background: #0F2A43 !important; color: #fff !important; border-color: #0F2A43 !important; }
+#gd-root .gd-num { width: 100%; box-sizing: border-box; }
+#gd-root table.gd-pts { border-collapse: collapse; width: 100%; font-size: 12px; }
+#gd-root table.gd-pts td, #gd-root table.gd-pts th { padding: 3px 4px; text-align: left; vertical-align: middle; }
+</style>
+<div id="gd-root" style="max-width: 900px; margin: 0 auto; font-family: Arial, Helvetica, sans-serif; color: #222;">
+  <h2 style="margin: 0 0 6px; font-size: 22px; color: #0F2A43;">Gasket Drawing Tool</h2>
+  <p style="margin: 0 0 14px; font-size: 13px; color: #555; line-height: 1.45;">Draw your gasket with straight lines, circles, rectangles and slots, then type in exact measurements. Or upload a photo of your part next to a coin and we trace a rough outline for you to fine-tune. When it looks right, send it to us and we will quote and cut it. Your drawing stays on your device unless you tap "Send my drawing".</p>
+
+  <div class="jdk-panel" style="padding: 14px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;">
+    <div class="jdk-h" style="font-size: 13px; font-weight: bold; margin-bottom: 6px;">Start from a photo (optional)</div>
+    <div style="font-size: 12px; color: #555; line-height: 1.5; margin-bottom: 8px;">Lay the gasket flat on a plain, contrasting surface (white paper works well) with a coin next to it. Take the picture from straight above. Then tap the left and right edges of the coin so we know the scale.</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+      <button class="jdk-btn-o" type="button" id="gd-cam" style="padding: 11px 16px; background: #F28C28; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold;">Take a photo</button>
+      <span style="font-size: 12px; color: #777;">or choose one:</span>
+    </div>
+    <input type="file" id="gd-photo" accept="image/*" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: #fff;; margin-top: 8px;">
+    <input type="file" id="gd-photocam" accept="image/*" capture="environment" style="display: none;">
+    <div id="gd-pbody" style="display: none; margin-top: 12px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+        <label style="flex: 1 1 180px; font-size: 12px; font-weight: bold;">The coin in the photo
+          <select id="gd-coin" style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff;"><option value="24.26">US quarter (0.955 in)</option><option value="19.05">US penny (0.750 in)</option><option value="21.21">US nickel (0.835 in)</option><option value="17.91">US dime (0.705 in)</option><option value="30.61">US half dollar (1.205 in)</option><option value="26.49">US dollar coin (1.043 in)</option></select></label>
+        <label style="flex: 1 1 160px; font-size: 12px; font-weight: bold;">Edge sensitivity: <span id="gd-sens-out">45</span>
+          <input type="range" id="gd-sens" min="12" max="140" value="45" style="width: 100%; margin-top: 8px;"></label>
+        <label style="flex: 1 1 160px; font-size: 12px; font-weight: bold;">Outline detail: <span id="gd-detail-out">medium</span>
+          <input type="range" id="gd-detail" min="1" max="5" value="3" style="width: 100%; margin-top: 8px;"></label>
+      </div>
+      <div id="gd-pstep" style="margin: 10px 0 6px; font-size: 12px; font-weight: bold; color: #1d5fa8;"></div>
+      <div class="jdk-panel" style="position: relative; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; background: #f3f6fa;"><canvas id="gd-pcv" style="width: 100%; display: block; cursor: crosshair;"></canvas></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center;">
+        <button class="jdk-btn-g" type="button" id="gd-repick" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Tap the coin again</button>
+        <button class="jdk-btn-n" type="button" id="gd-use" style="padding: 9px 16px; background: #0F2A43; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">Use this outline</button>
+        <button class="jdk-btn-g" type="button" id="gd-nophoto" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Remove the photo</button>
+        <span id="gd-pnote" style="font-size: 12px; color: #555;"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="jdk-panel" style="margin-top: 14px; padding: 14px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;">
+    <div class="jdk-h" style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Draw your gasket</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+      <label style="flex: 0 1 130px; font-size: 12px; font-weight: bold;">Measure in
+        <select id="gd-units" style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff;"><option value="in">Inches</option><option value="mm">Millimeters</option></select></label>
+      <label style="flex: 0 1 150px; font-size: 12px; font-weight: bold;">Snap to
+        <select id="gd-snap" style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff;"></select></label>
+      <label style="font-size: 13px; padding-bottom: 8px;"><input type="checkbox" id="gd-snappts" checked> Snap to corners and centers</label>
+      <label id="gd-underwrap" style="font-size: 13px; padding-bottom: 8px; display: none;"><input type="checkbox" id="gd-under" checked> Show the photo behind</label>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px;">
+      <button type="button" class="gd-tool gd-on jdk-btn-g" data-tool="select" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Select and move</button>
+      <button type="button" class="gd-tool jdk-btn-g" data-tool="line" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Lines</button>
+      <button type="button" class="gd-tool jdk-btn-g" data-tool="circle" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Circle</button>
+      <button type="button" class="gd-tool jdk-btn-g" data-tool="rect" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Rectangle</button>
+      <button type="button" class="gd-tool jdk-btn-g" data-tool="slot" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Slot</button>
+      <span style="flex: 1 1 10px;"></span>
+      <button class="jdk-btn-g" type="button" id="gd-undo" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Undo</button>
+      <button class="jdk-btn-g" type="button" id="gd-redo" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Redo</button>
+      <button class="jdk-btn-g" type="button" id="gd-fit" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Fit to screen</button>
+    </div>
+    <div id="gd-hint" style="font-size: 12px; color: #1d5fa8; min-height: 18px; margin-bottom: 6px;"></div>
+    <div style="border: 1px solid #cfd8e3; border-radius: 8px; overflow: hidden; background: #fff;"><canvas id="gd-cv" tabindex="0" style="width: 100%; height: 58vh; min-height: 320px; display: block; cursor: default; touch-action: none; outline: none;"></canvas></div>
+    <div id="gd-linebar" style="display: none; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; padding: 10px; background: #f3f9ff; border: 1px solid #cfe2f6; border-radius: 8px;">
+      <div style="font-size: 12px; font-weight: bold; flex: 1 1 100%;">Next line: type an exact length and angle, or just tap on the drawing</div>
+      <label style="flex: 1 1 110px; font-size: 12px; font-weight: bold;">Length <span id="gd-lu"></span><input type="number" id="gd-len" min="0" step="any" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box;"></label>
+      <label style="flex: 1 1 110px; font-size: 12px; font-weight: bold;">Angle (degrees)<input type="number" id="gd-ang" step="any" value="0" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box;"></label>
+      <button class="jdk-btn-g" type="button" id="gd-addpt" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Add line</button>
+      <button class="jdk-btn-g" type="button" id="gd-finish" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Finish</button>
+      <button class="jdk-btn-g" type="button" id="gd-closeshape" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Close the shape</button>
+    </div>
+    <div style="margin-top: 6px; font-size: 11px; color: #888; line-height: 1.5;">Scroll to zoom. Drag the empty background to move around, and pinch with two fingers to zoom. Lines: tap to place points, then Finish to stop, hold Shift for straight and 45&deg; lines. Tap your first point again to close the shape. Delete removes the selected shape.</div>
+    <div class="jdk-warn" id="gd-warn" style="display: none; margin-top: 10px; padding: 8px 10px; background: #fff4e5; border: 1px solid #f0c987; border-radius: 4px; font-size: 12px; color: #7a4b00; line-height: 1.5;"></div>
+    <div id="gd-props" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee;"></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+      <button class="jdk-btn-g" type="button" id="gd-clear" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Start over</button>
+    </div>
+  </div>
+
+  <div class="jdk-panel" style="margin-top: 14px; padding: 14px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;">
+    <div id="gd-stats" style="font-size: 12px; color: #444; line-height: 1.6;"></div>
+    <div style="margin-top: 14px; border-top: 1px solid #eee; padding-top: 12px;">
+      <div class="jdk-h" style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">Want us to make it?</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+        <label style="flex: 0 1 140px; font-size: 12px; font-weight: bold;">How many gaskets
+          <input type="text" id="gd-qty" value="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box;"></label>
+        <div id="gd-pnote2" style="flex: 1 1 260px; font-size: 12px; color: #555; line-height: 1.5; padding-bottom: 6px;"></div>
+      </div>
+      <div style="font-size: 12px; font-weight: bold; margin: 12px 0 6px;">Pick your material</div>
+      <div id="gd-pricebox" style="overflow-x: auto;"></div>
+      <div id="gd-pricefoot" style="margin-top: 8px; font-size: 12px; color: #444; line-height: 1.5;"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;">
+        <label style="flex: 2 1 160px; font-size: 12px; font-weight: bold;">Your name
+          <input type="text" id="gd-name" autocomplete="name" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box;"></label>
+        <label style="flex: 2 1 160px; font-size: 12px; font-weight: bold;">Company (optional)
+          <input type="text" id="gd-company" autocomplete="organization" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box;"></label>
+        <label style="flex: 2 1 180px; font-size: 12px; font-weight: bold;">Email
+          <input type="email" id="gd-email" autocomplete="email" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box;"></label>
+        <input type="text" id="gd-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;">
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center;">
+        <button class="jdk-btn-o" type="button" id="gd-send" style="padding: 11px 20px; background: #F28C28; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold;">Send my drawing</button>
+        <button class="jdk-btn-g" type="button" id="gd-mail" style="padding: 10px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Copy Information</button>
+      </div>
+      <div id="gd-msg" style="margin-top: 8px; font-size: 12px; color: #1a6b3a; min-height: 16px;"></div>
+      <div style="margin-top: 6px; font-size: 11px; color: #888;">Estimate only. We confirm the final price and shipping after we check your drawing. Your drawing is sent to us as a clean SVG file of black lines in millimeters.</div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+(function () {
+  'use strict';
+  // ================= SETTINGS: EDIT THESE =================
+  var SEND_URL = window.JDK_SEND_URL || 'https://script.google.com/macros/s/AKfycbxueP8PtoPWKQeK71h0DtZ3hy92-G8jrENnrFWu0QnX6Bn59_FJwIunO2nwPYVraQHY/exec';
+  var REQUEST_EMAIL = window.JDK_REQUEST_EMAIL || 'joelprather@jdkmanufacturing.com';
+
+  // "Copy Information": copies the request details to the clipboard so the customer can paste them into an email
+  var jdkMail = { set href(u) {
+    var m = /^mailto:([^?]*)\?subject=([^&]*)&body=([\s\S]*)$/.exec(u), to = REQUEST_EMAIL, sub = '', body = u;
+    try { if (m) { to = decodeURIComponent(m[1]) || to; sub = decodeURIComponent(m[2]); body = decodeURIComponent(m[3]); } } catch (e) {}
+    var txt = 'Send to: ' + to + '\nSubject: ' + sub + '\n\n' + body;
+    function toast(ok) {
+      var t = document.createElement('div');
+      t.style.cssText = 'position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99999; max-width: 90%; padding: 12px 18px; border-radius: 8px; font: 14px/1.4 Arial, sans-serif; color: #fff; background: ' + (ok ? '#0F2A43' : '#B3261E') + '; box-shadow: 0 4px 16px rgba(0,0,0,.3);';
+      t.textContent = ok ? 'Copied! Paste it into an email to ' + to + ' and attach your file.' : 'Sorry, we could not copy. Please email your details to ' + to + '.';
+      document.body.appendChild(t); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 8000);
+    }
+    function old() { try { var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position: fixed; opacity: 0; left: 0; top: 0;'; document.body.appendChild(ta); ta.focus(); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); toast(ok); } catch (e) { toast(false); } }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(true); }, old); else old(); } catch (e) { old(); }
+  } };
+  // ========================================================
+  var $ = function (id) { return document.getElementById('gd-' + id); };
+// ===== geometry core (no page code): contour tracing, simplifying, triangulating, extruding, STL =====
+// ---- earcut (polygon triangulation with holes) ----
+function Node(i, x, y) { this.i = i; this.x = x; this.y = y; this.prev = null; this.next = null; this.steiner = false; }
+function earcut(data, holeIndices) {
+  var hasHoles = holeIndices && holeIndices.length, outerLen = hasHoles ? holeIndices[0] * 2 : data.length;
+  var outerNode = linkedList(data, 0, outerLen, true), triangles = [];
+  if (!outerNode || outerNode.next === outerNode.prev) return triangles;
+  if (hasHoles) outerNode = eliminateHoles(data, holeIndices, outerNode);
+  earcutLinked(outerNode, triangles, 0);
+  return triangles;
+}
+function linkedList(data, start, end, clockwise) {
+  var i, last;
+  if (clockwise === (signedAreaD(data, start, end) > 0)) { for (i = start; i < end; i += 2) last = insertNode(i / 2, data[i], data[i + 1], last); }
+  else { for (i = end - 2; i >= start; i -= 2) last = insertNode(i / 2, data[i], data[i + 1], last); }
+  if (last && equals(last, last.next)) { removeNode(last); last = last.next; }
+  return last;
+}
+function signedAreaD(data, start, end) { var sum = 0; for (var i = start, j = end - 2; i < end; i += 2) { sum += (data[j] - data[i]) * (data[i + 1] + data[j + 1]); j = i; } return sum; }
+function filterPoints(start, end) {
+  if (!start) return start; if (!end) end = start;
+  var p = start, again;
+  do {
+    again = false;
+    if (!p.steiner && (equals(p, p.next) || area(p.prev, p, p.next) === 0)) { removeNode(p); p = end = p.prev; if (p === p.next) break; again = true; }
+    else p = p.next;
+  } while (again || p !== end);
+  return end;
+}
+function earcutLinked(ear, triangles, pass) {
+  if (!ear) return;
+  var stop = ear, prev, next;
+  while (ear.prev !== ear.next) {
+    prev = ear.prev; next = ear.next;
+    if (isEar(ear)) { triangles.push(prev.i, ear.i, next.i); removeNode(ear); ear = next.next; stop = next.next; continue; }
+    ear = next;
+    if (ear === stop) {
+      if (!pass) earcutLinked(filterPoints(ear), triangles, 1);
+      else if (pass === 1) { ear = cureLocalIntersections(filterPoints(ear), triangles); earcutLinked(ear, triangles, 2); }
+      else if (pass === 2) splitEarcut(ear, triangles);
+      break;
+    }
+  }
+}
+function isEar(ear) {
+  var a = ear.prev, b = ear, c = ear.next;
+  if (area(a, b, c) >= 0) return false;
+  var p = ear.next.next;
+  while (p !== ear.prev) {
+    if (pointInTriangle(a.x, a.y, b.x, b.y, c.x, c.y, p.x, p.y) && area(p.prev, p, p.next) >= 0) return false;
+    p = p.next;
+  }
+  return true;
+}
+function cureLocalIntersections(start, triangles) {
+  var p = start;
+  do {
+    var a = p.prev, b = p.next.next;
+    if (!equals(a, b) && intersects(a, p, p.next, b) && locallyInside(a, b) && locallyInside(b, a)) {
+      triangles.push(a.i, p.i, b.i); removeNode(p); removeNode(p.next); p = start = b;
+    }
+    p = p.next;
+  } while (p !== start);
+  return filterPoints(p);
+}
+function splitEarcut(start, triangles) {
+  var a = start;
+  do {
+    var b = a.next.next;
+    while (b !== a.prev) {
+      if (a.i !== b.i && isValidDiagonal(a, b)) {
+        var c = splitPolygon(a, b);
+        a = filterPoints(a, a.next); c = filterPoints(c, c.next);
+        earcutLinked(a, triangles, 0); earcutLinked(c, triangles, 0); return;
+      }
+      b = b.next;
+    }
+    a = a.next;
+  } while (a !== start);
+}
+function eliminateHoles(data, holeIndices, outerNode) {
+  var queue = [], i, len, start, end, list;
+  for (i = 0, len = holeIndices.length; i < len; i++) {
+    start = holeIndices[i] * 2; end = i < len - 1 ? holeIndices[i + 1] * 2 : data.length;
+    list = linkedList(data, start, end, false);
+    if (list === list.next) list.steiner = true;
+    queue.push(getLeftmost(list));
+  }
+  queue.sort(function (a, b) { return a.x - b.x; });
+  for (i = 0; i < queue.length; i++) outerNode = eliminateHole(queue[i], outerNode);
+  return outerNode;
+}
+function eliminateHole(hole, outerNode) {
+  var bridge = findHoleBridge(hole, outerNode);
+  if (!bridge) return outerNode;
+  var bridgeReverse = splitPolygon(bridge, hole);
+  filterPoints(bridgeReverse, bridgeReverse.next);
+  return filterPoints(bridge, bridge.next);
+}
+function findHoleBridge(hole, outerNode) {
+  var p = outerNode, hx = hole.x, hy = hole.y, qx = -Infinity, m;
+  do {
+    if (hy <= p.y && hy >= p.next.y && p.next.y !== p.y) {
+      var x = p.x + (hy - p.y) * (p.next.x - p.x) / (p.next.y - p.y);
+      if (x <= hx && x > qx) { qx = x; m = p.x < p.next.x ? p : p.next; if (x === hx) return m; }
+    }
+    p = p.next;
+  } while (p !== outerNode);
+  if (!m) return null;
+  var stop = m, mx = m.x, my = m.y, tanMin = Infinity, tan;
+  p = m;
+  do {
+    if (hx >= p.x && p.x >= mx && hx !== p.x && pointInTriangle(hy < my ? hx : qx, hy, mx, my, hy < my ? qx : hx, hy, p.x, p.y)) {
+      tan = Math.abs(hy - p.y) / (hx - p.x);
+      if (locallyInside(p, hole) && (tan < tanMin || (tan === tanMin && (p.x > m.x || (p.x === m.x && sectorContainsSector(m, p)))))) { m = p; tanMin = tan; }
+    }
+    p = p.next;
+  } while (p !== stop);
+  return m;
+}
+function sectorContainsSector(m, p) { return area(m.prev, m, p.prev) < 0 && area(p.next, m, m.next) < 0; }
+function getLeftmost(start) { var p = start, leftmost = start; do { if (p.x < leftmost.x || (p.x === leftmost.x && p.y < leftmost.y)) leftmost = p; p = p.next; } while (p !== start); return leftmost; }
+function pointInTriangle(ax, ay, bx, by, cx, cy, px, py) { return (cx - px) * (ay - py) >= (ax - px) * (cy - py) && (ax - px) * (by - py) >= (bx - px) * (ay - py) && (bx - px) * (cy - py) >= (cx - px) * (by - py); }
+function isValidDiagonal(a, b) {
+  return a.next.i !== b.i && a.prev.i !== b.i && !intersectsPolygon(a, b) &&
+    (locallyInside(a, b) && locallyInside(b, a) && middleInside(a, b) && (area(a.prev, a, b.prev) || area(a, b.prev, b)) ||
+      equals(a, b) && area(a.prev, a, a.next) > 0 && area(b.prev, b, b.next) > 0);
+}
+function area(p, q, r) { return (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y); }
+function equals(p1, p2) { return p1.x === p2.x && p1.y === p2.y; }
+function intersects(p1, q1, p2, q2) {
+  var o1 = sign(area(p1, q1, p2)), o2 = sign(area(p1, q1, q2)), o3 = sign(area(p2, q2, p1)), o4 = sign(area(p2, q2, q1));
+  if (o1 !== o2 && o3 !== o4) return true;
+  if (o1 === 0 && onSegment(p1, p2, q1)) return true; if (o2 === 0 && onSegment(p1, q2, q1)) return true;
+  if (o3 === 0 && onSegment(p2, p1, q2)) return true; if (o4 === 0 && onSegment(p2, q1, q2)) return true;
+  return false;
+}
+function onSegment(p, q, r) { return q.x <= Math.max(p.x, r.x) && q.x >= Math.min(p.x, r.x) && q.y <= Math.max(p.y, r.y) && q.y >= Math.min(p.y, r.y); }
+function sign(num) { return num > 0 ? 1 : num < 0 ? -1 : 0; }
+function intersectsPolygon(a, b) { var p = a; do { if (p.i !== a.i && p.next.i !== a.i && p.i !== b.i && p.next.i !== b.i && intersects(p, p.next, a, b)) return true; p = p.next; } while (p !== a); return false; }
+function locallyInside(a, b) { return area(a.prev, a, a.next) < 0 ? area(a, b, a.next) >= 0 && area(a, a.prev, b) >= 0 : area(a, b, a.prev) < 0 || area(a, a.next, b) < 0; }
+function middleInside(a, b) {
+  var p = a, inside = false, px = (a.x + b.x) / 2, py = (a.y + b.y) / 2;
+  do { if (((p.y > py) !== (p.next.y > py)) && p.next.y !== p.y && (px < (p.next.x - p.x) * (py - p.y) / (p.next.y - p.y) + p.x)) inside = !inside; p = p.next; } while (p !== a);
+  return inside;
+}
+function splitPolygon(a, b) {
+  var a2 = new Node(a.i, a.x, a.y), b2 = new Node(b.i, b.x, b.y), an = a.next, bp = b.prev;
+  a.next = b; b.prev = a; a2.next = an; an.prev = a2; b2.next = a2; a2.prev = b2; bp.next = b2; b2.prev = bp;
+  return b2;
+}
+function insertNode(i, x, y, last) {
+  var p = new Node(i, x, y);
+  if (!last) { p.prev = p; p.next = p; } else { p.next = last.next; p.prev = last; last.next.prev = p; last.next = p; }
+  return p;
+}
+function removeNode(p) { p.next.prev = p.prev; p.prev.next = p.next; }
+
+// ---- contour tracing (marching squares on a 0..255 image, border pixels must be 0) ----
+// returns array of rings [{pts:[x0,y0,x1,y1,...] in pixel units, area}] ; inside = value >= thr
+function traceContours(f, W, H, thr) {
+  var next = new Int32Array(2 * W * H).fill(-1);
+  var x, y, a, b, c, d, cs, idx, T, B, L, R, avg;
+  for (y = 0; y < H - 1; y++) for (x = 0; x < W - 1; x++) {
+    idx = y * W + x; a = f[idx] >= thr ? 1 : 0; b = f[idx + 1] >= thr ? 2 : 0; c = f[idx + W + 1] >= thr ? 4 : 0; d = f[idx + W] >= thr ? 8 : 0;
+    cs = a | b | c | d; if (cs === 0 || cs === 15) continue;
+    T = idx * 2; B = (idx + W) * 2; L = idx * 2 + 1; R = (idx + 1) * 2 + 1;
+    switch (cs) {
+      case 1: next[L] = T; break; case 2: next[T] = R; break; case 3: next[L] = R; break; case 4: next[R] = B; break;
+      case 5: avg = (f[idx] + f[idx + 1] + f[idx + W] + f[idx + W + 1]) / 4; if (avg >= thr) { next[R] = T; next[L] = B; } else { next[L] = T; next[R] = B; } break;
+      case 6: next[T] = B; break; case 7: next[L] = B; break; case 8: next[B] = L; break; case 9: next[B] = T; break;
+      case 10: avg = (f[idx] + f[idx + 1] + f[idx + W] + f[idx + W + 1]) / 4; if (avg >= thr) { next[T] = L; next[B] = R; } else { next[T] = R; next[B] = L; } break;
+      case 11: next[B] = R; break; case 12: next[R] = L; break; case 13: next[R] = T; break; case 14: next[T] = L; break;
+    }
+  }
+  var seen = new Uint8Array(2 * W * H), rings = [], e, s, pts, cur, id, px, py, v1, v2, t, ix2;
+  function edgePoint(id) {
+    var cell = id >> 1, ex = cell % W, ey = (cell / W) | 0;
+    if ((id & 1) === 0) { v1 = f[cell]; v2 = f[cell + 1]; t = (thr - v1) / (v2 - v1); return [ex + t, ey]; }
+    v1 = f[cell]; v2 = f[cell + W]; t = (thr - v1) / (v2 - v1); return [ex, ey + t];
+  }
+  for (s = 0; s < next.length; s++) {
+    if (next[s] < 0 || seen[s]) continue;
+    pts = []; cur = s;
+    do { seen[cur] = 1; var pt = edgePoint(cur); pts.push(pt[0], pt[1]); cur = next[cur]; } while (cur >= 0 && cur !== s && !seen[cur]);
+    if (cur === s && pts.length >= 6) rings.push(pts);
+  }
+  return rings;
+}
+function ringArea(p) { var s = 0, n = p.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) s += p[j * 2] * p[i * 2 + 1] - p[i * 2] * p[j * 2 + 1]; return s / 2; }
+// Douglas-Peucker for a closed ring
+function simplifyRing(p, tol) {
+  var n = p.length / 2; if (n < 8) return p;
+  var far = 0, best = -1, i, d;
+  for (i = 1; i < n; i++) { d = (p[i * 2] - p[0]) * (p[i * 2] - p[0]) + (p[i * 2 + 1] - p[1]) * (p[i * 2 + 1] - p[1]); if (d > best) { best = d; far = i; } }
+  var keep = new Uint8Array(n); keep[0] = 1; keep[far] = 1;
+  function dp(lo, hi) {
+    var stack = [[lo, hi]], seg, a, b, k, md, mi, dd, ax, ay, bx, by, dx, dy, len2, tt, qx, qy;
+    while (stack.length) {
+      seg = stack.pop(); a = seg[0]; b = seg[1]; if (b - a < 2) continue;
+      ax = p[a * 2]; ay = p[a * 2 + 1]; bx = p[(b % n) * 2]; by = p[(b % n) * 2 + 1]; dx = bx - ax; dy = by - ay; len2 = dx * dx + dy * dy; md = -1; mi = -1;
+      for (k = a + 1; k < b; k++) {
+        qx = p[k * 2]; qy = p[k * 2 + 1];
+        if (len2 === 0) dd = Math.hypot(qx - ax, qy - ay); else { tt = ((qx - ax) * dx + (qy - ay) * dy) / len2; tt = tt < 0 ? 0 : tt > 1 ? 1 : tt; dd = Math.hypot(qx - (ax + tt * dx), qy - (ay + tt * dy)); }
+        if (dd > md) { md = dd; mi = k; }
+      }
+      if (md > tol) { keep[mi] = 1; stack.push([a, mi], [mi, b]); }
+    }
+  }
+  dp(0, far); dp(far, n);
+  var out = []; for (i = 0; i < n; i++) if (keep[i]) out.push(p[i * 2], p[i * 2 + 1]);
+  return out.length >= 6 ? out : p;
+}
+function pointInRing(x, y, p) {
+  var n = p.length / 2, inside = false, i, j, xi, yi, xj, yj;
+  for (i = 0, j = n - 1; i < n; j = i++) { xi = p[i * 2]; yi = p[i * 2 + 1]; xj = p[j * 2]; yj = p[j * 2 + 1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside; }
+  return inside;
+}
+// image -> polygons with holes, in millimeters. toMM maps pixel (px,py) -> [x,y]. minArea in mm2 drops specks.
+function maskToPolys(f, W, H, thr, toMM, tolMM, minAreaMM2) {
+  var rings = traceContours(f, W, H, thr), conv = [], i, k, r, q, a;
+  for (i = 0; i < rings.length; i++) {
+    r = rings[i]; q = new Array(r.length);
+    for (k = 0; k < r.length; k += 2) { var m = toMM(r[k], r[k + 1]); q[k] = m[0]; q[k + 1] = m[1]; }
+    q = simplifyRing(q, tolMM); a = ringArea(q);
+    if (Math.abs(a) < minAreaMM2 || q.length < 6) continue;
+    conv.push({ pts: q, area: a });
+  }
+  if (!conv.length) return [];
+  var big = conv[0]; conv.forEach(function (c) { if (Math.abs(c.area) > Math.abs(big.area)) big = c; });
+  var outerSign = big.area > 0 ? 1 : -1, outers = [], holes = [];
+  conv.forEach(function (c) { var isOuter = (c.area > 0 ? 1 : -1) === outerSign; (isOuter ? outers : holes).push(c); });
+  outers.forEach(function (o) {
+    if (o.area < 0) { o.pts = reverseRing(o.pts); o.area = -o.area; }
+    var mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9; for (var k2 = 0; k2 < o.pts.length; k2 += 2) { mnx = Math.min(mnx, o.pts[k2]); mxx = Math.max(mxx, o.pts[k2]); mny = Math.min(mny, o.pts[k2 + 1]); mxy = Math.max(mxy, o.pts[k2 + 1]); }
+    o.bb = [mnx, mny, mxx, mxy]; o.holes = [];
+  });
+  holes.forEach(function (h) {
+    if (h.area > 0) { h.pts = reverseRing(h.pts); h.area = -h.area; }
+    var best = null, hx = h.pts[0], hy = h.pts[1];
+    outers.forEach(function (o) { if (hx >= o.bb[0] && hx <= o.bb[2] && hy >= o.bb[1] && hy <= o.bb[3] && pointInRing(hx, hy, o.pts)) { if (!best || o.area < best.area) best = o; } });
+    if (best) best.holes.push(h.pts);
+  });
+  return outers.map(function (o) { return { outer: o.pts, holes: o.holes }; });
+}
+function reverseRing(p) { var n = p.length / 2, out = new Array(p.length), i; for (i = 0; i < n; i++) { out[i * 2] = p[(n - 1 - i) * 2]; out[i * 2 + 1] = p[(n - 1 - i) * 2 + 1]; } return out; }
+
+// ---- mesh builder: extrude polygons between z0 and z1, appending triangles to `out` (flat xyz array) ----
+function extrudePolys(polys, z0, z1, out) {
+  polys.forEach(function (poly) {
+    var data = [], holeIdx = [], rings = [poly.outer].concat(poly.holes), vi = 0;
+    rings.forEach(function (r, ri) { if (ri > 0) holeIdx.push(vi); for (var k = 0; k < r.length; k++) data.push(r[k]); vi += r.length / 2; });
+    var tri = earcut(data, holeIdx.length ? holeIdx : null), t;
+    for (t = 0; t < tri.length; t += 3) {
+      var a = tri[t], b = tri[t + 1], c = tri[t + 2];
+      var ax = data[a * 2], ay = data[a * 2 + 1], bx = data[b * 2], by = data[b * 2 + 1], cx = data[c * 2], cy = data[c * 2 + 1];
+      if ((bx - ax) * (cy - ay) - (by - ay) * (cx - ax) < 0) { var tmp = b; b = c; c = tmp; bx = data[b * 2]; by = data[b * 2 + 1]; cx = data[c * 2]; cy = data[c * 2 + 1]; }
+      out.push(ax, ay, z1, bx, by, z1, cx, cy, z1);          // top, facing up
+      out.push(ax, ay, z0, cx, cy, z0, bx, by, z0);          // bottom, facing down
+    }
+    rings.forEach(function (r) {   // outer rings run counterclockwise, holes clockwise: walls face away from the solid
+      var n = r.length / 2, i, j, x0, y0, x1, y1;
+      for (i = 0; i < n; i++) {
+        j = (i + 1) % n; x0 = r[i * 2]; y0 = r[i * 2 + 1]; x1 = r[j * 2]; y1 = r[j * 2 + 1];
+        out.push(x0, y0, z0, x1, y1, z0, x1, y1, z1, x0, y0, z0, x1, y1, z1, x0, y0, z1);
+      }
+    });
+  });
+}
+function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; returns ArrayBuffer (binary STL)
+  var total = 0; parts.forEach(function (p) { total += p.length / 9; });
+  var buf = new ArrayBuffer(84 + total * 50), dv = new DataView(buf), o = 84, i, pi;
+  var head = title || 'JDK Manufacturing'; for (i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
+  dv.setUint32(80, total, true);
+  parts.forEach(function (p) {
+    for (pi = 0; pi < p.length; pi += 9) {
+      var ux = p[pi + 3] - p[pi], uy = p[pi + 4] - p[pi + 1], uz = p[pi + 5] - p[pi + 2], vx = p[pi + 6] - p[pi], vy = p[pi + 7] - p[pi + 1], vz = p[pi + 8] - p[pi + 2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      dv.setFloat32(o, nx / l, true); dv.setFloat32(o + 4, ny / l, true); dv.setFloat32(o + 8, nz / l, true);
+      for (i = 0; i < 9; i++) dv.setFloat32(o + 12 + i * 4, p[pi + i], true);
+      dv.setUint16(o + 48, 0, true); o += 50;
+    }
+  });
+  return buf;
+}
+  // ---------- quantity box: type any number, or pick a size from the list ----------
+  function jdkCombo(inp, items, max, offFor) {
+    var wrap = inp.parentNode, pop = document.createElement('div'), cur = -1;
+    wrap.className = (wrap.className ? wrap.className + ' ' : '') + 'jdk-combo';
+    pop.className = 'jdk-pop'; pop.setAttribute('role', 'listbox'); pop.style.display = 'none';
+    inp.parentNode.insertBefore(pop, inp.nextSibling);
+    inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'none'); inp.setAttribute('aria-expanded', 'false');
+    function opts() { return pop.querySelectorAll('.jdk-opt'); }
+    function mark() { var o = opts(), v = parseInt(inp.value, 10), i; for (i = 0; i < o.length; i++) { o[i].className = 'jdk-opt' + (i === cur ? ' jdk-cur' : '') + (+o[i].getAttribute('data-v') === v ? ' jdk-sel' : ''); } }
+    items.forEach(function (q) {
+      var o = document.createElement('div'), off = offFor(q);
+      o.className = 'jdk-opt'; o.setAttribute('role', 'option'); o.setAttribute('data-v', q);
+      o.innerHTML = '<span>' + q + '</span>' + (off > 0 ? '<span class="jdk-off">' + Math.round(off * 100) + '% off</span>' : '');
+      o.addEventListener('mousedown', function (e) { e.preventDefault(); pick(q); });
+      pop.appendChild(o);
+    });
+    function open() { pop.style.display = 'block'; inp.setAttribute('aria-expanded', 'true'); mark(); }
+    function close() { pop.style.display = 'none'; inp.setAttribute('aria-expanded', 'false'); cur = -1; }
+    function fire(t) { var e; try { e = new Event(t, { bubbles: true }); } catch (x) { e = document.createEvent('Event'); e.initEvent(t, true, true); } inp.dispatchEvent(e); }
+    function clean() { var n = parseInt(String(inp.value).replace(/[^0-9]/g, ''), 10); if (!(n >= 1)) n = 1; if (n > max) n = max; inp.value = n; }
+    function pick(q) { inp.value = q; close(); fire('input'); fire('change'); }
+    inp.addEventListener('focus', open);
+    inp.addEventListener('click', open);
+    inp.addEventListener('input', function () { var c = inp.value.replace(/[^0-9]/g, ''); if (c !== inp.value) inp.value = c; mark(); });
+    inp.addEventListener('change', function () { clean(); mark(); });
+    inp.addEventListener('blur', function () { clean(); close(); fire('input'); fire('change'); });
+    inp.addEventListener('keydown', function (e) {
+      var o = opts();
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(); cur = Math.min(o.length - 1, cur + 1); mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); open(); cur = Math.max(0, cur - 1); mark(); }
+      else if (e.key === 'Enter') { if (cur >= 0 && pop.style.display !== 'none') { e.preventDefault(); pick(+o[cur].getAttribute('data-v')); } else { clean(); close(); fire('change'); } }
+      else if (e.key === 'Escape') { close(); }
+    });
+    clean();
+  }
+
+  // ----- pricing: the same as the Custom Gasket quote -----
+  var MATERIALS = [{ name: 'Neoprene 1/32"', rate: 0.162, thk: 1 / 32 }, { name: 'Neoprene 1/16"', rate: 0.225, thk: 1 / 16 }, { name: 'EPDM 1/32"', rate: 0.18, thk: 1 / 32 }, { name: 'EPDM 1/16"', rate: 0.261, thk: 1 / 16 }, { name: 'Nitrile 1/32"', rate: 0.207, thk: 1 / 32 }, { name: 'Nitrile 1/16"', rate: 0.288, thk: 1 / 16 }];   // rate = dollars per square inch of the gasket's outside area
+  var SETUP_FEE = 5.00, MIN_PRICE = 5.00, SHIPPING = 8.56, FREE_SHIPPING_OVER = 50;
+  var QTY_BREAKS = [{ min: 1, mult: 1.00 }, { min: 10, mult: 0.90 }, { min: 50, mult: 0.80 }, { min: 100, mult: 0.70 }, { min: 250, mult: 0.65 }, { min: 500, mult: 0.60 }, { min: 1000, mult: 0.55 }];
+  var MM2_PER_IN2 = 645.16, selMat = 0;
+  var MM = 25.4, PI = Math.PI;
+  var shapes = [], sel = -1, tool = 'select', hist = ['[]'], redoS = [], under = null, photo = null;
+  var V = { s: 4, ox: 30, oy: 30 }, cv = $('cv'), ctx = cv.getContext('2d');
+  var num = function (v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; };
+  function say(t, bad) { var m = $('msg'); m.style.color = bad ? '#b42318' : '#1a6b3a'; m.textContent = t; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---------- units ----------
+  function unit() { return $('units').value; }
+  function toU(mm) { return unit() === 'in' ? mm / MM : mm; }
+  function fromU(v) { return unit() === 'in' ? v * MM : v; }
+  function fmt(mm) { var v = toU(mm), d = unit() === 'in' ? 3 : 2; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString(); }
+  function lab(mm) { return fmt(mm) + (unit() === 'in' ? ' in' : ' mm'); }
+  function fillSnap() {
+    var s = $('snap'), cur = s.value, opts = unit() === 'in' ? [['Off', 0], ['1/32 in', MM / 32], ['1/16 in', MM / 16], ['1/8 in', MM / 8], ['1/4 in', MM / 4], ['1/2 in', MM / 2], ['1 in', MM]] : [['Off', 0], ['0.5 mm', 0.5], ['1 mm', 1], ['2 mm', 2], ['5 mm', 5], ['10 mm', 10]];
+    s.innerHTML = ''; opts.forEach(function (o, i) { var e = document.createElement('option'); e.value = o[1]; e.textContent = o[0]; s.appendChild(e); });
+    s.selectedIndex = unit() === 'in' ? 2 : 2;
+  }
+  function step() { return num($('snap').value, 0); }
+
+  // ---------- shapes ----------
+  function bbox(s) {
+    if (s.t === 'line') { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; s.pts.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); return [x0, y0, x1, y1]; }
+    if (s.t === 'circle') return [s.cx - s.d / 2, s.cy - s.d / 2, s.cx + s.d / 2, s.cy + s.d / 2];
+    return [s.x, s.y, s.x + s.w, s.y + s.h];
+  }
+  function allBox() { if (!shapes.length) return null; var b = [1e9, 1e9, -1e9, -1e9]; shapes.forEach(function (s) { var q = bbox(s); b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[2]); b[3] = Math.max(b[3], q[3]); }); return b; }
+  function segDist(px, py, a, b) { var dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / l2)) : 0; return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); }
+  function boundaryDist(s, x, y) {
+    if (s.t === 'circle') return Math.abs(Math.hypot(x - s.cx, y - s.cy) - s.d / 2);
+    if (s.t === 'line') { var m = 1e9, i, n = s.pts.length; for (i = 0; i < n - 1; i++) m = Math.min(m, segDist(x, y, s.pts[i], s.pts[i + 1])); if (s.closed && n > 2) m = Math.min(m, segDist(x, y, s.pts[n - 1], s.pts[0])); return m; }
+    var c = [[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w, s.y + s.h], [s.x, s.y + s.h]], mm = 1e9, k; for (k = 0; k < 4; k++) mm = Math.min(mm, segDist(x, y, c[k], c[(k + 1) % 4])); return mm;
+  }
+  function inside(s, x, y) { if (s.t === 'circle') return Math.hypot(x - s.cx, y - s.cy) <= s.d / 2; if (s.t === 'line') return false; return x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h; }
+  function keyPts(s) {
+    if (s.t === 'line') return s.pts;
+    if (s.t === 'circle') return [[s.cx, s.cy], [s.cx + s.d / 2, s.cy], [s.cx - s.d / 2, s.cy], [s.cx, s.cy - s.d / 2], [s.cx, s.cy + s.d / 2]];
+    return [[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w, s.y + s.h], [s.x, s.y + s.h], [s.x + s.w / 2, s.y + s.h / 2]];
+  }
+  function segLen(a, b) { return Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  function segAng(a, b) { var d = Math.atan2(-(b[1] - a[1]), b[0] - a[0]) * 180 / PI; return d < 0 ? d + 360 : d; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  // ---------- history ----------
+  function commit() { var j = JSON.stringify(shapes); if (j === hist[hist.length - 1]) return; hist.push(j); if (hist.length > 100) hist.shift(); redoS = []; changed(); }
+  function undo() { if (hist.length < 2) return; redoS.push(hist.pop()); shapes = JSON.parse(hist[hist.length - 1]); sel = -1; draft = null; changed(); }
+  function redo() { if (!redoS.length) return; var j = redoS.pop(); hist.push(j); shapes = JSON.parse(j); sel = -1; changed(); }
+  $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo);
+
+  // ---------- view ----------
+  function w2s(x, y) { return [x * V.s + V.ox, y * V.s + V.oy]; }
+  function s2w(x, y) { return [(x - V.ox) / V.s, (y - V.oy) / V.s]; }
+  function fit() {
+    var r = cv.getBoundingClientRect(), b = allBox();
+    if (!b || b[2] - b[0] < 1e-6) { V.s = 4; V.ox = 30; V.oy = 30; draw(); return; }
+    var w = Math.max(b[2] - b[0], 1), h = Math.max(b[3] - b[1], 1), s = Math.min((r.width - 80) / w, (r.height - 80) / h);
+    V.s = Math.max(0.2, Math.min(s, 200)); V.ox = (r.width - w * V.s) / 2 - b[0] * V.s; V.oy = (r.height - h * V.s) / 2 - b[1] * V.s; draw();
+  }
+  $('fit').addEventListener('click', fit);
+
+  // ---------- drawing ----------
+  var draft = null, hover = null, drag = null, spaceDown = false;
+  function pill(c, x, y, t, col) { c.font = '11px Arial'; var w = c.measureText(t).width + 10; c.fillStyle = 'rgba(255,255,255,0.92)'; c.strokeStyle = col || '#2b78c9'; c.lineWidth = 1; c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - 9, w, 18, 9) : c.rect(x - w / 2, y - 9, w, 18); c.fill(); c.stroke(); c.fillStyle = col || '#1d5fa8'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y + 0.5); }
+  function pathOf(c, s) {
+    var p, i;
+    if (s.t === 'line') { s.pts.forEach(function (q, k) { p = w2s(q[0], q[1]); if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); if (s.closed && s.pts.length > 2) c.closePath(); }
+    else if (s.t === 'circle') { p = w2s(s.cx, s.cy); c.moveTo(p[0] + s.d / 2 * V.s, p[1]); c.arc(p[0], p[1], s.d / 2 * V.s, 0, 2 * PI); }
+    else { var a = w2s(s.x, s.y), w = s.w * V.s, h = s.h * V.s, r = s.t === 'slot' ? Math.min(w, h) / 2 : Math.max(0, Math.min(s.r * V.s, w / 2, h / 2)); c.moveTo(a[0] + r, a[1]); c.arcTo(a[0] + w, a[1], a[0] + w, a[1] + h, r); c.arcTo(a[0] + w, a[1] + h, a[0], a[1] + h, r); c.arcTo(a[0], a[1] + h, a[0], a[1], r); c.arcTo(a[0], a[1], a[0] + w, a[1], r); c.closePath(); }
+  }
+  function dims(c, s) {
+    var p, q, i, n;
+    if (s.t === 'line') { n = s.pts.length; for (i = 0; i < n - (s.closed && n > 2 ? 0 : 1); i++) { var a = s.pts[i], b = s.pts[(i + 1) % n]; p = w2s((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pill(c, p[0], p[1], lab(segLen(a, b))); } }
+    else if (s.t === 'circle') { p = w2s(s.cx, s.cy); pill(c, p[0], p[1], '⌀ ' + lab(s.d)); }
+    else { p = w2s(s.x + s.w / 2, s.y); pill(c, p[0], p[1] - 12, lab(s.w)); q = w2s(s.x + s.w, s.y + s.h / 2); pill(c, q[0] + 30, q[1], lab(s.h)); }
+  }
+  function handles(s) {
+    if (s.t === 'line') return s.pts.map(function (p, i) { return { x: p[0], y: p[1], k: 'pt', i: i }; });
+    if (s.t === 'circle') return [{ x: s.cx, y: s.cy, k: 'c' }, { x: s.cx + s.d / 2, y: s.cy, k: 'r' }];
+    return [{ x: s.x, y: s.y, k: 'tl' }, { x: s.x + s.w, y: s.y + s.h, k: 'br' }];
+  }
+  function draw() {
+    var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = Math.max(100, r.width), H = Math.max(100, r.height);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    if (under && $('under').checked) { var o = w2s(under.ox, under.oy); ctx.globalAlpha = 0.5; ctx.drawImage(under.img, o[0], o[1], under.img.width * under.sc * V.s, under.img.height * under.sc * V.s); ctx.globalAlpha = 1; }
+    var g = step() || (unit() === 'in' ? MM / 4 : 5), gg = g; while (gg * V.s < 12) gg *= 2;
+    var wx0 = s2w(0, 0), wx1 = s2w(W, H), k;
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(43,120,201,0.12)'; ctx.beginPath();
+    for (k = Math.ceil(wx0[0] / gg); k * gg <= wx1[0]; k++) { var xs = Math.round(k * gg * V.s + V.ox) + 0.5; ctx.moveTo(xs, 0); ctx.lineTo(xs, H); }
+    for (k = Math.ceil(wx0[1] / gg); k * gg <= wx1[1]; k++) { var ys = Math.round(k * gg * V.s + V.oy) + 0.5; ctx.moveTo(0, ys); ctx.lineTo(W, ys); }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(15,42,67,0.35)'; ctx.beginPath(); var z = w2s(0, 0); ctx.moveTo(Math.round(z[0]) + 0.5, 0); ctx.lineTo(Math.round(z[0]) + 0.5, H); ctx.moveTo(0, Math.round(z[1]) + 0.5); ctx.lineTo(W, Math.round(z[1]) + 0.5); ctx.stroke();
+    shapes.forEach(function (s, i) { ctx.beginPath(); pathOf(ctx, s); ctx.lineWidth = i === sel ? 2.6 : 2; ctx.strokeStyle = i === sel ? '#F28C28' : '#0F2A43'; ctx.lineJoin = 'round'; ctx.stroke(); });
+    if (draft) {
+      ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = '#2b78c9'; ctx.lineWidth = 2;
+      if (draft.t === 'line') { ctx.beginPath(); var pts = draft.pts.slice(); pts.forEach(function (q, i) { var p = w2s(q[0], q[1]); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); if (hover) { var hp = w2s(hover[0], hover[1]); ctx.lineTo(hp[0], hp[1]); } ctx.stroke(); ctx.setLineDash([]);
+        draft.pts.forEach(function (q, i) { if (i < draft.pts.length - 1) { var a = draft.pts[i], b = draft.pts[i + 1], m = w2s((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pill(ctx, m[0], m[1], lab(segLen(a, b))); } });
+        if (hover && draft.pts.length) { var l = draft.pts[draft.pts.length - 1], mm = w2s((l[0] + hover[0]) / 2, (l[1] + hover[1]) / 2); pill(ctx, mm[0], mm[1] - 12, lab(segLen(l, hover)) + '  ' + Math.round(segAng(l, hover)) + '°', '#F28C28'); } }
+      else { ctx.beginPath(); pathOf(ctx, draft); ctx.stroke(); ctx.setLineDash([]); dims(ctx, draft); }
+      ctx.restore();
+    }
+    if (sel >= 0 && shapes[sel] && tool === 'select') {
+      dims(ctx, shapes[sel]);
+      handles(shapes[sel]).forEach(function (h) { var p = w2s(h.x, h.y); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#F28C28'; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(p[0] - 5, p[1] - 5, 10, 10); ctx.fill(); ctx.stroke(); });
+    }
+    if (hover && tool !== 'select' && snapMark) { var sm = w2s(snapMark[0], snapMark[1]); ctx.strokeStyle = '#F28C28'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sm[0], sm[1], 6, 0, 2 * PI); ctx.stroke(); }
+  }
+  var snapMark = null;
+
+  // ---------- snapping ----------
+  function snapPt(sx, sy, ev, from) {
+    var w = s2w(sx, sy), best = null, bd = 10 / V.s, i, k;
+    snapMark = null;
+    if ($('snappts').checked) {
+      shapes.forEach(function (s, si) { keyPts(s).forEach(function (p) { var d = Math.hypot(p[0] - w[0], p[1] - w[1]); if (d < bd) { bd = d; best = [p[0], p[1]]; } }); });
+      if (draft && draft.t === 'line' && draft.pts.length > 1) { var p0 = draft.pts[0], d0 = Math.hypot(p0[0] - w[0], p0[1] - w[1]); if (d0 < bd) { bd = d0; best = [p0[0], p0[1]]; } }
+    }
+    if (best) { snapMark = best; return best; }
+    if (from && ev && ev.shiftKey) {   // straight and 45 degree lines
+      var dx = w[0] - from[0], dy = w[1] - from[1], L = Math.hypot(dx, dy), a = Math.round(Math.atan2(dy, dx) / (PI / 4)) * (PI / 4), st = step();
+      if (st) L = Math.round(L / st) * st; return [from[0] + L * Math.cos(a), from[1] + L * Math.sin(a)];
+    }
+    var s = step(); if (s) return [Math.round(w[0] / s) * s, Math.round(w[1] / s) * s];
+    return w;
+  }
+
+  // ---------- tools ----------
+  var HINTS = { select: 'Tap a shape to select it. Drag it to move it, or drag the orange squares to reshape it. Type exact numbers in the panel below the drawing.', line: 'Tap to place the start of a line, then tap each corner. Use Finish to stop. Tap the first point to close the shape.', circle: 'Drag from the center of the circle out to its edge.', rect: 'Drag from one corner to the opposite corner.', slot: 'Drag from one corner to the opposite corner of the slot.' };
+  function setTool(t) {
+    if (draft && draft.t === 'line') finishLine(false);
+    draft = null; tool = t; document.querySelectorAll('#gd-root .gd-tool').forEach(function (b) { b.classList.toggle('gd-on', b.getAttribute('data-tool') === t); });
+    $('hint').textContent = HINTS[t]; cv.style.cursor = t === 'select' ? 'default' : 'crosshair'; $('linebar').style.display = 'none'; draw();
+  }
+  document.querySelectorAll('#gd-root .gd-tool').forEach(function (b) { b.addEventListener('click', function () { setTool(b.getAttribute('data-tool')); }); });
+  function finishLine(close) {
+    if (!draft || draft.t !== 'line') return;
+    var pts = draft.pts; draft = null; $('linebar').style.display = 'none';
+    if (pts.length >= 2) { shapes.push({ t: 'line', pts: pts, closed: !!close && pts.length > 2 }); sel = shapes.length - 1; commit(); setTool('select'); }
+    else draw();
+  }
+  function syncLineBar() {
+    var vis = tool === 'line' && draft && draft.pts.length >= 1; $('linebar').style.display = vis ? 'flex' : 'none'; $('lu').textContent = '(' + (unit() === 'in' ? 'in' : 'mm') + ')';
+  }
+  $('addpt').addEventListener('click', function () {
+    if (!draft || !draft.pts.length) return; var L = fromU(num($('len').value, 0)), a = num($('ang').value, 0) * PI / 180; if (!(L > 0)) return;
+    var l = draft.pts[draft.pts.length - 1]; draft.pts.push([l[0] + L * Math.cos(a), l[1] - L * Math.sin(a)]); $('len').value = ''; syncLineBar(); draw(); cv.focus();
+  });
+  $('len').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('addpt').click(); } });
+  $('ang').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('addpt').click(); } });
+  $('finish').addEventListener('click', function () { finishLine(false); });
+  $('closeshape').addEventListener('click', function () { finishLine(true); });
+
+  // ---------- mouse and touch ----------
+  function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  var ptrs = {}, pinch = null, coarse = false;
+  function startPinch() { var k = Object.keys(ptrs), a = ptrs[k[0]], b = ptrs[k[1]], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (drag && drag.k === 'new') draft = null; drag = null; pinch = { d: Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1])), s: V.s, w: s2w(mid[0], mid[1]) }; }
+  function hitHandle(sx, sy) {
+    if (sel < 0 || !shapes[sel]) return null; var hs = handles(shapes[sel]), i;
+    for (i = hs.length - 1; i >= 0; i--) { var p = w2s(hs[i].x, hs[i].y); if (Math.abs(p[0] - sx) <= (coarse ? 22 : 8) && Math.abs(p[1] - sy) <= (coarse ? 22 : 8)) return hs[i]; }
+    return null;
+  }
+  function hitShape(sx, sy) {
+    var w = s2w(sx, sy), tol = (coarse ? 20 : 8) / V.s, best = -1, bd = 1e9, i;
+    for (i = shapes.length - 1; i >= 0; i--) { var d = boundaryDist(shapes[i], w[0], w[1]); if (d < tol && d < bd) { bd = d; best = i; } }
+    if (best >= 0) return best;
+    var area = 1e18; for (i = 0; i < shapes.length; i++) if (inside(shapes[i], w[0], w[1])) { var b = bbox(shapes[i]), a = (b[2] - b[0]) * (b[3] - b[1]); if (a < area) { area = a; best = i; } }
+    return best;
+  }
+  cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  cv.addEventListener('pointerdown', function (e) {
+    cv.focus(); try { cv.setPointerCapture(e.pointerId); } catch (err) {} var p = pos(e), w; coarse = e.pointerType === 'touch'; ptrs[e.pointerId] = p;
+    if (Object.keys(ptrs).length === 2) { startPinch(); draw(); return; } if (pinch) return;
+    if (e.button === 1 || e.button === 2 || spaceDown) { drag = { k: 'pan', sx: p[0], sy: p[1], ox: V.ox, oy: V.oy }; return; }
+    if (tool === 'select') {
+      var h = hitHandle(p[0], p[1]);
+      if (h) { drag = { k: 'h', h: h }; return; }
+      var i = hitShape(p[0], p[1]);
+      if (i >= 0) { sel = i; w = s2w(p[0], p[1]); drag = { k: 'move', w: w, orig: clone(shapes[i]) }; renderProps(); draw(); return; }
+      sel = -1; renderProps(); drag = { k: 'pan', sx: p[0], sy: p[1], ox: V.ox, oy: V.oy }; draw(); return;
+    }
+    if (tool === 'line') {
+      var from = draft && draft.pts.length ? draft.pts[draft.pts.length - 1] : null, q = snapPt(p[0], p[1], e, from);
+      if (!draft) draft = { t: 'line', pts: [q] };
+      else {
+        if (e.detail >= 2) { finishLine(false); return; }
+        if (draft.pts.length >= 3 && Math.hypot(q[0] - draft.pts[0][0], q[1] - draft.pts[0][1]) < 1e-6) { finishLine(true); return; }
+        if (Math.hypot(q[0] - from[0], q[1] - from[1]) > 1e-6) draft.pts.push(q);
+      }
+      syncLineBar(); draw(); return;
+    }
+    var st = snapPt(p[0], p[1], e); drag = { k: 'new', a: st }; draft = tool === 'circle' ? { t: 'circle', cx: st[0], cy: st[1], d: 0 } : { t: tool, x: st[0], y: st[1], w: 0, h: 0, r: 0 }; draw();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    var p = pos(e);
+    if (ptrs[e.pointerId]) ptrs[e.pointerId] = p;
+    if (pinch) { var ks = Object.keys(ptrs); if (ks.length >= 2) { var a = ptrs[ks[0]], b = ptrs[ks[1]], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; V.s = Math.max(0.2, Math.min(400, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); V.ox = mid[0] - pinch.w[0] * V.s; V.oy = mid[1] - pinch.w[1] * V.s; draw(); } return; }
+    if (drag && drag.k === 'pan') { V.ox = drag.ox + (p[0] - drag.sx); V.oy = drag.oy + (p[1] - drag.sy); draw(); return; }
+    if (drag && drag.k === 'move') { var w = s2w(p[0], p[1]), dx = w[0] - drag.w[0], dy = w[1] - drag.w[1], st = step(), o = drag.orig, s = shapes[sel]; if (st) { var b = bbox(o); dx = Math.round((b[0] + dx) / st) * st - b[0]; dy = Math.round((b[1] + dy) / st) * st - b[1]; }
+      if (s.t === 'line') s.pts = o.pts.map(function (q) { return [q[0] + dx, q[1] + dy]; }); else if (s.t === 'circle') { s.cx = o.cx + dx; s.cy = o.cy + dy; } else { s.x = o.x + dx; s.y = o.y + dy; } drag.moved = true; renderProps(true); draw(); return; }
+    if (drag && drag.k === 'h') { var q = snapPt(p[0], p[1], e), s2 = shapes[sel], h = drag.h;
+      if (s2.t === 'line') s2.pts[h.i] = q; else if (s2.t === 'circle') { if (h.k === 'c') { s2.cx = q[0]; s2.cy = q[1]; } else s2.d = Math.max(0.1, 2 * Math.hypot(q[0] - s2.cx, q[1] - s2.cy)); }
+      else { var x0 = h.k === 'tl' ? q[0] : s2.x, y0 = h.k === 'tl' ? q[1] : s2.y, x1 = h.k === 'tl' ? s2.x + s2.w : q[0], y1 = h.k === 'tl' ? s2.y + s2.h : q[1]; s2.x = Math.min(x0, x1); s2.y = Math.min(y0, y1); s2.w = Math.max(0.1, Math.abs(x1 - x0)); s2.h = Math.max(0.1, Math.abs(y1 - y0)); }
+      drag.moved = true; renderProps(true); draw(); return; }
+    if (drag && drag.k === 'new') { var q2 = snapPt(p[0], p[1], e); if (draft.t === 'circle') draft.d = 2 * Math.hypot(q2[0] - draft.cx, q2[1] - draft.cy); else { draft.x = Math.min(drag.a[0], q2[0]); draft.y = Math.min(drag.a[1], q2[1]); draft.w = Math.abs(q2[0] - drag.a[0]); draft.h = Math.abs(q2[1] - drag.a[1]); } draw(); return; }
+    if (tool !== 'select') { var from = draft && draft.t === 'line' && draft.pts.length ? draft.pts[draft.pts.length - 1] : null; hover = snapPt(p[0], p[1], e, from); if (from && !$('len').matches(':focus') && !$('ang').matches(':focus')) { $('ang').value = Math.round(segAng(from, hover) * 10) / 10; } draw(); }
+  });
+  function up() {
+    if (!drag) return;
+    if (drag.k === 'new' && draft) { var ok = draft.t === 'circle' ? draft.d > 0.2 : (draft.w > 0.2 && draft.h > 0.2); if (ok) { shapes.push(draft); sel = shapes.length - 1; draft = null; commit(); setTool('select'); } else draft = null; }
+    if ((drag.k === 'move' || drag.k === 'h') && drag.moved) commit();
+    drag = null; draw();
+  }
+  function upPtr(e) { delete ptrs[e.pointerId]; if (pinch) { if (Object.keys(ptrs).length < 2) { pinch = null; drag = null; } draw(); return; } up(); }
+  cv.addEventListener('pointerup', upPtr); cv.addEventListener('pointercancel', upPtr);
+  cv.addEventListener('wheel', function (e) { e.preventDefault(); var p = pos(e), w = s2w(p[0], p[1]), f = Math.exp(-e.deltaY * 0.0012); V.s = Math.max(0.2, Math.min(400, V.s * f)); V.ox = p[0] - w[0] * V.s; V.oy = p[1] - w[1] * V.s; draw(); }, { passive: false });
+  cv.addEventListener('keydown', function (e) {
+    if (e.key === ' ') { spaceDown = true; e.preventDefault(); }
+    if (e.key === 'Enter' && draft && draft.t === 'line') { e.preventDefault(); finishLine(false); }
+    else if (e.key === 'Escape') { if (draft) { draft = null; syncLineBar(); draw(); } else setTool('select'); }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && sel >= 0 && !draft) { e.preventDefault(); shapes.splice(sel, 1); sel = -1; commit(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+  });
+  cv.addEventListener('keyup', function (e) { if (e.key === ' ') spaceDown = false; });
+  window.addEventListener('resize', draw);
+
+  // ---------- the settings panel for the selected shape ----------
+  function fnum(label, k, v, w) { return '<label style="flex: 1 1 ' + (w || 120) + 'px; font-size: 12px; font-weight: bold;">' + label + ' <span style="font-weight: normal; color: #888;">(' + (unit() === 'in' ? 'in' : 'mm') + ')</span><input type="number" data-k="' + k + '" step="any" value="' + fmt(v) + '" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box;"></label>'; }
+  var panelLock = false;
+  function renderProps(soft) {
+    var box = $('props'), s = shapes[sel];
+    if (!s) { if (!soft) box.innerHTML = '<div style="font-size: 12px; color: #888;">Select a shape to type in its exact measurements.</div>'; return; }
+    if (soft) { box.querySelectorAll('[data-k]').forEach(function (el) { if (document.activeElement === el) return; var k = el.getAttribute('data-k'); var v = readField(s, k); if (v != null) el.value = fmt(v); }); return; }
+    var h = '<div class="jdk-h" style="font-size: 13px; font-weight: bold; margin-bottom: 8px;">' + ({ line: 'Line shape', circle: 'Circle', rect: 'Rectangle', slot: 'Slot' }[s.t]) + ' measurements</div><div style="display: flex; flex-wrap: wrap; gap: 12px;">';
+    if (s.t === 'circle') h += fnum('Diameter', 'd', s.d) + fnum('Center, from left', 'cx', s.cx) + fnum('Center, from top', 'cy', s.cy);
+    if (s.t === 'rect' || s.t === 'slot') h += fnum('Width', 'w', s.w) + fnum('Height', 'h', s.h) + fnum('Left edge, from left', 'x', s.x) + fnum('Top edge, from top', 'y', s.y) + (s.t === 'rect' ? fnum('Corner radius', 'r', s.r) : '');
+    h += '</div>';
+    if (s.t === 'line') {
+      var n = s.pts.length;
+      h += '<label style="font-size: 13px;"><input type="checkbox" data-k="closed" ' + (s.closed ? 'checked' : '') + '> Closed shape (joins the last point back to the first)</label>';
+      h += '<table class="gd-pts" style="margin-top: 8px;"><tr><th>Point</th><th>From left (' + unit() + ')</th><th>From top (' + unit() + ')</th><th>Line to next: length</th><th>Angle (&deg;)</th><th></th></tr>';
+      s.pts.forEach(function (p, i) {
+        var hasNext = i < n - 1 || (s.closed && n > 2), nx = s.pts[(i + 1) % n], inp = function (k, v) { return '<input type="number" step="any" data-k="' + k + '" value="' + v + '" style="width: 90px; padding: 5px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; box-sizing: border-box;">'; };
+        h += '<tr><td>' + (i + 1) + '</td><td>' + inp('px' + i, fmt(p[0])) + '</td><td>' + inp('py' + i, fmt(p[1])) + '</td><td>' + (hasNext ? inp('len' + i, fmt(segLen(p, nx))) : '') + '</td><td>' + (hasNext ? inp('ang' + i, Math.round(segAng(p, nx) * 100) / 100) : '') + '</td><td>' + (n > 2 ? '<button class="jdk-btn-g" type="button" data-del="' + i + '" style="padding: 3px 8px; background: #fff; color: #b42318; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 11px;">Remove</button>' : '') + '</td></tr>';
+      });
+      h += '</table><div style="margin-top: 6px;"><button class="jdk-btn-g" type="button" data-act="addpt" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Add a point at the end</button></div>';
+    }
+    h += '<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><button class="jdk-btn-g" type="button" data-act="dup" style="padding: 8px 14px; background: #fff; color: #444; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Copy this shape</button><button class="jdk-btn-g" type="button" data-act="del" style="padding: 8px 14px; background: #fff; color: #b42318; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 12px;">Delete this shape</button></div>';
+    box.innerHTML = h;
+    box.querySelectorAll('[data-k]').forEach(function (el) { el.addEventListener('change', function () { applyField(el); }); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyField(el); } }); });
+    box.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { s.pts.splice(+b.getAttribute('data-del'), 1); if (s.pts.length < 3) s.closed = false; commit(); renderProps(); draw(); }); });
+    box.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () {
+      var a = b.getAttribute('data-act');
+      if (a === 'del') { shapes.splice(sel, 1); sel = -1; commit(); }
+      if (a === 'dup') { var c = clone(s), off = 5; if (c.t === 'line') c.pts = c.pts.map(function (p) { return [p[0] + off, p[1] + off]; }); else if (c.t === 'circle') { c.cx += off; c.cy += off; } else { c.x += off; c.y += off; } shapes.push(c); sel = shapes.length - 1; commit(); }
+      if (a === 'addpt') { var l = s.pts[s.pts.length - 1]; s.pts.push([l[0] + 10, l[1]]); commit(); renderProps(); draw(); }
+    }); });
+  }
+  function readField(s, k) {
+    var m;
+    if (s.t === 'circle' || s.t === 'rect' || s.t === 'slot') return s[k];
+    if ((m = /^px(\d+)$/.exec(k))) return s.pts[+m[1]] && s.pts[+m[1]][0];
+    if ((m = /^py(\d+)$/.exec(k))) return s.pts[+m[1]] && s.pts[+m[1]][1];
+    return null;
+  }
+  function applyField(el) {
+    var s = shapes[sel], k = el.getAttribute('data-k'), m, v;
+    if (!s) return;
+    if (k === 'closed') { s.closed = el.checked && s.pts.length > 2; }
+    else if (s.t !== 'line') { v = fromU(num(el.value, s[k])); if (k === 'd' || k === 'w' || k === 'h') v = Math.max(0.1, v); if (k === 'r') v = Math.max(0, v); s[k] = v; }
+    else if ((m = /^p([xy])(\d+)$/.exec(k))) { s.pts[+m[2]][m[1] === 'x' ? 0 : 1] = fromU(num(el.value, 0)); }
+    else if ((m = /^(len|ang)(\d+)$/.exec(k))) {   // changing a length or angle moves the next point, and everything after it moves along with it
+      var i = +m[2], n = s.pts.length, a = s.pts[i], j = (i + 1) % n, b = s.pts[j], L = segLen(a, b), ang = segAng(a, b);
+      if (m[1] === 'len') L = Math.max(0.01, fromU(num(el.value, toU(L)))); else ang = num(el.value, ang);
+      var nb = [a[0] + L * Math.cos(ang * PI / 180), a[1] - L * Math.sin(ang * PI / 180)], dx = nb[0] - b[0], dy = nb[1] - b[1];
+      if (j === 0) { s.pts[0] = nb; } else { var q; for (q = j; q < n; q++) { s.pts[q] = [s.pts[q][0] + dx, s.pts[q][1] + dy]; } }
+    }
+    commit(); renderProps(); draw();
+  }
+
+  // ---------- stats, warnings, changes ----------
+  function changed() { renderProps(); stats(); draw(); }
+  function stats() {
+    var b = allBox(), w = [], open = 0, tiny = 0;
+    shapes.forEach(function (s) { if (s.t === 'line' && !s.closed) open++; if (s.t === 'circle' && s.d < 2) tiny++; });
+    if (open) w.push(open + ' line shape' + (open === 1 ? ' is' : 's are') + ' not closed. Select it and tick "Closed shape", or tap the first point again when drawing, so we know where the gasket ends.');
+    if (tiny) w.push(tiny + ' hole' + (tiny === 1 ? ' is' : 's are') + ' smaller than 2 mm, which may be too small to cut cleanly.');
+    var wb = $('warn'); wb.style.display = w.length ? 'block' : 'none'; wb.innerHTML = w.map(esc).join('<br>');
+    pricing();
+    if (!b) { $('stats').textContent = 'Nothing drawn yet. Pick a tool above and draw, or upload a photo.'; return; }
+    var cnt = { line: 0, circle: 0, rect: 0, slot: 0 }; shapes.forEach(function (s) { cnt[s.t]++; });
+    $('stats').innerHTML = 'Overall size: <b>' + lab(b[2] - b[0]) + ' × ' + lab(b[3] - b[1]) + '</b>. ' + shapes.length + ' shape' + (shapes.length === 1 ? '' : 's') + ' (' + [cnt.line ? cnt.line + ' line' : '', cnt.circle ? cnt.circle + ' circle' : '', cnt.rect ? cnt.rect + ' rectangle' : '', cnt.slot ? cnt.slot + ' slot' : ''].filter(Boolean).join(', ') + ').';
+  }
+  $('units').addEventListener('change', function () { fillSnap(); changed(); syncLineBar(); });
+  ['snap', 'snappts', 'under'].forEach(function (id) { $(id).addEventListener('change', draw); });
+  $('clear').addEventListener('click', function () { if (shapes.length && !window.confirm('Remove everything you drew?')) return; shapes = []; sel = -1; draft = null; commit(); setTool('select'); });
+
+  // ---------- gasket area, volume and price ----------
+  function polyOf(s) {
+    var pts = [], i, r, cs;
+    if (s.t === 'line') return s.closed && s.pts.length > 2 ? s.pts.slice() : null;
+    if (s.t === 'circle') { for (i = 0; i < 120; i++) pts.push([s.cx + s.d / 2 * Math.cos(2 * PI * i / 120), s.cy + s.d / 2 * Math.sin(2 * PI * i / 120)]); return pts; }
+    r = s.t === 'slot' ? Math.min(s.w, s.h) / 2 : Math.max(0, Math.min(s.r || 0, s.w / 2, s.h / 2));
+    if (!r) return [[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w, s.y + s.h], [s.x, s.y + s.h]];
+    cs = [[s.x + s.w - r, s.y + r, -90], [s.x + s.w - r, s.y + s.h - r, 0], [s.x + r, s.y + s.h - r, 90], [s.x + r, s.y + r, 180]];
+    cs.forEach(function (c) { for (i = 0; i <= 12; i++) { var a = (c[2] + 90 * i / 12) * PI / 180; pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); } });
+    return pts;
+  }
+  function area2(p) { var a = 0, i, n = p.length; for (i = 0; i < n; i++) { var q = p[(i + 1) % n]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return Math.abs(a) / 2; }
+  function inPoly(pt, p) { var c = false, i, j = p.length - 1; for (i = 0; i < p.length; i++) { if ((p[i][1] > pt[1]) !== (p[j][1] > pt[1]) && pt[0] < (p[j][0] - p[i][0]) * (pt[1] - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; j = i; } return c; }
+  function gasketGeo() {
+    var polys = [], open = 0; shapes.forEach(function (s) { var p = polyOf(s); if (p) polys.push({ p: p, a: area2(p) }); else open++; });
+    var outer = 0, net = 0, holes = 0, outers = 0;
+    polys.forEach(function (q, i) { var depth = 0; polys.forEach(function (o, k) { if (k !== i && o.a > q.a && inPoly(q.p[0], o.p)) depth++; }); if (depth % 2 === 0) net += q.a; else net -= q.a; if (depth === 0) { outer += q.a; outers++; } if (depth === 1) holes++; });
+    return { outer: outer, net: Math.max(0, net), holes: holes, outers: outers, n: polys.length, open: open };
+  }
+  function money(v) { return '$' + v.toFixed(2); }
+  function qtyNow() { return Math.max(1, Math.floor(parseFloat($('qty').value) || 1)); }
+  function quote(g, m, qty) {
+    var basis = g.outer / MM2_PER_IN2, mult = 1; QTY_BREAKS.forEach(function (b) { if (qty >= b.min) mult = b.mult; });
+    var each = Math.max(MIN_PRICE, basis * m.rate) * mult, sub = SETUP_FEE + each * qty, ship = sub > FREE_SHIPPING_OVER ? 0 : SHIPPING;
+    return { each: each, mult: mult, sub: sub, ship: ship, total: sub + ship, volIn3: g.net / MM2_PER_IN2 * m.thk, volCm3: g.net * m.thk * MM / 1000 };
+  }
+  function pricing() {
+    var g = gasketGeo(), box = $('pricebox'), qty = qtyNow();
+    if (!g.outers) { box.innerHTML = '<div style="font-size: 12px; color: #888;">Draw a closed gasket outline (a closed line shape, circle, rectangle or slot) to see prices.</div>'; $('pricefoot').textContent = ''; $('pnote2').textContent = ''; return; }
+    var h = '<table style="border-collapse: collapse; width: 100%; font-size: 13px;"><tr style="text-align: left; color: #555; font-size: 11px;"><th style="padding: 4px 6px;"></th><th style="padding: 4px 6px;">Material</th><th style="padding: 4px 6px;">Volume of one gasket</th><th style="padding: 4px 6px;">Price each</th><th style="padding: 4px 6px;">Total for ' + qty + '</th></tr>';
+    MATERIALS.forEach(function (m, i) {
+      var q = quote(g, m, qty), on = i === selMat;
+      h += '<tr data-mat="' + i + '" style="cursor: pointer; ' + (on ? 'background: #eaf3fc;' : '') + ' border-top: 1px solid #e6edf5;"><td style="padding: 7px 6px;"><input type="radio" name="gd-matpick" ' + (on ? 'checked' : '') + '></td><td style="padding: 7px 6px; font-weight: bold;">' + esc(m.name) + '</td><td style="padding: 7px 6px;">' + (Math.round(q.volCm3 * 100) / 100) + ' cm³ (' + (Math.round(q.volIn3 * 1000) / 1000) + ' in³)</td><td style="padding: 7px 6px; font-weight: bold;">' + money(q.each) + '</td><td style="padding: 7px 6px;">' + money(q.total) + '</td></tr>';
+    });
+    box.innerHTML = h + '</table>';
+    box.querySelectorAll('tr[data-mat]').forEach(function (tr) { tr.addEventListener('click', function () { selMat = +tr.getAttribute('data-mat'); pricing(); }); });
+    var sq = quote(g, MATERIALS[selMat], qty);
+    $('pricefoot').innerHTML = '<b>' + esc(MATERIALS[selMat].name) + ':</b> ' + money(sq.each) + ' each' + (sq.mult < 1 ? ' (' + Math.round((1 - sq.mult) * 100) + '% quantity discount applied)' : '') + ' + ' + money(SETUP_FEE) + ' startup fee (once per order) + ' + (sq.ship ? money(sq.ship) + ' est. shipping (free over $' + FREE_SHIPPING_OVER + ')' : 'free shipping') + ' = <b>' + money(sq.total) + '</b>';
+    $('pnote2').textContent = 'Outside area ' + (Math.round(g.outer / MM2_PER_IN2 * 100) / 100) + ' sq in (price is based on this). Material used ' + (Math.round(g.net / MM2_PER_IN2 * 100) / 100) + ' sq in after ' + g.holes + ' cut-out' + (g.holes === 1 ? '' : 's') + '.' + (g.open ? ' ' + g.open + ' open line' + (g.open === 1 ? '' : 's') + ' not counted.' : '');
+  }
+  $('qty').addEventListener('input', pricing); $('qty').addEventListener('change', pricing);
+
+  // ---------- the SVG ----------
+  function n3(v) { return (Math.round(v * 1000) / 1000).toString(); }
+  function svgText() {
+    var b = allBox(); if (!b) return null; var ox = b[0], oy = b[1], W = b[2] - b[0], H = b[3] - b[1], els = [];
+    shapes.forEach(function (s) {
+      if (s.t === 'line') { var pts = s.pts.map(function (p) { return n3(p[0] - ox) + ',' + n3(p[1] - oy); }).join(' '); els.push('<' + (s.closed ? 'polygon' : 'polyline') + ' points="' + pts + '"/>'); }
+      else if (s.t === 'circle') els.push('<circle cx="' + n3(s.cx - ox) + '" cy="' + n3(s.cy - oy) + '" r="' + n3(s.d / 2) + '"/>');
+      else { var r = s.t === 'slot' ? Math.min(s.w, s.h) / 2 : Math.min(s.r || 0, s.w / 2, s.h / 2); els.push('<rect x="' + n3(s.x - ox) + '" y="' + n3(s.y - oy) + '" width="' + n3(s.w) + '" height="' + n3(s.h) + '"' + (r > 0 ? ' rx="' + n3(r) + '" ry="' + n3(r) + '"' : '') + '/>'); }
+    });
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="' + n3(W) + 'mm" height="' + n3(H) + 'mm" viewBox="0 0 ' + n3(W) + ' ' + n3(H) + '">\n<!-- JDK Manufacturing gasket drawing. Units are millimetres. Black lines only. -->\n<g fill="none" stroke="#000000" stroke-width="0.1">\n' + els.join('\n') + '\n</g>\n</svg>\n';
+  }
+
+  // ---------- photo to rough outline ----------
+  var pcv = $('pcv'), pctx = pcv.getContext('2d'), P = null;
+  function box3(src, w, h) { var t = new Uint8Array(w * h), o = new Uint8Array(w * h), x, y, i; for (y = 0; y < h; y++) for (x = 1; x < w - 1; x++) { i = y * w + x; t[i] = (src[i - 1] + src[i] + src[i + 1]) / 3; } for (y = 1; y < h - 1; y++) for (x = 0; x < w; x++) { i = y * w + x; o[i] = (t[i - w] + t[i] + t[i + w]) / 3; } return o; }
+  function pnote(t) { $('pnote').textContent = t || ''; }
+  function pstep(t) { $('pstep').textContent = t; }
+  $('cam').addEventListener('click', function () { $('photocam').value = ''; $('photocam').click(); });
+  $('photocam').addEventListener('change', function () { var ff = $('photocam').files[0]; if (!ff) return; try { var dt = new DataTransfer(); dt.items.add(ff); $('photo').files = dt.files; } catch (e) { return; } $('photo').dispatchEvent(new Event('change')); });
+  $('photo').addEventListener('change', function () {
+    var f = $('photo').files[0]; if (!f) return; var url = URL.createObjectURL(f), im = new Image();
+    im.onload = function () {
+      var sc = Math.min(1, 1100 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      P = { cv: c, W: c.width, H: c.height, data: c.getContext('2d').getImageData(0, 0, c.width, c.height).data, picks: [], coin: null, polys: null, file: f };
+      $('pbody').style.display = 'block'; pstep('Step 1: tap the LEFT edge of the coin.'); pnote(''); drawPhoto(); URL.revokeObjectURL(url);
+    };
+    im.onerror = function () { pstep('That file could not be read as a picture. Please try a JPG or PNG.'); $('pbody').style.display = 'block'; };
+    im.src = url;
+  });
+  $('nophoto').addEventListener('click', function () { P = null; $('photo').value = ''; $('pbody').style.display = 'none'; });
+  $('repick').addEventListener('click', function () { if (!P) return; P.picks = []; P.coin = null; P.polys = null; pstep('Step 1: tap the LEFT edge of the coin.'); pnote(''); drawPhoto(); });
+  function drawPhoto() {
+    if (!P) return; var W = Math.max(200, pcv.clientWidth || 600), k = W / P.W, H = Math.round(P.H * k), dpr = window.devicePixelRatio || 1;
+    pcv.style.height = H + 'px'; pcv.width = Math.round(W * dpr); pcv.height = Math.round(H * dpr); pctx.setTransform(dpr * k, 0, 0, dpr * k, 0, 0); pctx.drawImage(P.cv, 0, 0);
+    if (P.coin) { pctx.strokeStyle = '#F28C28'; pctx.lineWidth = 3 / k; pctx.beginPath(); pctx.arc(P.coin.cx, P.coin.cy, P.coin.r, 0, 2 * PI); pctx.stroke(); }
+    P.picks.forEach(function (p) { pctx.fillStyle = '#F28C28'; pctx.beginPath(); pctx.arc(p[0], p[1], 5 / k, 0, 2 * PI); pctx.fill(); });
+    if (P.polys) { pctx.lineWidth = 2.5 / k; pctx.lineJoin = 'round'; P.polys.forEach(function (pl) { [pl.outer].concat(pl.holes).forEach(function (r, ri) { pctx.strokeStyle = ri ? '#1d9a55' : '#2b78c9'; pctx.beginPath(); for (var i = 0; i < r.length; i += 2) { var x = r[i] / P.sc, y = -r[i + 1] / P.sc; if (i) pctx.lineTo(x, y); else pctx.moveTo(x, y); } pctx.closePath(); pctx.stroke(); }); }); }
+  }
+  pcv.addEventListener('pointerdown', function (e) {
+    if (!P || P.picks.length >= 2) return; var r = pcv.getBoundingClientRect(), k = P.W / r.width, p = [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; P.picks.push(p);
+    if (P.picks.length === 1) pstep('Step 2: tap the RIGHT edge of the coin (the opposite side).');
+    else {
+      var a = P.picks[0], b = P.picks[1], dpx = Math.hypot(b[0] - a[0], b[1] - a[1]); if (dpx < 8) { P.picks = []; pstep('Those clicks were too close together. Click the LEFT edge of the coin.'); drawPhoto(); return; }
+      P.coin = { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: dpx / 2 }; P.sc = num($('coin').value, 24.26) / dpx; pstep('Outline traced. Adjust the sliders until the blue line follows the edge of your part, then click "Use this outline".'); runTrace();
+    }
+    drawPhoto();
+  });
+  var tTimer = null;
+  function schedTrace() { clearTimeout(tTimer); tTimer = setTimeout(function () { if (P && P.coin) { P.sc = num($('coin').value, 24.26) / (P.coin.r * 2); runTrace(); drawPhoto(); } }, 200); }
+  ['sens', 'detail', 'coin'].forEach(function (id) { $(id).addEventListener('input', function () { $('sens-out').textContent = $('sens').value; $('detail-out').textContent = ['', 'very fine', 'fine', 'medium', 'smooth', 'very smooth'][+$('detail').value]; schedTrace(); }); });
+  function runTrace() {
+    var W = P.W, H = P.H, d = P.data, i, x, y, k, tol = +$('sens').value;
+    var h = {}, best = 0, key = null, sums = {}, add = function (p) { var q = p * 4, kk = (d[q] >> 4) + ',' + (d[q + 1] >> 4) + ',' + (d[q + 2] >> 4); h[kk] = (h[kk] || 0) + 1; var s = sums[kk] || (sums[kk] = [0, 0, 0]); s[0] += d[q]; s[1] += d[q + 1]; s[2] += d[q + 2]; };
+    for (x = 0; x < W; x++) { add(x); add((H - 1) * W + x); } for (y = 1; y < H - 1; y++) { add(y * W); add(y * W + W - 1); }
+    for (var kk in h) if (h[kk] > best) { best = h[kk]; key = kk; } var bg = [sums[key][0] / best, sums[key][1] / best, sums[key][2] / best];
+    var m = new Uint8Array(W * H), cr = P.coin.r * 1.12;
+    for (i = 0; i < W * H; i++) { k = i * 4; var dist = Math.sqrt((d[k] - bg[0]) * (d[k] - bg[0]) + (d[k + 1] - bg[1]) * (d[k + 1] - bg[1]) + (d[k + 2] - bg[2]) * (d[k + 2] - bg[2])); if (dist > tol) m[i] = 255; }
+    for (y = Math.max(0, Math.floor(P.coin.cy - cr)); y <= Math.min(H - 1, Math.ceil(P.coin.cy + cr)); y++) for (x = Math.max(0, Math.floor(P.coin.cx - cr)); x <= Math.min(W - 1, Math.ceil(P.coin.cx + cr)); x++) if ((x - P.coin.cx) * (x - P.coin.cx) + (y - P.coin.cy) * (y - P.coin.cy) <= cr * cr) m[y * W + x] = 0;
+    for (x = 0; x < W; x++) { m[x] = 0; m[(H - 1) * W + x] = 0; } for (y = 0; y < H; y++) { m[y * W] = 0; m[y * W + W - 1] = 0; }
+    // keep only the biggest connected piece (the gasket), so specks and shadows are ignored
+    var lab = new Int32Array(W * H), st = new Int32Array(W * H), bestL = 0, bestN = 0, L = 0, sp, j, n;
+    for (i = 0; i < W * H; i++) { if (!m[i] || lab[i]) continue; L++; sp = 0; st[sp++] = i; lab[i] = L; n = 0; while (sp) { j = st[--sp]; n++; x = j % W; if (x > 0 && m[j - 1] && !lab[j - 1]) { lab[j - 1] = L; st[sp++] = j - 1; } if (x < W - 1 && m[j + 1] && !lab[j + 1]) { lab[j + 1] = L; st[sp++] = j + 1; } if (j >= W && m[j - W] && !lab[j - W]) { lab[j - W] = L; st[sp++] = j - W; } if (j < W * (H - 1) && m[j + W] && !lab[j + W]) { lab[j + W] = L; st[sp++] = j + W; } } if (n > bestN) { bestN = n; bestL = L; } }
+    if (!bestL) { P.polys = null; pnote('Nothing was found. Try a lower edge sensitivity.'); return; }
+    for (i = 0; i < W * H; i++) m[i] = lab[i] === bestL ? 255 : 0;
+    var tolMM = [0, 0.12, 0.25, 0.5, 0.9, 1.6][+$('detail').value], f = box3(m, W, H), sc = P.sc;
+    var polys = maskToPolys(f, W, H, 128, function (px, py) { return [px * sc, -py * sc]; }, tolMM, 3);
+    P.polys = polys; P.tolMM = tolMM;
+    var holes = 0; polys.forEach(function (p) { holes += p.holes.length; });
+    pnote(polys.length ? 'Found the outline and ' + holes + ' hole' + (holes === 1 ? '' : 's') + '.' : 'Nothing was found. Try a lower edge sensitivity.');
+  }
+  function ringToShape(r) {   // r: flat [x, y, ...] in mm with y pointing up. Round rings become circles.
+    var pts = [], i, cx = 0, cy = 0; for (i = 0; i < r.length; i += 2) pts.push([r[i], -r[i + 1]]);
+    pts.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= pts.length; cy /= pts.length;
+    var rr = 0, mx = 0, mn = 1e9; pts.forEach(function (p) { var d = Math.hypot(p[0] - cx, p[1] - cy); rr += d; mx = Math.max(mx, d); mn = Math.min(mn, d); }); rr /= pts.length;
+    pts.forEach(function (p, q) { var b = pts[(q + 1) % pts.length], d = Math.hypot((p[0] + b[0]) / 2 - cx, (p[1] + b[1]) / 2 - cy); mn = Math.min(mn, d); });   // the middle of every side must also sit on the circle
+    if (pts.length >= 8 && (mx - mn) / rr < 0.12) return { t: 'circle', cx: cx, cy: cy, d: 2 * rr };
+    return { t: 'line', pts: pts, closed: true };
+  }
+  $('use').addEventListener('click', function () {
+    if (!P || !P.polys || !P.polys.length) { pnote('Click the coin first so we can trace an outline.'); return; }
+    var out = [], minx = 1e9, miny = 1e9;
+    P.polys.forEach(function (pl) { [pl.outer].concat(pl.holes).forEach(function (r) { var s = ringToShape(r); out.push(s); var b = bbox(s); minx = Math.min(minx, b[0]); miny = Math.min(miny, b[1]); }); });
+    var sx = 20 - minx, sy = 20 - miny;
+    out.forEach(function (s) { if (s.t === 'line') s.pts = s.pts.map(function (p) { return [p[0] + sx, p[1] + sy]; }); else if (s.t === 'circle') { s.cx += sx; s.cy += sy; } });
+    under = { img: P.cv, sc: P.sc, ox: sx, oy: sy }; $('underwrap').style.display = 'inline-block'; $('under').checked = true;
+    shapes = shapes.concat(out); sel = -1; commit(); fit(); setTool('select');
+    $('hint').textContent = 'Your traced outline is in the drawing. The photo shows faintly behind it. Select any line to fix its measurements, move points, or delete extra ones.';
+    cv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---------- sending ----------
+  function val(id) { return $(id).value.trim(); }
+  function b64text(s) { var u = new TextEncoder().encode(s), str = '', k, CH = 0x8000; for (k = 0; k < u.length; k += CH) str += String.fromCharCode.apply(null, u.subarray(k, k + CH)); return btoa(str); }
+  function b64buf(buf) { var u = new Uint8Array(buf), str = '', k, CH = 0x8000; for (k = 0; k < u.length; k += CH) str += String.fromCharCode.apply(null, u.subarray(k, k + CH)); return btoa(str); }
+  function guard() { if (!shapes.length) { say('Draw something first.', true); return false; } return true; }
+  function summary() {
+    var b = allBox();
+    var g = gasketGeo(), m = MATERIALS[selMat], q = quote(g, m, qtyNow());
+    return 'Service: custom gasket drawing\nOverall size: ' + lab(b[2] - b[0]) + ' x ' + lab(b[3] - b[1]) + ' (' + n3((b[2] - b[0]) / MM) + ' x ' + n3((b[3] - b[1]) / MM) + ' in)\nShapes: ' + shapes.length + (g.open ? ' (' + g.open + ' open lines not counted)' : '') + '\nOutside area: ' + (Math.round(g.outer / MM2_PER_IN2 * 100) / 100) + ' sq in, cut-outs: ' + g.holes + ', material used: ' + (Math.round(g.net / MM2_PER_IN2 * 100) / 100) + ' sq in\nMaterial: ' + m.name + ' (volume ' + (Math.round(q.volCm3 * 100) / 100) + ' cm3 / ' + (Math.round(q.volIn3 * 1000) / 1000) + ' in3 each)\nQuantity: ' + qtyNow() + '\nEstimated price each: ' + money(q.each) + ', startup fee ' + money(SETUP_FEE) + ', shipping ' + (q.ship ? money(q.ship) : 'free') + ', estimated total ' + money(q.total) + '\nCompany: ' + (val('company') || '(not given)') + (P && P.coin ? '\nStarted from a photo with a ' + $('coin').options[$('coin').selectedIndex].text + ' for scale' : '');
+  }
+  var sendBtn = $('send');
+  sendBtn.addEventListener('click', function () {
+    if (!guard()) return;
+    if (!val('name')) { say('Please enter your name.', true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) { say('Please enter a valid email address so we can reply.', true); return; }
+    sendBtn.disabled = true; sendBtn.style.opacity = '0.6'; say('Sending… please keep this page open.');
+    var proceed = function (photoBuf, photoName) {
+      try {
+        var files = [], total = 0, skipped = [], LIMIT = 13500000, add = function (name, b) { if (total + b.length > LIMIT) { skipped.push(name); return; } total += b.length; files.push({ name: name, base64: b }); };
+        add('gasket-drawing.svg', b64text(svgText()));
+        if (photoBuf) add(photoName, b64buf(photoBuf));
+        var note = skipped.length ? '\n(Not attached because the files were too large: ' + skipped.join(', ') + ')' : '';
+        fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: val('name'), email: val('email'), hp: val('hp'), files: files, subject: 'Gasket drawing - ' + (val('company') || val('name')) + ' - ' + qtyNow() + ' pcs - ' + MATERIALS[selMat].name, details: summary() + note }) })
+          .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) say('Thank you! Your drawing was sent. We will email you at ' + val('email') + '.'); else throw new Error(j && j.error ? j.error : 'failed'); })
+          .catch(function (e) { sendBtn.disabled = false; sendBtn.style.opacity = '1'; say('Sorry, that did not go through' + (e && e.message && e.message !== 'failed' && e.message.indexOf('fetch') === -1 ? ': ' + e.message.replace(/\.$/, '') : '') + '. Please use "Copy Information."', true); });
+      } catch (e) { sendBtn.disabled = false; sendBtn.style.opacity = '1'; say('Could not prepare the files: ' + (e && e.message ? e.message : e), true); }
+    };
+    if (P && P.file) { var fr = new FileReader(); fr.onload = function () { proceed(fr.result, 'photo-' + P.file.name.replace(/[^A-Za-z0-9._-]/g, '')); }; fr.onerror = function () { proceed(null); }; fr.readAsArrayBuffer(P.file); } else proceed(null);
+  });
+  $('mail').addEventListener('click', function () {
+    if (!guard()) return;
+    jdkMail.href = 'mailto:' + REQUEST_EMAIL + '?subject=' + encodeURIComponent('Gasket drawing request') + '&body=' + encodeURIComponent('Gasket drawing request from the JDK Manufacturing website\n\n' + summary() + '\n\nName: ' + (val('name') || '(not given)') + '\nEmail: ' + (val('email') || '(not given)') + '\n\nI will attach a photo or a sketch with measurements to this email.\n');
+    say('Your email app should open with your details filled in. Please attach a photo or sketch before sending.');
+  });
+  jdkCombo($('qty'), [1, 5, 10, 25, 50, 100, 250, 500, 1000], 99999, function (q) { var m = 1; QTY_BREAKS.forEach(function (b) { if (q >= b.min) m = b.mult; }); return 1 - m; });
+
+  fillSnap(); setTool('select'); renderProps(); stats(); fit();
+  window.__gd = { dbg: function () { return P && P.polys ? P.polys.map(function (pl) { return [pl.outer.length, pl.outer, pl.holes.length]; }) : null; }, get shapes() { return shapes; }, svg: svgText };
+})();
+</script>
+
+</div>
+<script>
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+</script>
+</body>
+</html>

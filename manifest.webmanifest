@@ -1,0 +1,29 @@
+{
+ "name": "JDK Gasket Drawing",
+ "short_name": "JDK Gaskets",
+ "description": "Draw a gasket, get a price, and send it to JDK Manufacturing.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F7F5EF",
+ "theme_color": "#0F2A43",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
