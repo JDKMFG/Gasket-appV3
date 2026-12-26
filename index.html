@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JDK Tech Tools</title>
+<meta name="claude:search" content="A phone-friendly toolbox for plumbing, heating and appliance technicians. It has calculators, wiring and piping diagrams, equipment lookups, code quick references and a gasket drawing tool that works from a photo. Navy and orange, big tap targets, a home screen of shortcuts.">
 <meta name="theme-color" content="#0F2A43">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -42,6 +43,11 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
 .hub-mini button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 #v-home .hub-search { margin-bottom: 8px; }
 @media (max-width: 360px) { .hub-mini button svg { display: none; } }
+.brand-cta { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 4px; min-height: 54px; padding: 12px 16px; border-radius: 14px; background: var(--navy); color: #fff; font-size: 16px; line-height: 1.25; text-align: center; font-weight: 800; text-decoration: none; box-shadow: 0 2px 8px rgba(15,42,67,.25), inset 0 -3px 0 var(--orange); }
+.brand-cta svg { width: 20px; height: 20px; flex: none; color: var(--orange); }
+.brand-cta:active { transform: scale(.98); }
+.brand-cta:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+html.dark .brand-cta { background: #17212b; border: 1.5px solid #3a4a5a; box-shadow: inset 0 -3px 0 var(--orange); }
 html.dark .hub-mini button { background: #17212b; color: #e8eef4; border-color: #3a4a5a; }
 .hub-search input { flex: 1; font-size: 16px; padding: 12px 14px; border: 1.5px solid #b7c4d1; border-radius: 12px; background: #fff; min-height: 44px; box-sizing: border-box; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -209,18 +215,6 @@ html.dark svg { border-radius: 10px; }
 html.dark .hub-search input { background: #17212b !important; }
 
 /* trade wheel */
-.trade-wrap { margin: 0 0 12px; background: #fff; border: 1.5px solid #dfe5eb; border-radius: 16px; padding: 6px 10px 6px 16px; box-shadow: 0 2px 6px rgba(15,42,67,.05); display: flex; align-items: center; gap: 12px; }
-.tr-left { flex: 0 0 96px; min-width: 0; }
-.trade-lbl { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #8a98a6; }
-.trade-sub { font-size: 15px; font-weight: 700; color: var(--navy); margin-top: 2px; line-height: 1.25; }
-.trade-all { margin: 4px 0 0; padding: 0; background: none; border: none; color: #c96a0a; font-weight: 700; font-size: 13px; cursor: pointer; min-height: 0; font-family: inherit; text-align: left; }
-.tw-box { position: relative; flex: 1; min-width: 0; }
-.tw-band { position: absolute; left: 0; right: 0; top: 38px; height: 38px; border-radius: 11px; background: #eaf0f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='20' viewBox='0 0 14 20' fill='none' stroke='%238a98a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l4-4 4 4M3 13l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center; pointer-events: none; }
-.twheel { position: relative; height: 114px; overflow-y: auto; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior: auto; touch-action: pan-y; outline: none; -webkit-mask-image: linear-gradient(transparent 0, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 30%, #000 70%, transparent 100%); }
-.twheel::-webkit-scrollbar { display: none; }
-.twheel .tw-p { height: 38px; flex: none; }
-.twheel .tw-i { height: 38px; line-height: 38px; text-align: center; font-size: 17px; font-weight: 700; color: var(--navy); scroll-snap-align: center; cursor: pointer; user-select: none; -webkit-user-select: none; padding: 0 26px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.twheel:focus-visible { box-shadow: 0 0 0 2px #F28C28; border-radius: 10px; }
 .tile.hid { display: none; }
 .tile.hero { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; min-height: 0; padding: 12px; }
 .tile.hero .ic { flex: none; }
@@ -238,11 +232,9 @@ html.dark .hub-search input { background: #17212b !important; }
 .sc-m { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; background: #f5f8fb; border: 1.5px solid #dfe5eb; border-radius: 12px; padding: 10px 12px; margin: 6px 0 0; font-family: inherit; font-size: 14px; color: var(--navy); cursor: pointer; min-height: 52px; }
 .sc-m small { color: #596776; font-size: 12px; }
 .sc-go { color: #c96a0a; font-weight: 700; flex: none; }
-html.dark .trade-wrap, html.dark .sc-m { background: #17212b; border-color: #2a3947; }
-html.dark .tw-band { background-color: #22303d; }
-html.dark .trade-lbl, html.dark .sc-hint, html.dark .sc-m small { color: #9fb2c4; }
-html.dark .trade-sub { color: #cfe3f7; }
-html.dark .twheel .tw-i, html.dark .sc-m, html.dark .sc-big { color: #cfe3f7; }
+html.dark .sc-m { background: #17212b; border-color: #2a3947; }
+html.dark .sc-hint, html.dark .sc-m small { color: #9fb2c4; }
+html.dark .sc-m, html.dark .sc-big { color: #cfe3f7; }
 
 /* polish */
 .hs-tools { margin: -6px 0 12px; background: #fff; border: 1.5px solid #dfe5eb; border-radius: 14px; padding: 6px 8px 8px; box-shadow: 0 4px 14px rgba(15,42,67,.08); }
@@ -267,14 +259,13 @@ html.dark .twheel .tw-i, html.dark .sc-m, html.dark .sc-big { color: #cfe3f7; }
 html.dark .hs-tools { background: #17212b; border-color: #2a3947; }
 html.dark .hs-r { color: #cfe3f7; border-color: #22303d; }
 html.dark .hs-r small { color: #9fb2c4; }
-@media print { #app-head, #jt-top, #jt-off, #jt-toast, .ctools, #calc-cats, #calc-chips, #calc-find, #calc-found, #calc-recent, .hub-search, .rst, #app-back, #fav-btn, .trade-wrap { display: none !important; } body { background: #fff !important; } .card { border: 0 !important; box-shadow: none !important; } }
+@media print { #app-head, #jt-top, #jt-off, #jt-toast, .ctools, #calc-cats, #calc-chips, #calc-find, #calc-found, #calc-recent, .hub-search, .rst, #app-back, #fav-btn { display: none !important; } body { background: #fff !important; } .card { border: 0 !important; box-shadow: none !important; } }
 
 html.dark .btn.g { background: transparent; color: #cfe3f7; border-color: #4a6178; }
 html.dark .row label, html.dark .sc-big { color: #b9c9d8; }
 html.dark .sc-big { color: #cfe3f7; }
 html.dark .warnbox { background: #2a2113; border-color: #5c4521; color: #e9c98a; }
 
-.twheel .tw-i.tw-long { font-size: 14px; letter-spacing: -.01em; }
 
 /* shorter home screen: icon beside the title, description underneath */
 #v-home .tile:not(.wide):not(.hero) { display: grid; grid-template-columns: 38px 1fr; column-gap: 9px; row-gap: 6px; align-items: center; align-content: start; min-height: 0; padding: 12px 10px; }
@@ -284,9 +275,118 @@ html.dark .warnbox { background: #2a2113; border-color: #5c4521; color: #e9c98a;
 #v-home .tile:not(.wide):not(.hero) span { grid-column: 1 / -1; grid-row: 2; font-size: 12px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 #v-home .tile.hid { display: none !important; }
 
+/* ---- Show the customer, repair or replace, compare, glove mode, mic ---- */
+.view:not(#v-home) .tile[data-cmode]::before { position: absolute; top: 10px; left: 12px; font-size: 9.5px; letter-spacing: 1.4px; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; content: 'Compare'; background: #efe6fa; color: #5b2d91; }
+#fs-btn { background: transparent; border: 1.5px solid rgba(255,255,255,.5); color: #F28C28; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; display: none; padding: 0; align-items: center; justify-content: center; }
+#fs-btn svg { width: 22px; height: 22px; }
+#fav-btn + #fs-btn { margin-left: 6px; }
+.hub-search input { min-width: 0; }
+.mic { flex: 0 0 auto; width: 46px; min-height: 44px; border-radius: 12px; border: 1.5px solid #b7c4d1; background: #fff; color: #0F2A43; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.mic svg { width: 22px; height: 22px; }
+.mic.on { background: #F28C28; border-color: #F28C28; color: #0F2A43; animation: micp 1s infinite; }
+@keyframes micp { 50% { box-shadow: 0 0 0 6px rgba(242,140,40,.25); } }
+html.dark .mic { background: #17212b; color: #e8eef4; border-color: #3a4a5a; }
+#home-rec .card { padding: 10px 12px; margin-bottom: 10px; }
+#home-rec b.rh { font-size: 13px; color: #0F2A43; }
+html.dark #home-rec b.rh { color: #cfe3f7; }
+
+/* full-screen customer view */
+#cx { position: fixed; inset: 0; z-index: 400; background: #fff; color: #111; overflow-y: auto; display: none; -webkit-overflow-scrolling: touch; }
+#cx.on { display: block; }
+html.cx-open, html.cx-open body { overflow: hidden; }
+.cx-bar { position: sticky; top: 0; background: #0F2A43; color: #fff; display: flex; align-items: center; gap: 12px; padding: 10px 14px; z-index: 2; }
+.cx-bar button { background: #F28C28; color: #0F2A43; border: 0; border-radius: 12px; font-weight: 800; font-size: 17px; padding: 12px 20px; min-height: 48px; cursor: pointer; font-family: inherit; }
+.cx-bar span { font-weight: 700; font-size: 16px; opacity: .9; }
+#cx-body { max-width: 900px; margin: 0 auto; padding: 18px 18px 8px; font-size: 22px; line-height: 1.45; }
+#cx-body h2 { font-size: 30px; line-height: 1.2; margin: 6px 0 14px; color: #0F2A43; }
+#cx-body h4 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #b4540a; margin: 22px 0 6px; }
+#cx-body p { margin: 0 0 10px; }
+#cx-body ul { margin: 0 0 10px; padding-left: 24px; }
+#cx-body li { margin-bottom: 8px; }
+.cx-foot { max-width: 900px; margin: 0 auto; padding: 10px 18px 40px; font-size: 14px; color: #596776; }
+.cx-big { font-size: 40px; font-weight: 900; line-height: 1.1; color: #0F2A43; }
+.cx-verdict { border-radius: 18px; padding: 18px 20px; margin: 4px 0 14px; }
+.cx-verdict.good { background: #e6f5ea; border: 2px solid #2e8b4d; }
+.cx-verdict.mid { background: #fff4e0; border: 2px solid #e09a22; }
+.cx-verdict.bad { background: #fde8e6; border: 2px solid #c23b2e; }
+.cx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 14px; }
+.cx-pair > div { border: 2px solid #dfe5eb; border-radius: 16px; padding: 14px; }
+.cx-pair small { display: block; font-size: 14px; color: #596776; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.cx-pair b { font-size: 34px; color: #0F2A43; display: block; margin: 4px 0; }
+.cx-cols { display: grid; gap: 12px; margin-bottom: 14px; }
+.cx-opt { border: 2px solid #dfe5eb; border-radius: 18px; padding: 14px 16px; }
+.cx-opt.best { border-color: #2e8b4d; background: #f3fbf5; }
+.cx-opt h3 { margin: 0 0 4px; font-size: 22px; color: #0F2A43; }
+.cx-opt .tag { display: inline-block; background: #2e8b4d; color: #fff; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 3px 10px; margin-bottom: 6px; letter-spacing: .04em; }
+.cx-opt .py { font-size: 38px; font-weight: 900; color: #0F2A43; line-height: 1.1; }
+.cx-opt .py small { font-size: 16px; font-weight: 700; color: #596776; }
+.cx-opt dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 18px; }
+.cx-opt dt { color: #596776; font-weight: 700; }
+.cx-opt dd { margin: 0; font-weight: 700; color: #111; text-align: right; }
+.cx-opt ul { font-size: 17px; margin: 10px 0 0; padding-left: 22px; }
+.cx-zoom { display: flex; gap: 8px; margin-bottom: 10px; }
+.cx-zoom button { border: 2px solid #0F2A43; background: #fff; color: #0F2A43; border-radius: 12px; font-weight: 800; font-size: 17px; min-width: 64px; min-height: 48px; cursor: pointer; font-family: inherit; }
+.cx-zoom button.on { background: #0F2A43; color: #fff; }
+#cx-dg { overflow: auto; border: 1px solid #dfe5eb; border-radius: 12px; background: #fff; -webkit-overflow-scrolling: touch; }
+.cx-leg li { font-size: 20px !important; padding-left: 40px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+.cx-leg li:before { width: 28px !important; height: 28px !important; line-height: 28px !important; font-size: 16px !important; top: 9px !important; text-align: center; }
+.cx-list { display: grid; gap: 8px; }
+.cx-list button { text-align: left; background: #fff; border: 1.5px solid #dfe5eb; border-radius: 14px; padding: 12px 14px; font-family: inherit; cursor: pointer; display: block; width: 100%; }
+.cx-list button b { display: block; font-size: 15px; color: #0F2A43; }
+.cx-list button span { display: block; font-size: 12px; color: #596776; margin-top: 2px; }
+html.dark .cx-list button { background: #17212b; border-color: #2e3d4b; }
+html.dark .cx-list button b { color: #cfe3f7; }
+html.dark .cx-list button span { color: #9fb0c0; }
+.bigbtn { display: block; width: 100%; background: #F28C28; color: #0F2A43; border: 0; border-radius: 14px; font-weight: 800; font-size: 17px; padding: 14px; min-height: 52px; cursor: pointer; font-family: inherit; margin-bottom: 12px; }
+.rr-ck { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid #edf0f3; font-size: 14px; line-height: 1.4; cursor: pointer; }
+.rr-ck:first-of-type { border-top: 0; }
+.rr-ck input { width: 24px; height: 24px; flex: 0 0 24px; margin: 1px 0 0; }
+.rr-v { border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+.rr-v b { display: block; font-size: 20px; color: #0F2A43; }
+.rr-v span { display: block; font-size: 13px; line-height: 1.4; margin-top: 4px; color: #333; }
+.rr-v.good { background: #e6f5ea; border: 1.5px solid #2e8b4d; }
+.rr-v.mid { background: #fff4e0; border: 1.5px solid #e09a22; }
+.rr-v.bad { background: #fde8e6; border: 1.5px solid #c23b2e; }
+.rr-l { display: flex; gap: 9px; padding: 7px 0; border-top: 1px solid #edf0f3; font-size: 13.5px; line-height: 1.4; }
+.rr-l i { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; background: #b7c4d1; }
+.rr-l i.rep { background: #2e8b4d; }
+.rr-l i.new { background: #c23b2e; }
+html.dark .rr-v b, html.dark .rr-v span { color: #111; }
+.cm-l { display: block; font-size: 12px; font-weight: bold; color: #333; margin-top: 8px; }
+.cm-l input[type=text], .cm-l select { width: 100%; box-sizing: border-box; font-size: 15px; padding: 10px; margin-top: 4px; border: 1px solid #b9c4cf; border-radius: 8px; background: #fff; min-height: 42px; font-family: inherit; }
+.cm-bar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: #eceff2; margin: 3px 0 2px; }
+.cm-bar i { display: block; height: 100%; }
+.cm-bar i.u { background: #0F2A43; }
+.cm-bar i.e { background: #F28C28; }
+.cm-bar i.m { background: #8aa0b5; }
+.cm-key { font-size: 11.5px; color: #596776; display: flex; gap: 12px; flex-wrap: wrap; margin: 4px 0 10px; }
+.cm-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.cm-tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.cm-tbl th, .cm-tbl td { padding: 7px 6px; border-top: 1px solid #edf0f3; text-align: left; vertical-align: top; }
+.cm-tbl th { font-weight: 700; color: #596776; width: 30%; }
+.cm-tbl td { font-weight: 700; color: #0F2A43; }
+html.dark .cm-tbl td { color: #e6edf3; }
+html.dark .cm-l input[type=text], html.dark .cm-l select { background: #101a23; color: #e6edf3; }
+html.dark .cm-l { color: #9fb0c0; }
+html.dark .rr-ck, html.dark .rr-l { border-color: #2e3d4b; }
+
+/* glove mode: bigger targets, bigger type */
+html.glove body { zoom: 1.3; }
+html.glove.big body { zoom: 1.3; }
+html.glove .tile, html.glove .chip, html.glove .seg, html.glove button { min-height: 56px; }
+html.glove .chip { font-size: 15px; padding: 11px 16px; }
+html.glove .row input, html.glove .row select, html.glove .card textarea, html.glove .hub-search input, html.glove .cm-l input[type=text], html.glove .cm-l select { min-height: 58px; font-size: 18px; }
+html.glove .step input[type=checkbox], html.glove .rr-ck input { width: 34px; height: 34px; flex-basis: 34px; }
+html.glove .note { font-size: 14px; }
+html.glove #app-back, html.glove #fav-btn, html.glove #fs-btn { min-width: 56px; height: 52px; }
+html.glove .mic { width: 58px; min-height: 58px; }
+html.glove .tiles { gap: 14px; }
+html.glove .card { padding: 16px; }
+@media print { #fs-btn, .mic { display: none !important; } }
 </style>
 </head>
 <body>
+<script>/* EMAIL ADDRESS FOR REQUESTS: change this one line when the new alias is ready. */ window.JDK_REQUEST_EMAIL = 'joelprather@jdkmanufacturing.com';</script>
 <div id="app-head"><button id="app-back" type="button" aria-label="Back to menu">&#8592;</button><img src="icon-192.png" alt=""><div><b id="head-title">JDK Tech Tools</b><span class="sub" id="head-sub">JDK Manufacturing, Loveland CO</span></div></div>
 <div id="app-main">
 <div id="v-home" class="view on">
@@ -300,7 +400,6 @@ html.dark .warnbox { background: #2a2113; border-color: #5c4521; color: #e9c98a;
     <button type="button" data-draw="iso" aria-label="Pipe isometric drawing"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Isometrics</span></button>
     <button type="button" data-go="calc" aria-label="Calculators: BTU, GPM, gas CFH, expansion tank, converters"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calculators</span></button>
   </div>
-  <div class="trade-wrap" id="trade-wrap"><div class="tr-left"><div class="trade-lbl">Your trade</div><div class="trade-sub" id="trade-sub">All tools</div><button type="button" class="trade-all" id="trade-all" style="display:none">Show all</button></div><div class="tw-box"><div class="tw-band" aria-hidden="true"></div><div class="twheel" id="trade-wheel" tabindex="0" role="listbox" aria-label="Choose your trade"></div></div></div>
   <div id="home-fav"></div>
   <div class="tiles">
     <button class="tile" data-go="plumb" type="button"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.500 9 7 12 3z"/></svg></div><b>Plumbing</b><span>Water heaters, PRV, backflow, filters</span></button>
@@ -314,19 +413,12 @@ html.dark .warnbox { background: #2a2113; border-color: #5c4521; color: #e9c98a;
     <button class="tile" data-go="chk" type="button"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l2 2 3-3M4 14l2 2 3-3M12 7h8M12 15h8"/></svg></div><b>Start-up checklists</b><span>Furnace, boiler, water heater, tankless</span></button>
     <button class="tile" data-go="codes" type="button"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/></svg></div><b>Code finder</b><span>Quick search, UPC, IPC, NEC, building codes</span></button>
     <button class="tile" data-go="ref" type="button"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><b>Cheat sheets</b><span>Fuel values, conversions, rules of thumb</span></button>
+    <button class="tile" data-go="cust" type="button"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><b>Show the customer</b><span>Plain-language cards, side-by-side options</span></button>
+    <button class="tile" data-go="rr" type="button"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><b>Repair or replace</b><span>Age, cost and risk in plain numbers</span></button>
     <button class="tile wide" data-go="contact" type="button"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><b>Contact JDK</b><span>Call, email, or ask for a custom part</span></button>
   </div>
   <p class="note" style="margin-top: 16px; text-align: center;">Reference only. Always follow the manufacturer's instructions and your adopted local codes.</p>
-  <div class="card" id="home-jdk" style="margin-top:14px;border-color:#F28C28;">
-    <h3>Made by JDK Manufacturing, Loveland CO</h3>
-    <p class="note" style="margin:0 0 8px;font-size:13px;">This app is free. In the shop we make ball valve handle labels, M12 battery belt clips, pipeline, flange and circulator gaskets, and custom 3D printed and laser engraved parts for the trades.</p>
-    <div class="chips">
-      <a class="chip" href="https://jdkmanufacturing.com" target="_blank" rel="noopener">Shop labels, clips and gaskets</a>
-      <button class="chip" data-go="gasket" type="button">Gasket drawing tool</button>
-      <a class="chip" href="tel:+19706852434">Call (970) 685-2434</a>
-      <a class="chip" href="mailto:joelprather@jdkmanufacturing.com?subject=Question%20from%20the%20JDK%20tech%20app">Email</a>
-    </div>
-  </div>
+  <a class="brand-cta" id="home-jdk" href="https://jdkmanufacturing.com" target="_blank" rel="noopener"><span>Visit JDK for more CAD tools, gaskets, and more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>
 
 <div id="v-pump" class="view">
@@ -732,10 +824,11 @@ html.dark .warnbox { background: #2a2113; border-color: #5c4521; color: #e9c98a;
   <div class="card"><h3>JDK Manufacturing</h3>
     <p class="note" style="font-size:14px;">Loveland, Colorado. Custom gaskets, ball valve labels, belt clips and 3D printed parts.</p>
     <a class="lnk" href="tel:+19706852434">Call (970) 685-2434</a>
-    <a class="lnk" href="mailto:joelprather@jdkmanufacturing.com?subject=Question%20from%20the%20JDK%20tech%20app">Email JDK<span>joelprather@jdkmanufacturing.com</span></a>
+    <a class="lnk" id="jdk-mail-lnk" href="mailto:joelprather@jdkmanufacturing.com?subject=Question%20from%20the%20JDK%20tech%20app">Email JDK<span>joelprather@jdkmanufacturing.com</span></a>
+    <script>(function(){var e=window.JDK_REQUEST_EMAIL,a=document.getElementById('jdk-mail-lnk');if(e&&a){a.href='mailto:'+e+'?subject=Question%20from%20the%20JDK%20tech%20app';var sp=a.querySelector('span');if(sp)sp.textContent=e;}})();</script>
     <a class="lnk" href="https://jdkmanufacturing.com" target="_blank" rel="noopener">jdkmanufacturing.com</a></div>
 </div>
-<div id="app-foot"><div class="tgs"><button type="button" id="set-dark" class="tg">Dark mode</button><button type="button" id="set-big" class="tg">Large buttons</button><span id="off-badge"></span></div>Made by JDK Manufacturing, Loveland CO &middot; <a href="https://jdkmanufacturing.com" target="_blank" rel="noopener">jdkmanufacturing.com</a></div>
+<div id="app-foot"><div class="tgs"><button type="button" id="set-dark" class="tg">Dark mode</button><button type="button" id="set-big" class="tg">Large buttons</button><button type="button" id="set-glove" class="tg">Glove mode</button><span id="off-badge"></span></div>Made by JDK Manufacturing, Loveland CO &middot; <a href="https://jdkmanufacturing.com" target="_blank" rel="noopener">jdkmanufacturing.com</a></div>
 
 <div id="v-gasket" class="view">
 <!-- JDK Manufacturing: gasket drawing tool. Paste into a Square "Embed Code" block. Everything runs in the visitor's browser; nothing is uploaded unless they click "Send my drawing". -->
@@ -808,12 +901,14 @@ html.dark .warnbox { background: #2a2113; border-color: #5c4521; color: #e9c98a;
   <div class="jdk-panel" style="padding: 14px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;">
     <div class="jdk-h" style="font-size: 13px; font-weight: bold; margin-bottom: 6px;">Start from a photo (optional)</div>
     <div style="font-size: 12px; color: #555; line-height: 1.5; margin-bottom: 8px;">Lay the gasket flat on a plain, contrasting surface (white paper works well) with a coin next to it, and take the picture from straight above. Then: <b>1.</b> tap the middle of the coin (or tap two opposite edges, and drag the dots to fine-tune), <b>2.</b> tap the gasket and we outline it by color. Everything happens right on your photo below.</div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-      <button class="jdk-btn-o" type="button" id="gd-cam" style="padding: 11px 16px; background: #F28C28; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold;">Take a photo</button>
-      <span style="font-size: 12px; color: #777;">or choose one:</span>
+    <div id="gd-photoarea" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <label id="gd-cam" class="jdk-btn-o" for="gd-photocam" role="button" tabindex="0" style="display: inline-block; padding: 14px 22px; background: #F28C28; color: #fff; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: bold; text-align: center; -webkit-tap-highlight-color: transparent;">Take a photo</label>
+      <label id="gd-pick" for="gd-photo" role="button" tabindex="0" style="display: inline-block; padding: 12px 20px; background: #fff; color: #1d5fa8; border: 2px solid #1d5fa8; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: bold; text-align: center; -webkit-tap-highlight-color: transparent;">Choose a photo</label>
     </div>
-    <input type="file" id="gd-photo" accept="image/*" style="width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: #fff;; margin-top: 8px;">
-    <input type="file" id="gd-photocam" accept="image/*" capture="environment" style="display: none;">
+    <div style="font-size: 11px; color: #777; margin-top: 6px;">On a computer you can also drop a picture onto this box or paste one with Ctrl+V.</div>
+    <div id="gd-photostatus" role="status" aria-live="polite" style="display: none; margin-top: 8px; padding: 9px 11px; border-radius: 6px; font-size: 13px; line-height: 1.45;"></div>
+    <input type="file" id="gd-photo" accept="image/*" tabindex="-1" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none;">
+    <input type="file" id="gd-photocam" accept="image/*" capture="environment" tabindex="-1" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none;">
     <div id="gd-pbody" style="display: none; margin-top: 12px;">
       <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
         <label style="flex: 1 1 180px; font-size: 12px; font-weight: bold;">The coin in the photo
@@ -1677,23 +1772,96 @@ function stlFromTris(parts, title) {   // parts: array of flat xyz arrays; retur
     return HINTS[tool];
   }
   function refreshHint() { $('hint').textContent = photoHint(); }
-  $('cam').addEventListener('click', function () { $('photocam').value = ''; $('photocam').click(); });
-  $('photocam').addEventListener('change', function () { var ff = $('photocam').files[0]; if (!ff) return; try { var dt = new DataTransfer(); dt.items.add(ff); $('photo').files = dt.files; } catch (e) { return; } $('photo').dispatchEvent(new Event('change')); });
-  $('photo').addEventListener('change', function () {
-    var f = $('photo').files[0]; if (!f) return; var url = URL.createObjectURL(f), im = new Image();
-    im.onload = function () {
-      var sc = Math.min(1, 1100 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      P = { cv: c, W: c.width, H: c.height, data: c.getContext('2d').getImageData(0, 0, c.width, c.height).data, ca: null, cb: null, tap: null, sc: 200 / c.width, file: f };
+  // ---- getting a photo in: both buttons feed one loader, and every failure is shown right beside the buttons ----
+  function photoStatus(t, bad) { var s = $('photostatus'); if (!s) return; if (!t) { s.style.display = 'none'; s.textContent = ''; return; } s.style.display = 'block'; s.textContent = t; s.style.color = bad ? '#8a1020' : '#244a73'; s.style.background = bad ? '#fdecee' : '#eaf3fc'; }
+  function isHeic(f) { return /hei[cf]/i.test(f.type || '') || /\.hei[cf]$/i.test(f.name || ''); }
+  // ---- opening a picture: several ways, each with a time limit, so it can never hang ----
+  function tmo(make, ms, tag) { return new Promise(function (ok, no) { var late = false, t = setTimeout(function () { late = true; no(new Error('timeout:' + tag)); }, ms * (window.__ttPhotoScale || 1));
+    var p; try { p = make(); } catch (e) { clearTimeout(t); return no(e); }
+    p.then(function (v) { clearTimeout(t); if (late) { try { v.rel(); } catch (e) {} } else ok(v); }, function (e) { clearTimeout(t); if (!late) no(e); }); }); }
+  function exifOri(v, o) { try { var le = v.getUint16(o) === 0x4949, g16 = function (q) { return v.getUint16(q, le); }, g32 = function (q) { return v.getUint32(q, le); }; if (g16(o + 2) !== 42) return 1; var q = o + g32(o + 4), n = g16(q); for (var k = 0; k < n; k++) { var e = q + 2 + k * 12; if (g16(e) === 0x0112) return g16(e + 8); } } catch (e) {} return 1; }
+  // width and height from the first bytes of a JPEG or PNG, without decoding it (null when unsure)
+  function sniffDims(f) {
+    return f.slice(0, 131072).arrayBuffer().then(function (b) {
+      var v = new DataView(b), u = new Uint8Array(b), i = 2, w = 0, h = 0, ori = 1, mk, len;
+      if (u.length > 24 && u[0] === 0x89 && u[1] === 0x50) return { w: v.getUint32(16), h: v.getUint32(20) };
+      if (!(u[0] === 0xFF && u[1] === 0xD8)) return null;
+      while (i + 9 < u.length) {
+        if (u[i] !== 0xFF) { i++; continue; } mk = u[i + 1]; if (mk === 0xFF) { i++; continue; }
+        if (mk === 0xD8 || mk === 0x01 || (mk >= 0xD0 && mk <= 0xD7)) { i += 2; continue; }
+        len = v.getUint16(i + 2);
+        if (mk === 0xE1 && u[i + 4] === 0x45 && u[i + 5] === 0x78) ori = exifOri(v, i + 10);
+        if (mk >= 0xC0 && mk <= 0xCF && mk !== 0xC4 && mk !== 0xC8 && mk !== 0xCC) { h = v.getUint16(i + 5); w = v.getUint16(i + 7); break; }
+        i += 2 + len;
+      }
+      if (!(w && h)) return null; if (ori >= 5 && ori <= 8) { var t = w; w = h; h = t; } return { w: w, h: h };
+    }).catch(function () { return null; });
+  }
+  function viaResized(f, dm) {      // lets the browser shrink a huge photo while it opens it, so the full size never sits in memory
+    if (typeof createImageBitmap !== 'function' || !dm) return Promise.reject(new Error('skip'));
+    var k = 1100 / Math.max(dm.w, dm.h), rw = Math.max(1, Math.round(dm.w * k)), rh = Math.max(1, Math.round(dm.h * k));
+    return createImageBitmap(f, { imageOrientation: 'from-image', resizeWidth: rw, resizeHeight: rh, resizeQuality: 'medium' }).then(function (b) {
+      var ok = Math.abs(b.width / b.height - dm.w / dm.h) < 0.02 * (dm.w / dm.h);       // wrong shape means this browser read the sizes differently: do not trust it
+      if (!ok) { try { b.close(); } catch (e) {} throw new Error('shape'); }
+      return { src: b, w: dm.w, h: dm.h, how: 'resized', rel: function () { try { b.close(); } catch (e) {} } };
+    });
+  }
+  function viaImg(f) { return new Promise(function (ok, no) { var url = URL.createObjectURL(f), im = new Image();
+    im.onload = function () { ok({ src: im, w: im.naturalWidth, h: im.naturalHeight, how: 'image', rel: function () { URL.revokeObjectURL(url); } }); };
+    im.onerror = function () { URL.revokeObjectURL(url); no(new Error('decode')); }; im.src = url; }); }
+  function viaBitmap(f) { if (typeof createImageBitmap !== 'function') return Promise.reject(new Error('skip')); return createImageBitmap(f, { imageOrientation: 'from-image' }).catch(function () { return createImageBitmap(f); }).then(function (b) { return { src: b, w: b.width, h: b.height, how: 'bitmap', rel: function () { try { b.close(); } catch (e) {} } }; }); }
+  function viaReader(f) { return new Promise(function (ok, no) { var fr = new FileReader(); fr.onerror = function () { no(new Error('read')); }; fr.onload = function () { var im = new Image(); im.onload = function () { ok({ src: im, w: im.naturalWidth, h: im.naturalHeight, how: 'reader', rel: function () {} }); }; im.onerror = function () { no(new Error('decode')); }; im.src = fr.result; }; fr.readAsDataURL(f); }); }
+  function decodeImage(f, say) {
+    var slow = false, dm = null;
+    return tmo(function () { return sniffDims(f); }, 4000, 'sniff').catch(function () { return null; }).then(function (d) { dm = d;
+      var steps = [['resized', function () { return dm && Math.max(dm.w, dm.h) > 1400 ? viaResized(f, dm) : Promise.reject(new Error('skip')); }, 12000], ['image', function () { return viaImg(f); }, 18000], ['bitmap', function () { return viaBitmap(f); }, 15000], ['reader', function () { return viaReader(f); }, 20000]], n = 0;
+      function next(i) { if (i >= steps.length) return Promise.reject(new Error(slow ? 'timeout' : 'decode'));
+        if (i > 0 && n > 0) say('Reading the photo... trying another way');
+        return tmo(steps[i][1], steps[i][2], steps[i][0]).then(null, function (e) { if (e && /^timeout/.test(e.message)) slow = true; if (!(e && /^(skip|shape)$/.test(e.message))) n++; return next(i + 1); }); }
+      return next(0); });
+  }
+  function loadPhotoFile(f) {
+    if (!f) return;
+    if (f.type && !/^image\//i.test(f.type) && !isHeic(f)) { photoStatus('That file is not a picture (' + (f.name || f.type) + '). Choose a JPG or PNG photo.', true); return; }
+    if (!f.size) { photoStatus('That file is empty. Try taking or choosing the photo again.', true); return; }
+    photoStatus('Reading the photo...');
+    var job = (loadPhotoFile.job = (loadPhotoFile.job || 0) + 1), say = function (t) { if (job === loadPhotoFile.job) photoStatus(t); };
+    decodeImage(f, say).then(function (d) {
+      if (job !== loadPhotoFile.job) { try { d.rel(); } catch (e) {} return; }
+      window.__lastPhotoHow = d.how;
+      var sc = Math.min(1, 1100 / Math.max(d.w, d.h)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(d.w * sc)); c.height = Math.max(1, Math.round(d.h * sc));
+      c.getContext('2d').drawImage(d.src, 0, 0, c.width, c.height); d.rel();
+      var px; try { px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; } catch (e) { throw new Error('canvas'); }
+      P = { cv: c, W: c.width, H: c.height, data: px, ca: null, cb: null, tap: null, sc: 200 / c.width, file: f };
       shapes = shapes.filter(function (s) { return !s.auto; }); sel = -1; commit();
       under = { img: c, sc: 200 / c.width, ox: 0, oy: 0 }; $('underwrap').style.display = 'inline-block'; $('under').checked = true;
-      $('pbody').style.display = 'block'; $('photoctl').style.display = 'flex'; $('photoside').style.display = 'flex'; pnote(''); cv.style.height = Math.round(Math.min(window.innerHeight * 0.74, Math.max(300, cv.clientWidth * c.height / c.width + 14))) + 'px'; setTool('coin'); fit(); URL.revokeObjectURL(url);
+      $('pbody').style.display = 'block'; $('photoctl').style.display = 'flex'; $('photoside').style.display = 'flex'; pnote(''); cv.style.height = Math.round(Math.min(window.innerHeight * 0.74, Math.max(300, cv.clientWidth * c.height / c.width + 14))) + 'px'; setTool('coin'); fit();
+      photoStatus('Photo added (' + d.w + ' x ' + d.h + '). Follow step 1 below.');
       try { $('cv').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-    };
-    im.onerror = function () { $('hint').textContent = 'That file could not be read as a picture. Please try a JPG or PNG.'; };
-    im.src = url;
+    }).catch(function (e) {
+      if (job !== loadPhotoFile.job) return;
+      var who = ' (' + (f.name || 'photo') + ', ' + (f.type || 'unknown type') + ', ' + (f.size >= 1e6 ? (f.size / 1e6).toFixed(1) + ' MB' : Math.round(f.size / 1e3) + ' kB') + ')';
+      photoStatus(isHeic(f) ? 'That is an iPhone HEIC picture and this browser cannot open it. Use "Take a photo" instead, which saves a normal JPG, or on the iPhone go to Settings, Camera, Formats and choose Most Compatible, or share the picture as a JPG.'
+        : e && e.message === 'canvas' ? 'That picture is too large for this browser to work on. Try a smaller one, or lower the camera resolution.' + who
+        : e && e.message === 'timeout' ? 'This phone took too long to open that picture' + who + '. It is probably very large. Lower the camera resolution, or send yourself a smaller copy, then try again.'
+        : 'That picture could not be opened' + who + '. Try taking it again with "Take a photo", or choose a JPG or PNG.', true);
+    });
+  }
+  ['photo', 'photocam'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('click', function () { try { el.value = ''; } catch (e) {} });          // so choosing the same picture twice still counts
+    el.addEventListener('change', function () { var f = el.files && el.files[0]; if (f) loadPhotoFile(f); });
   });
+  ['cam', 'pick'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); } }); });
+  (function () {      // computer: drop a picture on the panel, or paste one
+    var zone = $('photoarea').parentNode;
+    zone.addEventListener('dragover', function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) { e.preventDefault(); zone.style.outline = '2px dashed #1d5fa8'; } });
+    zone.addEventListener('dragleave', function () { zone.style.outline = ''; });
+    zone.addEventListener('drop', function (e) { zone.style.outline = ''; var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) { e.preventDefault(); loadPhotoFile(f); } });
+    window.addEventListener('paste', function (e) { if (!$('photoarea').offsetParent) return; var it = e.clipboardData && e.clipboardData.files; if (it && it[0] && /^image\//i.test(it[0].type)) { e.preventDefault(); loadPhotoFile(it[0]); } });
+  })();
   $('nophoto').addEventListener('click', function () {
-    P = null; under = null; $('photo').value = ''; $('pbody').style.display = 'none'; $('photoctl').style.display = 'none'; $('photoside').style.display = 'none'; $('underwrap').style.display = 'none';
+    P = null; under = null; $('photo').value = ''; photoStatus(''); $('pbody').style.display = 'none'; $('photoctl').style.display = 'none'; $('photoside').style.display = 'none'; $('underwrap').style.display = 'none';
     shapes = shapes.filter(function (s) { return !s.auto; }); sel = -1; cv.style.height = ''; commit(); if (tool === 'coin' || tool === 'tap') setTool('select'); fit();
   });
   function schedTrace() { clearTimeout(tTimer); tTimer = setTimeout(function () { if (P && P.tap && P.cb) runAuto(true); }, 220); }
@@ -5974,7 +6142,7 @@ var DEFS = '<defs><linearGradient id="gBr" x1="0" y1="0" x2="0" y2="1"><stop off
   function chips(list) { var t = T(); return list.map(function (n) { return '<button type="button" class="chip" data-go="' + n + '">' + esc(t[n][0]) + '</button>'; }).join(''); }
   function drawHome() {
     var el = $('home-fav'); if (!el) return;
-    var f = valid(mem.f), r = valid(mem.r).filter(function (n) { return f.indexOf(n) < 0; }).slice(0, 6), h = '';
+    var f = valid(mem.f), r = [], h = '';
     if (f.length) h += '<div class="card" style="padding:10px 12px;margin-bottom:10px;"><b style="font-size:13px;color:#0F2A43;">Favorites</b><div class="chips" style="margin-top:6px;">' + chips(f) + '</div></div>';
     if (r.length) h += '<div class="card" style="padding:10px 12px;margin-bottom:10px;"><b style="font-size:13px;color:#0F2A43;">Recently used</b><div class="chips" style="margin-top:6px;">' + chips(r) + '</div></div>';
     el.innerHTML = h;
@@ -6001,12 +6169,13 @@ var DEFS = '<defs><linearGradient id="gBr" x1="0" y1="0" x2="0" y2="1"><stop off
   var KS = 'jdkt-set', st = {};
   try { st = JSON.parse(localStorage.getItem(KS) || '{}') || {}; } catch (e) {}
   function applySet() {
-    document.documentElement.classList.toggle('dark', !!st.dark); document.documentElement.classList.toggle('big', !!st.big);
+    document.documentElement.classList.toggle('dark', !!st.dark); document.documentElement.classList.toggle('big', !!st.big); document.documentElement.classList.toggle('glove', !!st.glove); if ($('set-glove')) $('set-glove').classList.toggle('on', !!st.glove);
     if ($('set-dark')) $('set-dark').classList.toggle('on', !!st.dark); if ($('set-big')) $('set-big').classList.toggle('on', !!st.big);
   }
   function saveSet() { try { localStorage.setItem(KS, JSON.stringify(st)); } catch (e) {} applySet(); }
   if ($('set-dark')) $('set-dark').addEventListener('click', function () { st.dark = !st.dark; saveSet(); });
   if ($('set-big')) $('set-big').addEventListener('click', function () { st.big = !st.big; saveSet(); });
+  if ($('set-glove')) $('set-glove').addEventListener('click', function () { st.glove = !st.glove; saveSet(); });
   applySet();
   function badge() {
     var b = $('off-badge'); if (!b) return;
@@ -6016,43 +6185,6 @@ var DEFS = '<defs><linearGradient id="gBr" x1="0" y1="0" x2="0" y2="1"><stop off
   window.addEventListener('online', badge); window.addEventListener('offline', badge);
   try { if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.ready.then(function () { window.__swReady = true; badge(); }); } catch (e) {}
   badge();
-})();
-(function () {
-  // ---------- Trade wheel on the home screen: spin to pick your trade, the tiles below follow ----------
-  var KEY = 'jdkt-trade', RH = 38;
-  var TR = [['all', 'All trades', []], ['plumb', 'Plumbing', ['calc', 'scan', 'fcl', 'chk', 'codes', 'ref', 'gasket']], ['hydro', 'Hydronics', ['calc', 'scan', 'fcl', 'chk', 'codes', 'ref', 'gasket']], ['hvac', 'HVAC', ['calc', 'scan', 'fcl', 'chk', 'codes', 'ref']], ['elec', 'Electrical', ['calc', 'scan', 'codes', 'ref']], ['fire', 'Fire protection', ['calc', 'scan', 'codes', 'ref']], ['appl', 'Appliances', ['scan', 'fcl', 'ref', 'codes']], ['mech', 'Mechanics', ['calc', 'scan', 'ref']]];
-  // two-trade entries: tiles of both trades, both trade tiles featured
-  [['plumb', 'hydro', 'Plumbing + Hydronics'], ['hvac', 'hydro', 'HVAC + Hydronics'], ['hvac', 'elec', 'HVAC + Electrical'], ['plumb', 'hvac', 'Plumbing + HVAC']].forEach(function (c) {
-    var a = TR.filter(function (x) { return x[0] === c[0]; })[0], b = TR.filter(function (x) { return x[0] === c[1]; })[0], u = a[2].slice();
-    b[2].forEach(function (g) { if (u.indexOf(g) < 0) u.push(g); });
-    TR.push([c[0] + '+' + c[1], c[2], u, [c[0], c[1]]]);
-  });
-  var wheel = document.getElementById('trade-wheel'), allBtn = document.getElementById('trade-all'); if (!wheel) return;
-  var cur = 'all', items = [], tmr = 0, busy = false;
-  var pad = function () { var d = document.createElement('div'); d.className = 'tw-p'; return d; };
-  wheel.appendChild(pad());
-  TR.forEach(function (t, i) { var d = document.createElement('div'); d.className = 'tw-i'; d.setAttribute('role', 'option'); d.dataset.t = t[0]; d.textContent = t[1]; if (t[1].length > 14) d.classList.add('tw-long'); d.addEventListener('click', function () { goTo(i, true); }); wheel.appendChild(d); items.push(d); });
-  wheel.appendChild(pad());
-  function look() { var pos = wheel.scrollTop / RH; items.forEach(function (d, i) { var o = Math.abs(i - pos), a = Math.min(2, o); d.style.opacity = (1 - a * .42).toFixed(2); d.style.transform = 'scale(' + (1 - a * .06).toFixed(3) + ')'; }); }
-  function apply(key) {
-    cur = key; var t = TR.filter(function (x) { return x[0] === key; })[0] || TR[0], tiles = document.querySelectorAll('#v-home .tiles .tile');
-    tiles.forEach(function (el) { var go = el.dataset.go, parts = t[3] || [key], show = key === 'all' || parts.indexOf(go) >= 0 || go === 'contact' || t[2].indexOf(go) >= 0; el.classList.toggle('hid', !show); el.classList.toggle('hero', key !== 'all' && parts.indexOf(go) >= 0); });
-    if (allBtn) allBtn.style.display = key === 'all' ? 'none' : 'block';
-    var vis = 0, tot = tiles.length; tiles.forEach(function (el) { if (!el.classList.contains('hid')) vis++; }); var sub = document.getElementById('trade-sub'); if (sub) sub.textContent = key === 'all' ? 'All ' + tot + ' tools' : vis + ' of ' + tot + ' tools';
-    try { localStorage.setItem(KEY, key); } catch (e) {}
-    items.forEach(function (d) { d.setAttribute('aria-selected', d.dataset.t === key ? 'true' : 'false'); });
-  }
-  function idx() { return Math.max(0, Math.min(TR.length - 1, Math.round(wheel.scrollTop / RH))); }
-  function commit() { var i = idx(); if (TR[i][0] !== cur) { apply(TR[i][0]); try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) {} } }
-  function goTo(i, smooth) { busy = !!smooth; wheel.scrollTo({ top: i * RH, behavior: smooth ? 'smooth' : 'auto' }); if (!smooth) { look(); } }
-  var ticking = false;
-  wheel.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; look(); }); } clearTimeout(tmr); tmr = setTimeout(commit, 110); }, { passive: true });
-  wheel.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); goTo(Math.max(0, Math.min(TR.length - 1, idx() + (e.key === 'ArrowDown' ? 1 : -1))), true); } });
-  if (allBtn) allBtn.addEventListener('click', function () { goTo(0, true); });
-  var saved = 'all'; try { saved = localStorage.getItem(KEY) || 'all'; } catch (e) {}
-  var si = Math.max(0, TR.findIndex(function (x) { return x[0] === saved; }));
-  setTimeout(function () { goTo(si, false); look(); apply(TR[si][0]); }, 0);
-  window.__tradeSet = function (k) { var i = TR.findIndex(function (x) { return x[0] === k; }); if (i >= 0) { goTo(i, false); apply(k); } };
 })();
 (function () {
   // ---------- Label reader: brand, model, serial, date code, matches. Pure functions, no screen code. ----------
@@ -6558,6 +6690,7 @@ var DEFS = '<defs><linearGradient id="gBr" x1="0" y1="0" x2="0" y2="1"><stop off
     dropPhoto(); st.url = URL.createObjectURL(f);
     $('sc-photo').innerHTML = '<img class="sc-img" id="sc-img" alt="Label photo" src="' + st.url + '"><div class="sc-hint" style="margin-top:4px">Tap the photo to enlarge it while you type.</div>';
     $('sc-img').addEventListener('click', function () { this.classList.toggle('big'); });
+    $('sc-img').addEventListener('error', function () { hint('This browser cannot show that picture (iPhone HEIC pictures sometimes cannot be opened). Use Take photo of label, or type the model and serial.'); });
     ocr(f);
   }
   $('sc-cam').addEventListener('change', onFile); $('sc-pick').addEventListener('change', onFile);
@@ -7141,5 +7274,727 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) win
   if (b) b.addEventListener('click', function () { go('gasket', 'gd-cam'); });
 })();
 </script>
+<script>
+(function () {
+  // ---------- Show the customer, repair or replace, compare equipment, voice search, recents ----------
+  // Nothing here stores customer data. Recents hold tool names only.
+  'use strict';
+  var TT = window.__hubTitles, MAIN = document.getElementById('app-main');
+  if (!TT || !MAIN) return;
+  function $(i) { return document.getElementById(i); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function usd(v) { return (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US'); }
+  function num(id) { var e = $(id), v = e ? parseFloat(e.value) : NaN; return isFinite(v) ? v : null; }
+  var toastT;
+  function say(m) { var t = $('jt-toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2400); }
+  function addView(id, html) { var d = document.createElement('div'); d.id = 'v-' + id; d.className = 'view'; d.innerHTML = html; var ft = $('app-foot'); if (ft && ft.parentNode === MAIN) MAIN.insertBefore(d, ft); else MAIN.appendChild(d); return d; }
+  function go(v) { if (window.__hubShow) window.__hubShow(v); }
+
+  TT.cust = ['Show the customer', 'Plain words, big type, side-by-side options'];
+  TT.rr = ['Repair or replace', 'A fair look at the numbers'];
+  TT.cmp = ['Compare equipment', 'Efficiency, yearly cost, warranty, life'];
+
+  // ---------- full-screen customer overlay ----------
+  var cx = document.createElement('div');
+  cx.id = 'cx';
+  cx.innerHTML = '<div class="cx-bar"><button type="button" id="cx-x">Close</button><span id="cx-t"></span></div><div id="cx-body"></div><div class="cx-foot">General information only. Your technician will explain what applies to your home.</div>';
+  document.body.appendChild(cx);
+  function openCx(title, html) { $('cx-t').textContent = title; $('cx-body').innerHTML = html; cx.classList.add('on'); cx.scrollTop = 0; document.documentElement.classList.add('cx-open'); }
+  function closeCx() { cx.classList.remove('on'); document.documentElement.classList.remove('cx-open'); }
+  $('cx-x').addEventListener('click', closeCx);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cx.classList.contains('on')) closeCx(); });
+
+  // ---------- plain-language cards ----------
+  var EXPL = [
+    { t: 'Water heater: sediment and the anode rod', s: 'Why tanks wear out and what slows it down', what: 'Minerals in the water slowly settle to the bottom of the tank as sediment. Inside the tank is a metal rod, the anode rod, that is built to corrode so the steel tank does not.', why: ['Sediment makes the heater work harder and can cause popping or rumbling.', 'When the anode rod is used up, the tank itself starts to rust.', 'A tank that leaks from the tank body cannot be repaired.'], fix: 'Flushing the tank and checking the anode rod every year or two can add years to its life. If the tank itself is leaking, it needs to be replaced.' },
+    { t: 'Thermal expansion and the expansion tank', s: 'Why a relief valve drips or pressure spikes', what: 'Water takes up more room when it is heated. If the house has a one-way valve or a pressure-reducing valve on the incoming line, that extra water has nowhere to go and the pressure jumps every time the heater runs.', why: ['The jump can make the relief valve drip.', 'It strains the water heater, fixtures, hoses and pipe joints.', 'It can shorten the life of the water heater.'], fix: 'A small expansion tank on the cold line gives the extra water a place to go. It has to be set to match the house pressure and checked every few years.' },
+    { t: 'High water pressure', s: 'What it does to fixtures and appliances', what: 'Plumbing is designed for moderate pressure. Most plumbing codes set 80 psi as the upper limit. City supply can be higher than that.', why: ['Washers, hoses, toilet fill valves, faucets and water heaters wear out faster.', 'Hoses and connections can burst.', 'A pressure-reducing valve (PRV) wears out over time and may need to be replaced or adjusted.'], fix: 'A gauge on an outside faucet shows the real pressure. A new or adjusted PRV brings it down to a safe range.' },
+    { t: 'Short cycling', s: 'Furnace or AC turning on and off too quickly', what: 'The system starts, runs for a short burst, and shuts off again instead of finishing a normal cycle.', why: ['It wastes energy and wears out the parts that start and stop the system.', 'The house may not heat or cool evenly.'], fix: 'Common causes are a dirty filter or blocked airflow, a dirty flame sensor, low refrigerant, an oversized unit or a thermostat in a bad spot. Finding the cause is usually cheaper than replacing the unit.' },
+    { t: 'Dirty filter and airflow', s: 'The cheapest way to protect the system', what: 'Heating and cooling equipment needs air to move across it. A clogged filter blocks that air.', why: ['A furnace can overheat and shut itself off.', 'An AC coil can freeze into a block of ice.', 'The system runs longer, costs more and wears faster.'], fix: 'Check the filter every month in heavy use and replace it on the schedule for its size and type. A thicker, higher-rated filter is not always better. It can cut airflow in a system that was not built for it.' },
+    { t: 'Flame sensor', s: 'Furnace lights, then shuts off', what: 'A thin metal rod sits in the burner flame and tells the furnace that the flame is lit. Over time it gets a film on it.', why: ['A dirty sensor cannot read the flame, so the furnace shuts the gas off after a few seconds.', 'It looks like the furnace is broken, but the fix is small.'], fix: 'Cleaning the sensor is routine maintenance. If it is worn out, replacing it is a low-cost part.' },
+    { t: 'Capacitor', s: 'Fan or compressor hums and will not start', what: 'A capacitor gives a motor a boost to start, like a battery for a push. Heat and age weaken them.', why: ['A weak capacitor can make a fan or compressor hum, start slowly or not start.', 'Running a motor on a failing capacitor can damage the motor.'], fix: 'It is one of the most common and least expensive AC repairs. It is checked with a meter and replaced when it tests low.' },
+    { t: 'Low refrigerant', s: 'Why AC does not "use up" refrigerant', what: 'Refrigerant is not used up like gas in a car. It circulates in a sealed loop. If it is low, there is a leak.', why: ['Adding refrigerant without finding the leak is a temporary fix.', 'Low refrigerant can ice up the coil and strain the compressor.', 'Older systems that use R-22 are costly to service because it is no longer produced in the US. Only reclaimed supply remains.'], fix: 'Options are a leak search and repair, replacing the leaking coil, or replacing the system. The right choice depends on the age of the system, the leak and the cost.' },
+    { t: 'Backflow preventer', s: 'A one-way safety valve for drinking water', what: 'A backflow preventer keeps water from flowing backward into the drinking water lines, for example from a sprinkler system, a boiler fill line or a hose.', why: ['Without it, dirty water or chemicals could be pulled back into the home supply.', 'Many must be tested every year by a certified tester.'], fix: 'Keep the test record up to date. If one is missing, failing or leaking, it should be repaired or replaced.' },
+    { t: 'Air in a heating system', s: 'Gurgling, cold radiators, noisy pump', what: 'Hot-water heating moves hot water around the house with a pump called a circulator. Air trapped in the pipes blocks the flow.', why: ['Radiators or baseboard gurgle, or stay cold on the top.', 'A pump that runs dry or has worn seals gets loud or leaks.'], fix: 'Bleeding the air and checking the fill pressure and expansion tank fixes most cases. A worn circulator is normally replaced on its own and costs far less than a new boiler.' },
+    { t: 'Carbon monoxide basics', s: 'Why alarms matter with fuel-burning equipment', what: 'Furnaces, boilers, water heaters, stoves and fireplaces can make carbon monoxide (CO) if they are not burning or venting correctly. CO has no smell.', why: ['CO alarms are the safety net. They should be on every level and outside sleeping areas.', 'Alarms wear out. Check the date on the back and replace by the date printed on the alarm.'], fix: 'Test alarms monthly. If an alarm sounds, get everyone outside to fresh air and call 911. Do not go back in until the fire department says it is safe.' },
+    { t: 'Drain clogs and the main line', s: 'One slow drain or the whole house', what: 'A clog in one sink or tub is usually in that fixture or its branch line. If several drains back up or gurgle, the main line is likely blocked.', why: ['Roots, grease and wipes cause repeat clogs.', 'Low spots or broken pipe make clogs come back.'], fix: 'A camera inspection shows what is in the pipe. Cleaning or jetting clears it. A broken or sagging line may need a spot repair or a liner.' }
+  ];
+  function explHtml(e) {
+    return '<h2>' + esc(e.t) + '</h2><h4>What is going on</h4><p>' + esc(e.what) + '</p><h4>Why it matters</h4><ul>' + e.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul><h4>Your options</h4><p>' + esc(e.fix) + '</p>';
+  }
+
+  // ---------- Show the customer hub ----------
+  var hubHtml = '<div class="card"><h3>Side by side</h3><p class="note" style="margin:0 0 10px;">Compare lower and higher efficiency equipment: yearly cost, warranty, expected life.</p><div class="tiles">' +
+    '<button class="tile" data-cmode="wh" type="button"><b>Water heaters</b><span>Tank vs tankless vs heat pump</span></button>' +
+    '<button class="tile" data-cmode="fur" type="button"><b>Furnaces</b><span>80% vs 96% vs 98% AFUE</span></button>' +
+    '<button class="tile" data-cmode="ac" type="button"><b>Air conditioners</b><span>Standard vs two-stage vs variable</span></button>' +
+    '<button class="tile" data-go="rr" type="button"><b>Repair or replace</b><span>Age, cost and risk, in plain numbers</span></button></div></div>' +
+    '<div class="card"><h3>Explain it simply</h3><p class="note" style="margin:0 0 10px;">Tap a card, then hand over the phone. Big type, plain words.</p><div class="cx-list" id="cx-list"></div></div>' +
+    '<div class="card"><h3>Diagrams</h3><p class="note" style="margin:0;">Open any diagram in the app, then tap the expand button at the top right. It opens full screen with a large legend and zoom.</p></div>';
+  addView('cust', hubHtml);
+  $('cx-list').innerHTML = EXPL.map(function (e, i) { return '<button type="button" data-ex="' + i + '"><b>' + esc(e.t) + '</b><span>' + esc(e.s) + '</span></button>'; }).join('');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-ex]') : null;
+    if (b) { var x = EXPL[+b.getAttribute('data-ex')]; openCx(x.t, explHtml(x)); }
+  });
+
+  // ---------- Repair or replace ----------
+  var LIFE = {
+    furnace: ['Gas furnace', 17.7, 12.8, 22.3], boiler: ['Boiler', 18, 10.5, 25.1], ac: ['Central AC (condenser)', 15.3, 10.6, 21],
+    hp: ['Heat pump', 13.3, 9.1, 18], ah: ['Air handler', 12.7, 9.3, 17.6], wh: ['Tank water heater', 11.3, 6.4, 16.8], tl: ['Tankless water heater', 20, 15, 20]
+  };
+  var rrOpts = Object.keys(LIFE).map(function (k) { return '<option value="' + k + '">' + LIFE[k][0] + '</option>'; }).join('');
+  addView('rr',
+    '<div class="card"><h3>Repair or replace</h3><p class="note" style="margin:0 0 10px;">Type the numbers from the quotes. Nothing is saved. This is a guide built on common rules of thumb, not a guarantee.</p>' +
+    '<div class="row"><label>Equipment<select id="rr-type">' + rrOpts + '</select></label><label>Age (years)<input id="rr-age" type="number" inputmode="decimal" placeholder="12"></label></div>' +
+    '<div class="row" style="margin-top:8px;"><label>Repair quote ($)<input id="rr-rep" type="number" inputmode="decimal" placeholder="650"></label><label>Replacement quote ($)<input id="rr-new" type="number" inputmode="decimal" placeholder="5200"></label></div>' +
+    '<h4>Anything else true?</h4>' +
+    '<label class="rr-ck"><input type="checkbox" id="rr-safe"><span>Safety problem: cracked heat exchanger, gas or CO risk, leaking tank, burnt wiring</span></label>' +
+    '<label class="rr-ck"><input type="checkbox" id="rr-rpt"><span>Two or more repairs in the last two years</span></label>' +
+    '<label class="rr-ck" id="rr-r22w"><input type="checkbox" id="rr-r22"><span>Uses R-22 refrigerant</span></label>' +
+    '<label class="rr-ck"><input type="checkbox" id="rr-obs"><span>Parts are hard to find or discontinued</span></label>' +
+    '<label class="rr-ck"><input type="checkbox" id="rr-bill"><span>Energy bills are climbing, or the unit is far less efficient than a new one</span></label>' +
+    '<div class="row" style="margin-top:8px;"><label>Years you expect the repair to buy (optional)<input id="rr-yrs" type="number" inputmode="decimal" placeholder="auto"></label></div></div>' +
+    '<div id="rr-out"></div>' +
+    '<p class="note">Typical life uses the median age when equipment was replaced (ServiceTitan, 2026), except tankless at 15 to 20 years (Building Center). Real life depends on climate, water quality and care.</p>');
+  var RR = null;
+  function rrCompute() {
+    var type = $('rr-type').value, L = LIFE[type], age = num('rr-age'), rep = num('rr-rep'), nw = num('rr-new');
+    var safe = $('rr-safe').checked;
+    if (age === null || rep === null || nw === null || nw <= 0) return null;
+    var life = L[1], r = age / life, c = rep / nw, score = 0, lines = [];
+    function add(d, t) { lines.push({ d: d, t: t }); }
+    var pct = Math.round(r * 100);
+    if (r < .5) { score -= 2; add('rep', 'Age ' + age + ' of a typical ' + Math.round(life) + ' years (' + pct + '%). Young for this equipment.'); }
+    else if (r < .75) { score -= 1; add('rep', 'Age ' + age + ' of a typical ' + Math.round(life) + ' years (' + pct + '%). Still in its working life.'); }
+    else if (r < 1) { score += 1; add('new', 'Age ' + age + ' of a typical ' + Math.round(life) + ' years (' + pct + '%). Getting close to the end.'); }
+    else if (r < 1.25) { score += 2; add('new', 'Age ' + age + ' of a typical ' + Math.round(life) + ' years (' + pct + '%). At or past typical life.'); }
+    else { score += 3; add('new', 'Age ' + age + ' of a typical ' + Math.round(life) + ' years (' + pct + '%). Well past typical life.'); }
+    var cp = Math.round(c * 100);
+    if (c < .1) { score -= 2; add('rep', 'The repair is ' + cp + '% of the cost of replacing. Small compared with a new unit.'); }
+    else if (c < .25) { score -= 1; add('rep', 'The repair is ' + cp + '% of the cost of replacing.'); }
+    else if (c < .4) { add('neu', 'The repair is ' + cp + '% of the cost of replacing.'); }
+    else if (c < .5) { score += 1; add('new', 'The repair is ' + cp + '% of the cost of replacing. Getting expensive.'); }
+    else { score += 2; add('new', 'The repair is ' + cp + '% of the cost of replacing. Over half is the usual line for replacing.'); }
+    if (c > .5 && r > .5) { score += 1; add('new', '50% rule: repair is over half the price of new and the unit is past half its life.'); }
+    var prod = age * rep;
+    if (prod > 5000) { score += 1; add('new', 'Age times repair cost is ' + usd(prod) + '. Over $5,000 is a common rule of thumb to replace.'); }
+    else add('neu', 'Age times repair cost is ' + usd(prod) + '. Under the $5,000 rule of thumb.');
+    if ($('rr-rpt').checked) { score += 2; add('new', 'Repeat repairs. Another part is likely to fail soon.'); }
+    if ($('rr-r22').checked && (type === 'ac' || type === 'hp')) { score += 2; add('new', 'R-22 systems are costly to recharge and repair, and getting costlier.'); }
+    if ($('rr-obs').checked) { score += 1; add('new', 'Hard-to-find parts make this repair and future ones harder.'); }
+    if ($('rr-bill').checked) { score += 1; add('new', 'Higher energy bills count toward replacing.'); }
+    var yrs = num('rr-yrs'); if (yrs === null || yrs <= 0) yrs = Math.max(1, Math.min(5, Math.round(life - age)));
+    var perRep = rep / yrs, perNew = nw / life;
+    var v;
+    if (safe) v = { cls: 'bad', t: 'Replace. Safety comes first.', s: 'A safety problem is not a cost decision. Make the equipment safe and follow the manufacturer and local rules before anything else.' };
+    else if (score <= -1) v = { cls: 'good', t: 'Repair makes sense', s: 'The unit is young enough and the repair is small enough that fixing it is the better value.' };
+    else if (score <= 2) v = { cls: 'mid', t: 'Close call', s: 'Either choice can be right. Talk through budget, how long they plan to stay and what else may fail.' };
+    else v = { cls: 'bad', t: 'Replacement makes sense', s: 'Age, cost and risk all point toward replacing instead of putting more money in.' };
+    if (safe) add('new', 'Safety problem marked.');
+    return { v: v, lines: lines, yrs: yrs, perRep: perRep, perNew: perNew, rep: rep, nw: nw, life: life, name: L[0], score: score };
+  }
+  function rrDraw() {
+    $('rr-r22w').style.display = ($('rr-type').value === 'ac' || $('rr-type').value === 'hp') ? '' : 'none';
+    RR = rrCompute(); var el = $('rr-out');
+    if (!RR) { el.innerHTML = '<div class="card"><p class="note" style="margin:0;">Enter the age and both quotes to see the numbers.</p></div>'; return; }
+    el.innerHTML = '<div class="card"><div class="rr-v ' + RR.v.cls + '"><b>' + esc(RR.v.t) + '</b><span>' + esc(RR.v.s) + '</span></div>' +
+      RR.lines.map(function (l) { return '<div class="rr-l"><i class="' + l.d + '"></i><span>' + esc(l.t) + '</span></div>'; }).join('') +
+      '<div class="res"><div><span>Repair, per year it buys (' + RR.yrs + ' yr)</span><b>' + usd(RR.perRep) + '</b></div><div><span>New unit, per year of life (' + Math.round(RR.life) + ' yr)</span><b>' + usd(RR.perNew) + '</b></div></div>' +
+      '<p class="note" style="margin:8px 0 10px;">A new unit also comes with a new warranty and may cost less to run. This does not count energy savings.</p>' +
+      '<button type="button" class="bigbtn" id="rr-show">Show the customer</button></div>';
+    $('rr-show').addEventListener('click', function () {
+      var R = RR;
+      openCx('Repair or replace', '<h2>' + esc(R.name) + ', ' + esc(String(num('rr-age'))) + ' years old</h2><div class="cx-verdict ' + R.v.cls + '"><div class="cx-big">' + esc(R.v.t) + '</div><p style="margin:8px 0 0;">' + esc(R.v.s) + '</p></div>' +
+        '<div class="cx-pair"><div><small>Repair</small><b>' + usd(R.rep) + '</b>about ' + usd(R.perRep) + ' a year for ' + R.yrs + ' more years</div><div><small>New unit</small><b>' + usd(R.nw) + '</b>about ' + usd(R.perNew) + ' a year over about ' + Math.round(R.life) + ' years</div></div>' +
+        '<h4>What we looked at</h4><ul>' + R.lines.filter(function (l) { return l.d !== 'neu'; }).slice(0, 5).map(function (l) { return '<li>' + esc(l.t) + '</li>'; }).join('') + '</ul>' +
+        '<p style="font-size:17px;color:#596776;">A guide built on common rules of thumb. Your technician looks at the whole system and can answer questions.</p>');
+    });
+  }
+  ['rr-type', 'rr-age', 'rr-rep', 'rr-new', 'rr-yrs', 'rr-safe', 'rr-rpt', 'rr-r22', 'rr-obs', 'rr-bill'].forEach(function (i) { $(i).addEventListener('input', rrDraw); });
+  rrDraw();
+
+  // ---------- Compare equipment ----------
+  var WAR_GEN = 'Varies by brand and model. Many registered units carry about 10 years on parts, with labor extra. Confirm on the quote.';
+  var MODES = {
+    wh: {
+      name: 'Water heaters', effLabel: 'UEF', step: .01,
+      fields: [['gpd', 'Hot water used (gal/day)', 64, 1], ['tin', 'Incoming water (F)', 55, 1], ['tset', 'Heater setting (F)', 120, 1], ['gas', 'Gas ($/therm)', 1.10, .01], ['ele', 'Electric ($/kWh)', .14, .01]],
+      hint: 'About 16 gallons per person per day. Gas and electric rates start at typical values. Use the rates on the customer bill for exact numbers.',
+      energy: function (o, F) { var btu = F.gpd * 365 * 8.34 * Math.max(F.tset - F.tin, 1) / o.eff; return o.fuel === 'gas' ? btu / 100000 * F.gas : btu / 3412 * F.ele; },
+      pre: {
+        gas6: { n: '50 gal gas tank, standard', eff: .60, fuel: 'gas', cost: 1800, maint: 50, life: 11, w: 'Typically 6 years on the tank and parts, 1 year labor. 9 and 12 year models cost more.', notes: ['Lowest price up front', 'About 75 to 95 gallons of hot water the first hour, then it has to recover', 'Wears out from the inside. A yearly flush and anode rod check help'] },
+        gas12: { n: '50 gal gas tank, 12 year', eff: .62, fuel: 'gas', cost: 2300, maint: 50, life: 12, w: '12 years on the tank and parts, with labor coverage that varies by brand.', notes: ['Same size as the standard tank with a longer warranty', 'Costs more up front'] },
+        navien: { n: 'Navien NPE-240A2 tankless', eff: .95, fuel: 'gas', cost: 4500, maint: 100, life: 20, w: '15 year heat exchanger, 5 year parts, 1 year labor for residential use with standard or controlled recirculation. Uncontrolled recirculation drops it to 5 and 3 years.', notes: ['Hot water does not run out at the rated flow', 'Small, wall mounted, frees floor space', 'Often needs a bigger gas line, new venting and a condensate drain. Check before quoting', 'Needs a yearly flush in hard water'] },
+        elec: { n: '50 gal electric tank', eff: .92, fuel: 'ele', cost: 1500, maint: 50, life: 12, w: 'Typically 6 years on the tank and parts.', notes: ['Simple and inexpensive to buy', 'Highest running cost where electricity is costly'] },
+        hp: { n: '50 gal heat pump water heater', eff: 3.5, fuel: 'ele', cost: 3800, maint: 50, life: 12, w: 'Commonly 10 years on the tank and parts.', notes: ['Uses about a third of the electricity of a standard electric tank', 'Needs room for air flow and a condensate drain', 'Utility rebates may apply'] }
+      },
+      list: ['gas6', 'gas12', 'navien', 'elec', 'hp'], def: ['gas6', 'navien', ''],
+      src: 'Navien NPE-240A2: 0.95 UEF and 178 therms a year on its ENERGY STAR listing. Warranty from the Navien NPE-A warranty page. Standard 50 gallon gas tanks list 0.58 to 0.64 UEF with 6 year tank and parts warranties. Water heater life: median replacement age 11.3 years (ServiceTitan, 2026), tankless 15 to 20 years.'
+    },
+    fur: {
+      name: 'Furnaces', effLabel: 'AFUE (%)', step: 1,
+      fields: [['therms', 'Gas used for heating now (therms/yr)', 700, 10], ['now', 'Current furnace AFUE (%)', 80, 1], ['gas', 'Gas ($/therm)', 1.10, .01]],
+      hint: 'Use a winter-minus-summer estimate from the gas bill. The blower motor electricity is not counted.',
+      energy: function (o, F) { var delivered = F.therms * F.now / 100; return delivered / (o.eff / 100) * F.gas; },
+      pre: {
+        f80: { n: '80% AFUE furnace', eff: 80, fuel: 'gas', cost: 4500, maint: 100, life: 18, w: WAR_GEN, notes: ['Lowest price up front', 'Vents through a chimney or metal vent', 'More of the heat goes up the vent'] },
+        f96: { n: '96% AFUE two-stage furnace', eff: 96, fuel: 'gas', cost: 7200, maint: 110, life: 18, w: WAR_GEN, notes: ['Vents out the side wall in PVC and needs a condensate drain', 'If a water heater shares the old chimney it may need a liner or new vent', 'Runs on low most of the time, which is quieter and more even'] },
+        f98: { n: '98% AFUE modulating furnace', eff: 98, fuel: 'gas', cost: 9500, maint: 120, life: 18, w: WAR_GEN, notes: ['Adjusts the flame in small steps for even temperature', 'Highest price here. Each added point of efficiency saves less'] }
+      },
+      list: ['f80', 'f96', 'f98'], def: ['f80', 'f96', ''],
+      src: 'Efficiency and warranty values are typical. Enter the quoted model and price. Furnace life: median replacement age 17.7 years (ServiceTitan, 2026).'
+    },
+    ac: {
+      name: 'Air conditioners', effLabel: 'SEER2', step: .1,
+      fields: [['tons', 'Size (tons)', 3, .5], ['hrs', 'Full-load hours per year', 700, 50], ['ele', 'Electric ($/kWh)', .14, .01]],
+      hint: 'Full-load hours depend on the climate. A mild area may be 400 to 700 and a hot area 1,500 or more.',
+      energy: function (o, F) { return F.tons * 12 * F.hrs / o.eff * F.ele; },
+      pre: {
+        a14: { n: '14.3 SEER2 single-stage AC', eff: 14.3, fuel: 'ele', cost: 6500, maint: 120, life: 15, w: WAR_GEN, notes: ['Lowest price up front', 'Full on or off. Simplest and least costly to repair'] },
+        a17: { n: '17 SEER2 two-stage AC', eff: 17, fuel: 'ele', cost: 8200, maint: 130, life: 15, w: WAR_GEN, notes: ['Runs on low most of the time', 'Better humidity control and quieter than single-stage'] },
+        a21: { n: '21 SEER2 variable-speed AC', eff: 21, fuel: 'ele', cost: 10500, maint: 140, life: 15, w: WAR_GEN, notes: ['Runs at many speeds, very quiet, very even temperature', 'Needs a matched indoor unit and control. Repairs cost more'] }
+      },
+      list: ['a14', 'a17', 'a21'], def: ['a14', 'a17', ''],
+      src: 'Efficiency and warranty values are typical. Enter the quoted model and price. Air conditioner life: median replacement age 15.3 years (ServiceTitan, 2026).'
+    }
+  };
+  var CM = { mode: 'wh', F: {}, O: {}, last: null };
+  Object.keys(MODES).forEach(function (k) {
+    CM.F[k] = {}; MODES[k].fields.forEach(function (f) { CM.F[k][f[0]] = f[2]; });
+    CM.O[k] = MODES[k].def.map(function (p) { return p ? JSON.parse(JSON.stringify(MODES[k].pre[p])) : null; });
+  });
+  addView('cmp',
+    '<div class="card"><div class="chips" id="cm-modes"></div><div class="row" id="cm-fields"></div><p class="note" id="cm-hint" style="margin:8px 0 0;"></p></div>' +
+    '<div id="cm-opts"></div><div class="card" id="cm-res"></div><button type="button" class="bigbtn" id="cm-show">Show the customer</button>' +
+    '<p class="note" id="cm-src"></p><p class="note">Prices shown are typical starting values. Type in the real quote for the job. Utility rebates can change these numbers.</p>');
+  function cmModes() {
+    $('cm-modes').innerHTML = Object.keys(MODES).map(function (k) { return '<button type="button" class="chip' + (CM.mode === k ? ' on' : '') + '" data-m="' + k + '">' + MODES[k].name + '</button>'; }).join('');
+  }
+  function cmFields() {
+    var m = MODES[CM.mode];
+    $('cm-fields').innerHTML = m.fields.map(function (f) { return '<label>' + f[1] + '<input type="number" inputmode="decimal" step="' + f[3] + '" data-f="' + f[0] + '" value="' + CM.F[CM.mode][f[0]] + '"></label>'; }).join('');
+    $('cm-hint').textContent = m.hint; $('cm-src').textContent = 'Sources: ' + m.src;
+  }
+  function cmOpts() {
+    var m = MODES[CM.mode], h = '';
+    for (var s = 0; s < 3; s++) {
+      var o = CM.O[CM.mode][s], sel = '<option value="">' + (s < 2 ? 'Choose' : 'None') + '</option>' + m.list.map(function (p) { return '<option value="' + p + '"' + (o && o.p === p ? ' selected' : '') + '>' + esc(m.pre[p].n) + '</option>'; }).join('') + '<option value="custom"' + (o && o.p === 'custom' ? ' selected' : '') + '>Custom</option>';
+      h += '<div class="card" data-s="' + s + '"><label class="cm-l" style="margin-top:0;">Option ' + 'ABC'.charAt(s) + '<select class="cm-pre">' + sel + '</select></label>';
+      if (o) {
+        h += '<label class="cm-l">Name<input type="text" data-k="n" value="' + esc(o.n) + '"></label><div class="row" style="margin-top:6px;">' +
+          '<label>Installed price ($)<input type="number" inputmode="decimal" data-k="cost" value="' + o.cost + '"></label>' +
+          '<label>' + m.effLabel + '<input type="number" inputmode="decimal" step="' + m.step + '" data-k="eff" value="' + o.eff + '"></label>' +
+          '<label>Upkeep ($/yr)<input type="number" inputmode="decimal" data-k="maint" value="' + o.maint + '"></label>' +
+          '<label>Expected life (yr)<input type="number" inputmode="decimal" data-k="life" value="' + o.life + '"></label></div>' +
+          '<label class="cm-l">Warranty<input type="text" data-k="w" value="' + esc(o.w) + '"></label>';
+      }
+      h += '</div>';
+    }
+    $('cm-opts').innerHTML = h;
+  }
+  function cmCalc() {
+    var m = MODES[CM.mode], F = CM.F[CM.mode], rows = [];
+    CM.O[CM.mode].forEach(function (o) {
+      if (!o || !(o.eff > 0) || !(o.life > 0)) return;
+      var en = m.energy(o, F), up = o.cost / o.life, per = up + en + (o.maint || 0);
+      rows.push({ o: o, en: en, up: up, per: per, run: en + (o.maint || 0) });
+    });
+    CM.last = rows; var el = $('cm-res');
+    if (rows.length < 2) { el.innerHTML = '<p class="note" style="margin:0;">Choose at least two options to compare.</p>'; return; }
+    var mx = Math.max.apply(null, rows.map(function (r) { return r.per; })), best = rows.slice().sort(function (a, b) { return a.per - b.per; })[0];
+    var h = '<h3>Per year, all in</h3><p class="note" style="margin:0 0 8px;">The price is spread over the expected life, plus energy and upkeep.</p>';
+    rows.forEach(function (r) {
+      h += '<div style="font-size:13px;font-weight:700;color:var(--navy);margin-top:6px;">' + esc(r.o.n) + ' <span style="float:right;">' + usd(r.per) + ' / yr</span></div><div class="cm-bar"><i class="u" style="width:' + (r.up / mx * 100) + '%"></i><i class="e" style="width:' + (r.en / mx * 100) + '%"></i><i class="m" style="width:' + ((r.o.maint || 0) / mx * 100) + '%"></i></div>';
+    });
+    h += '<div class="cm-key"><span><i style="background:#0F2A43"></i>Price per year of life</span><span><i style="background:#F28C28"></i>Energy</span><span><i style="background:#8aa0b5"></i>Upkeep</span></div>';
+    h += '<table class="cm-tbl"><tr><th></th>' + rows.map(function (r) { return '<td>' + esc(r.o.n) + '</td>'; }).join('') + '</tr>' +
+      '<tr><th>Price up front</th>' + rows.map(function (r) { return '<td>' + usd(r.o.cost) + '</td>'; }).join('') + '</tr>' +
+      '<tr><th>Energy per year</th>' + rows.map(function (r) { return '<td>' + usd(r.en) + '</td>'; }).join('') + '</tr>' +
+      '<tr><th>Upkeep per year</th>' + rows.map(function (r) { return '<td>' + usd(r.o.maint || 0) + '</td>'; }).join('') + '</tr>' +
+      '<tr><th>Expected life</th>' + rows.map(function (r) { return '<td>' + r.o.life + ' years</td>'; }).join('') + '</tr>' +
+      '<tr><th>Per year, all in</th>' + rows.map(function (r) { return '<td>' + usd(r.per) + '</td>'; }).join('') + '</tr>' +
+      '<tr><th>Warranty</th>' + rows.map(function (r) { return '<td style="font-weight:400;font-size:12px;">' + esc(r.o.w) + '</td>'; }).join('') + '</tr></table>';
+    h += '<h4 style="margin-top:14px;">What the numbers say</h4>' + cmInsights(rows, best, true);
+    el.innerHTML = h;
+  }
+  function cmInsights(rows, best, html) {
+    var out = [], cheap = rows.slice().sort(function (a, b) { return a.o.cost - b.o.cost; })[0];
+    out.push('Lowest per year, all in: ' + best.o.n + ' at ' + usd(best.per) + ' a year.');
+    rows.forEach(function (r) {
+      if (r === cheap) return;
+      var extra = r.o.cost - cheap.o.cost, save = cheap.run - r.run, es = cheap.en - r.en, mu = (r.o.maint || 0) - (cheap.o.maint || 0);
+      if (extra <= 0) return;
+      if (save <= 0) out.push(r.o.n + ' costs ' + usd(extra) + ' more up front.' + (es > 0 && mu > 0 ? ' It saves about ' + usd(es) + ' a year in energy but adds about ' + usd(mu) + ' a year in upkeep, so ' : ' It does not cost less to run, so ') + 'it does not pay back in dollars. The case for it rests on life, warranty, comfort and features.');
+      else {
+        var yrs = extra / save;
+        out.push(r.o.n + ' costs ' + usd(extra) + ' more up front and saves about ' + usd(save) + ' a year to run. That pays back in about ' + (yrs < 10 ? yrs.toFixed(1) : Math.round(yrs)) + ' years' + (yrs > r.o.life ? ', which is longer than it is expected to last.' : ' (it is expected to last ' + r.o.life + ').'));
+      }
+    });
+    return html ? '<ul style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.5;">' + out.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : out;
+  }
+  function cmShow() {
+    var rows = CM.last; if (!rows || rows.length < 2) { say('Choose two options first'); return; }
+    var best = rows.slice().sort(function (a, b) { return a.per - b.per; })[0];
+    var h = '<h2>' + MODES[CM.mode].name + ': side by side</h2><div class="cx-cols" style="grid-template-columns:repeat(auto-fit,minmax(' + (rows.length > 2 ? 250 : 300) + 'px,1fr));">';
+    rows.forEach(function (r) {
+      h += '<div class="cx-opt' + (r === best ? ' best' : '') + '">' + (r === best ? '<span class="tag">LOWEST PER YEAR</span>' : '') + '<h3>' + esc(r.o.n) + '</h3><div class="py">' + usd(r.per) + ' <small>per year, all in</small></div><dl>' +
+        '<dt>Price up front</dt><dd>' + usd(r.o.cost) + '</dd><dt>Energy a year</dt><dd>' + usd(r.en) + '</dd><dt>Upkeep a year</dt><dd>' + usd(r.o.maint || 0) + '</dd><dt>Expected life</dt><dd>' + r.o.life + ' years</dd></dl>' +
+        '<p style="font-size:16px;margin:10px 0 0;"><b>Warranty.</b> ' + esc(r.o.w) + '</p>' +
+        (r.o.notes && r.o.notes.length ? '<ul>' + r.o.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+    });
+    h += '</div><h4>What the numbers say</h4><ul>' + cmInsights(rows, best, false).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p style="font-size:16px;color:#596776;">Per year, all in = price spread over the expected life, plus energy and upkeep. Energy costs depend on your usage and rates, and rebates can change these numbers.</p>';
+    openCx(MODES[CM.mode].name, h);
+  }
+  function cmRender() { cmModes(); cmFields(); cmOpts(); cmCalc(); }
+  var cmv = $('v-cmp');
+  cmv.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { CM.mode = b.getAttribute('data-m'); cmRender(); } });
+  $('cm-fields').addEventListener('input', function (e) { var k = e.target.getAttribute('data-f'); if (!k) return; var v = parseFloat(e.target.value); if (isFinite(v)) CM.F[CM.mode][k] = v; cmCalc(); });
+  $('cm-opts').addEventListener('input', function (e) {
+    var k = e.target.getAttribute('data-k'); if (!k) return; var card = e.target.closest('[data-s]'), o = CM.O[CM.mode][+card.getAttribute('data-s')]; if (!o) return;
+    if (k === 'n' || k === 'w') o[k] = e.target.value; else { var v = parseFloat(e.target.value); o[k] = isFinite(v) ? v : 0; }
+    o.p = 'custom'; cmCalc();
+  });
+  $('cm-opts').addEventListener('change', function (e) {
+    if (!e.target.classList.contains('cm-pre')) return;
+    var s = +e.target.closest('[data-s]').getAttribute('data-s'), p = e.target.value, m = MODES[CM.mode];
+    if (!p) CM.O[CM.mode][s] = null;
+    else if (p === 'custom') { var src = CM.O[CM.mode][s] || m.pre[m.list[0]]; var c = JSON.parse(JSON.stringify(src)); c.p = 'custom'; CM.O[CM.mode][s] = c; }
+    else { var c2 = JSON.parse(JSON.stringify(m.pre[p])); c2.p = p; CM.O[CM.mode][s] = c2; }
+    cmOpts(); cmCalc();
+  });
+  $('cm-show').addEventListener('click', cmShow);
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-cmode]') : null;
+    if (t) { CM.mode = t.getAttribute('data-cmode'); cmRender(); go('cmp'); }
+  });
+  Object.keys(MODES).forEach(function (k) { CM.O[k].forEach(function (o, i) { if (o) o.p = MODES[k].def[i]; }); });
+  cmRender();
+
+  // ---------- full-screen diagram viewer ----------
+  var head = $('app-head'), fs = document.createElement('button');
+  fs.id = 'fs-btn'; fs.type = 'button'; fs.setAttribute('aria-label', 'Show this diagram full screen');
+  fs.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  if (head) head.appendChild(fs);
+  var fsT;
+  function fsCheck() { fs.style.display = document.querySelector('.view.on .dg svg') ? 'flex' : 'none'; }
+  new MutationObserver(function () { clearTimeout(fsT); fsT = setTimeout(fsCheck, 120); }).observe(MAIN, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  function openDiagram() {
+    var dgs = $$('.view.on .dg').filter(function (d) { return d.querySelector('svg'); }); if (!dgs.length) return;
+    var pick = dgs[0], i, r;
+    for (i = 0; i < dgs.length; i++) { r = dgs[i].getBoundingClientRect(); if (r.bottom > 80 && r.top < window.innerHeight) { pick = dgs[i]; break; } }
+    var svg = pick.querySelector('svg'), c = svg.cloneNode(true), leg = pick.querySelector('.dgl');
+    if (!c.getAttribute('viewBox')) { var w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height')), bb = svg.getBoundingClientRect(); c.setAttribute('viewBox', '0 0 ' + (w || bb.width) + ' ' + (h || bb.height)); }
+    c.removeAttribute('width'); c.removeAttribute('height'); c.style.width = '100%'; c.style.height = 'auto'; c.style.maxWidth = 'none'; c.style.display = 'block';
+    openCx($('head-title').textContent, '<div class="cx-zoom" id="cx-zoom"><button type="button" data-z="1" class="on">1x</button><button type="button" data-z="1.6">1.6x</button><button type="button" data-z="2.4">2.4x</button><button type="button" data-z="3.5">3.5x</button></div><div id="cx-dg"></div>' + (leg ? '<ol class="dgl cx-leg" style="margin-top:14px;">' + leg.innerHTML + '</ol>' : ''));
+    $('cx-dg').appendChild(c);
+    $('cx-zoom').addEventListener('click', function (e) { var b = e.target.closest('[data-z]'); if (!b) return; $$('#cx-zoom button').forEach(function (x) { x.classList.toggle('on', x === b); }); c.style.width = (parseFloat(b.getAttribute('data-z')) * 100) + '%'; });
+  }
+  fs.addEventListener('click', openDiagram);
+
+  // ---------- voice search ----------
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function addMic(inp) {
+    if (!SR || !inp || !inp.parentNode) return;
+    var b = document.createElement('button'), rec = null, on = false;
+    b.type = 'button'; b.className = 'mic'; b.setAttribute('aria-label', 'Search by voice');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+    inp.parentNode.appendChild(b);
+    b.addEventListener('click', function () {
+      if (on && rec) { try { rec.stop(); } catch (e) {} return; }
+      rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onstart = function () { on = true; b.classList.add('on'); };
+      rec.onend = function () { on = false; b.classList.remove('on'); };
+      rec.onerror = function (ev) { say(ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'Microphone is blocked for this page' : ev.error === 'no-speech' ? 'Did not hear anything' : 'Voice search needs a signal'); };
+      rec.onresult = function (ev) { var t = (ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : ''; inp.value = t.replace(/[.?!]+$/, ''); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); };
+      try { rec.start(); } catch (e) { say('Voice search is not available right now'); }
+    });
+  }
+  addMic($('hs-q')); addMic($('cs-q'));
+
+  // ---------- recent tools on the home screen (tool names only) ----------
+  var KR2 = 'jdkt-rec2', rec2 = [];
+  try { rec2 = JSON.parse(localStorage.getItem(KR2) || '[]'); if (!Array.isArray(rec2)) rec2 = []; } catch (e) { rec2 = []; }
+  var SEL = '[data-go],[data-sys],[data-guide],[data-inst],[data-draw],[data-cmode]', ATTRS = ['data-go', 'data-sys', 'data-guide', 'data-inst', 'data-draw', 'data-cmode'];
+  var home = $('v-home'), recEl = document.createElement('div'); recEl.id = 'home-rec';
+  var fav = $('home-fav'); if (fav && fav.parentNode) fav.parentNode.insertBefore(recEl, fav.nextSibling);
+  function selFor(r) { return '[' + r.a + '="' + r.v + '"]' + (r.c ? '[data-cid="' + r.c + '"]' : ''); }
+  function drawRec() {
+    var list = rec2.filter(function (r) { return r && r.l; }).slice(0, 6);
+    recEl.innerHTML = list.length ? '<div class="card"><b class="rh">Recent</b><div class="chips" style="margin:6px 0 0;">' + list.map(function (r, i) { return '<button type="button" class="chip" data-rc="' + i + '">' + esc(r.l) + '</button>'; }).join('') + '</div></div>' : '';
+  }
+  document.addEventListener('click', function (e) {
+    var rc = e.target.closest ? e.target.closest('[data-rc]') : null;
+    if (rc) {
+      var r = rec2.filter(function (x) { return x && x.l; }).slice(0, 6)[+rc.getAttribute('data-rc')]; if (!r) return;
+      var els = $$(selFor(r)).filter(function (x) { return !x.closest('#home-rec'); });
+      if (els[0]) els[0].click(); else if (r.a === 'data-go' && TT[r.v]) go(r.v);
+      return;
+    }
+    var t = e.target.closest ? e.target.closest(SEL) : null; if (!t || t.closest('#home-rec') || t.closest('#home-fav')) return;
+    var a = '', v = '', i;
+    for (i = 0; i < ATTRS.length; i++) { if (t.hasAttribute(ATTRS[i])) { a = ATTRS[i]; v = t.getAttribute(a); break; } }
+    if (!a || !v || (a === 'data-go' && (v === 'home' || !TT[v]))) return;
+    var lb = t.querySelector('b'), l = ((lb && lb.textContent) || t.getAttribute('aria-label') || t.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!l) return; if (l.length > 34) l = l.slice(0, 32) + '...';
+    var c = t.getAttribute('data-cid') || '', key = a + '|' + v + '|' + c;
+    rec2 = [{ a: a, v: v, c: c, l: l, k: key }].concat(rec2.filter(function (x) { return x && x.k !== key; })).slice(0, 10);
+    try { localStorage.setItem(KR2, JSON.stringify(rec2)); } catch (er) {}
+    drawRec();
+  }, true);
+  var prev = window.__onShow;
+  window.__onShow = function (n) { if (prev) prev(n); if (n === 'home') drawRec(); fsCheck(); };
+  drawRec(); fsCheck();
+})();
+</script>
+
+<!--JDK-FIELD-START--><style>#lang-btn{margin-left:auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;min-width:46px;height:40px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit;padding:0 10px}
+#lang-note{display:none}
+html.es-on #v-home #lang-note{display:block}
+.lv-box{background:#f2f6fa;border:1px solid #dfe5eb;border-radius:14px;padding:14px;text-align:center}
+.lv-deg{font-size:54px;font-weight:900;color:var(--navy);line-height:1.05}
+.lv-sub{font-size:14px;color:#596776;min-height:20px;margin:2px 0 10px}
+.lv-track{position:relative;height:34px;border-radius:17px;background:#e3e9ef;margin:8px 4px 12px;overflow:hidden}
+.lv-mid{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#9aa8b6}
+.lv-band{position:absolute;left:46%;width:8%;top:0;bottom:0;background:rgba(46,139,77,.2)}
+.lv-bub{position:absolute;top:3px;width:28px;height:28px;border-radius:50%;background:var(--orange);left:50%;margin-left:-14px;transition:left .12s}
+.lv-bub.ok{background:#2e8b4d}
+.lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lv-grid div{background:#fff;border:1px solid #dfe5eb;border-radius:10px;padding:8px 4px}
+.lv-grid b{display:block;font-size:20px;color:var(--navy)}
+.lv-grid span{font-size:11px;color:#596776}
+.fb-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gl-q{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #b9c4cf;border-radius:8px;min-height:42px;font-family:inherit;margin-bottom:8px}
+.gl-item{background:#fff;border:1px solid #dfe5eb;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.gl-item b{display:block;font-size:15px;color:var(--navy)}
+.gl-item .gl-es{display:block;font-size:16px;font-weight:bold;color:#b4540a;margin:2px 0}
+.gl-item span.gl-m{display:block;font-size:12px;color:#596776;line-height:1.4}
+.ph-grp{font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#596776;margin:14px 0 6px}
+.ph-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dfe5eb;border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-family:inherit}
+.ph-item b{display:block;font-size:16px;color:var(--navy)}
+.ph-item span{display:block;font-size:12px;color:#596776;margin-top:2px}
+.px-res td:last-child,.px-res th:last-child{text-align:right}
+.px-big{font-size:30px;font-weight:900;color:var(--navy);line-height:1.1}
+html.dark .lv-box,html.dark .gl-item,html.dark .ph-item,html.dark .lv-grid div{background:#17212b !important;border-color:#2e3d4b !important}
+html.dark .lv-deg,html.dark .gl-item b,html.dark .ph-item b,html.dark .lv-grid b,html.dark .px-big{color:#e6edf3 !important}
+html.dark .lv-track{background:#24313d}
+html.dark .gl-q{background:#17212b;color:#e6edf3;border-color:#2e3d4b}
+</style><script>(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var MAIN = $('app-main'), TT = window.__hubTitles;
+  if (!MAIN || !TT || !window.__hubShow) return;
+  var ES = {"Scan a label": "Escanear una etiqueta", "Photo of a data plate: age, model, parts": "Foto de la placa de datos: edad, modelo, piezas", "Photograph a gasket": "Fotografiar un empaque", "Trace it next to a coin, then send it": "Trácelo junto a una moneda y envíelo", "Fault codes": "Códigos de falla", "Isometrics": "Isométricos", "Calculators": "Calculadoras", "Plumbing": "Plomería", "Water heaters, PRV, backflow, filters": "Calentadores de agua, válvula reductora, contraflujo, filtros", "Hydronics": "Hidrónica", "Boilers, circulators, solar, wood-fired": "Calderas, circuladores, solar, leña", "HVAC": "Calefacción y aire (HVAC)", "Furnace, AC, heat pump, geothermal": "Calefactor, aire acondicionado, bomba de calor, geotérmica", "Electrical": "Electricidad", "Wiring, diagnostics, panels": "Cableado, diagnóstico, paneles", "Fire protection": "Protección contra incendios", "Risers, backflow, codes": "Columnas, contraflujo, códigos", "Appliances": "Electrodomésticos", "Fridge, range, dishwasher, washer, dryer": "Refrigerador, estufa, lavavajillas, lavadora, secadora", "Mechanics": "Mecánica", "Brakes, oil, coolant, A/C, charging": "Frenos, aceite, refrigerante, A/C, carga", "Start-up checklists": "Listas de arranque", "Furnace, boiler, water heater, tankless": "Calefactor, caldera, calentador de agua, sin tanque", "Code finder": "Buscador de códigos", "Quick search, UPC, IPC, NEC, building codes": "Búsqueda rápida, UPC, IPC, NEC, códigos de construcción", "Cheat sheets": "Hojas de referencia", "Fuel values, conversions, rules of thumb": "Valores de combustible, conversiones, reglas prácticas", "Show the customer": "Mostrar al cliente", "Plain-language cards, side-by-side options": "Tarjetas en lenguaje sencillo, opciones lado a lado", "Repair or replace": "Reparar o reemplazar", "Age, cost and risk in plain numbers": "Edad, costo y riesgo en números claros", "Contact JDK": "Contactar a JDK", "Call, email, or ask for a custom part": "Llame, escriba o pida una pieza a la medida", "Pipe isometric drawing": "Dibujo isométrico de tubería", "30 degree snap, fittings, lengths": "Ajuste a 30 grados, accesorios, longitudes", "Gas line layout": "Trazado de la línea de gas", "Size, material, length, BTU per branch": "Tamaño, material, longitud, BTU por ramal", "Water heater maintenance": "Mantenimiento del calentador de agua", "Gas or electric tank, step by step": "Tanque de gas o eléctrico, paso a paso", "Water heater code reference": "Referencia de códigos del calentador de agua", "Flue, pan, T and P, expansion tank": "Chimenea, bandeja, válvula T y P, tanque de expansión", "Electric water heater": "Calentador de agua eléctrico", "Elements, thermostats, no hot water": "Resistencias, termostatos, sin agua caliente", "Navien tankless": "Navien sin tanque", "Error codes, descaling, service": "Códigos de error, descalcificación, servicio", "Water heater lookup": "Búsqueda de calentadores de agua", "Brands, issues, codes, element ohms, compare": "Marcas, problemas, códigos, ohmios de resistencia, comparar", "Water heater parts and gas valves": "Piezas de calentadores y válvulas de gas", "Bradford White, A. O. Smith, State, Rheem, Navien, Rinnai": "Bradford White, A. O. Smith, State, Rheem, Navien, Rinnai", "Water heater diagrams": "Diagramas de calentadores de agua", "Gas, electric, tankless, mobile home": "Gas, eléctrico, sin tanque, casa móvil", "PRV, expansion tank, backflow diagrams": "Diagramas de válvula reductora, tanque de expansión y contraflujo", "Cutaway views": "Vistas en corte", "Backflow code reference": "Referencia de códigos de contraflujo", "Types, install, testing": "Tipos, instalación, pruebas", "Water filter and softener lookup": "Búsqueda de filtros y suavizadores de agua", "Compare 3-stage, softeners, RO, UV. City or well": "Compare 3 etapas, suavizadores, ósmosis inversa, UV. Ciudad o pozo", "Water treatment": "Tratamiento de agua", "EWG ZIP lookup, filter chart": "Búsqueda por código postal (EWG), tabla de filtros", "Filter diagrams": "Diagramas de filtros", "3-stage, HALO 5, whole house": "3 etapas, HALO 5, toda la casa", "Sump and well pump diagrams": "Diagramas de bombas de sumidero y de pozo", "Sump pit, well pump system": "Foso del sumidero, sistema de bomba de pozo", "Sewer and drains": "Alcantarillado y desagües", "Building sewer and vent, repair methods": "Alcantarillado de la casa, ventilación, métodos de reparación", "Gas pipe sizing": "Dimensionado de tubería de gas", "Black iron by load and length": "Hierro negro según carga y longitud", "Boiler system drawing": "Dibujo del sistema de caldera", "Draw it yourself, set pipe sizes, get a fittings list": "Dibújelo usted mismo, elija diámetros y obtenga la lista de accesorios", "Circulator pump check": "Revisión de la bomba circuladora", "Guided check, brand and model wheel": "Revisión guiada, rueda de marca y modelo", "Boiler lookup and replacement": "Búsqueda y reemplazo de calderas", "Model, size, flue and tappings, Burnham to Navien": "Modelo, tamaño, chimenea y conexiones, de Burnham a Navien", "Boiler controls and zone wiring": "Controles de caldera y cableado de zonas", "Aquastat, zone valves, no heat": "Aquastat, válvulas de zona, sin calefacción", "Cast iron boiler": "Caldera de hierro fundido", "Hot water, with steam notes": "Agua caliente, con notas de vapor", "High-efficiency boiler": "Caldera de alta eficiencia", "Condensing, modulating": "Condensación, modulante", "No heat: Honeywell aquastat": "Sin calefacción: aquastat Honeywell", "Relay, wiring, test steps": "Relevador, cableado, pasos de prueba", "Boiler code reference": "Referencia de códigos de calderas", "Relief, expansion, venting": "Alivio, expansión, ventilación", "Wood-fired water heater": "Calentador de agua de leña", "Safe setup and upkeep": "Instalación segura y mantenimiento", "Solar and wood-fired diagrams": "Diagramas solares y de leña", "Pump station, sidearm, wood stove": "Estación de bombeo, intercambiador lateral, estufa de leña", "Flow, sizing, conversions": "Caudal, dimensionado, conversiones", "Duct layout drawing": "Dibujo del trazado de ductos", "Plan view, CFM per register, sizes": "Vista en planta, CFM por rejilla, tamaños", "Furnace, AC and filter lookup": "Búsqueda de calefactores, aire acondicionado y filtros", "Models, BTU, CFM, codes, parts, side by side": "Modelos, BTU, CFM, códigos, piezas, lado a lado", "Venting basics": "Fundamentos de ventilación", "Cat I to IV, power vent, direct vent, condensing": "Categorías I a IV, tiro forzado, ventilación directa, condensación", "Thermostat wiring": "Cableado del termostato", "Heat and cool, heat pump, no C wire, zone valve": "Calor y frío, bomba de calor, sin cable C, válvula de zona", "Furnace maintenance": "Mantenimiento del calefactor", "Step by step with diagram": "Paso a paso con diagrama", "Furnace code reference": "Referencia de códigos de calefactores", "Venting, gas, condensate, air side": "Ventilación, gas, condensado, lado del aire", "Fireplace maintenance": "Mantenimiento de la chimenea (hogar)", "Gas, wood and inserts": "Gas, leña e insertos", "Fireplace diagram": "Diagrama de la chimenea (hogar)", "Parts and draft": "Piezas y tiro", "AC condenser diagram": "Diagrama del condensador del aire acondicionado", "Outdoor unit, fan, coil, compressor": "Unidad exterior, ventilador, serpentín, compresor", "Heat pump diagram": "Diagrama de la bomba de calor", "Refrigerant cycle in heating mode": "Ciclo del refrigerante en modo calefacción", "Geothermal diagram": "Diagrama geotérmico", "Ground loop, flow center, coax": "Circuito enterrado, centro de flujo, coaxial", "Humidifier on a furnace": "Humidificador en un calefactor", "Bypass duct, water panel, drain": "Ducto de derivación, panel de agua, desagüe", "Dehumidifier": "Deshumidificador", "Coils, fan, compressor, bucket": "Serpentines, ventilador, compresor, depósito", "Capacitor and motor tests": "Pruebas de capacitor y motor", "Meter readings, blower, ignitor": "Lecturas del multímetro, soplador, encendedor", "Wiring guide": "Guía de cableado", "3-way, 4-way, service, panel, grounding": "Conmutadores de 3 y 4 vías, acometida, panel, puesta a tierra", "Electrical diagnostics": "Diagnóstico eléctrico", "Meter, outlets, dead circuits, breakers": "Multímetro, tomacorrientes, circuitos sin corriente, interruptores", "Panel code reference": "Referencia de códigos de paneles", "Working space, grounding, torque": "Espacio de trabajo, puesta a tierra, torque", "Boiler controls wiring": "Cableado de controles de caldera", "Zone valves and aquastat": "Válvulas de zona y aquastat", "Generator hookup diagrams": "Diagramas de conexión de generadores", "Interlock, transfer switch, gas supply": "Enclavamiento, interruptor de transferencia, suministro de gas", "Whole house wiring plan": "Plano de cableado de toda la casa", "Service, panel, cable sizes and colors": "Acometida, panel, calibres y colores de cable", "Wire size chart": "Tabla de calibres de cable", "By load, length and voltage drop": "Según carga, longitud y caída de voltaje", "Conduit fill": "Ocupación de tubo conduit", "Wires in EMT or PVC, with picture": "Cables en EMT o PVC, con imagen", "House service load": "Carga de la acometida de la casa", "Dwelling load and service size": "Carga de la vivienda y tamaño de la acometida", "Circuit sizing": "Dimensionado de circuitos", "Load, breaker size": "Carga, tamaño del interruptor", "Voltage drop": "Caída de voltaje", "Copper wire by length and load": "Cable de cobre según longitud y carga", "Sizing and conversions": "Dimensionado y conversiones", "Wet pipe riser": "Columna de tubería húmeda", "Alarm check, trim, FDC, drain": "Válvula de alarma, accesorios, conexión de bomberos, desagüe", "Dry pipe riser": "Columna de tubería seca", "Dry valve, air maintenance, trip": "Válvula seca, mantenimiento de aire, disparo", "Backflow preventer": "Preventor de contraflujo", "RPZ cutaway with test cocks": "Corte del RPZ con llaves de prueba", "Fire sprinkler code reference": "Referencia de códigos de rociadores contra incendios", "Valves, tests, records": "Válvulas, pruebas, registros", "Sprinkler head flow": "Caudal del rociador", "K-factor and pressure": "Factor K y presión", "Sprinkler demand and tank": "Demanda de rociadores y tanque", "Density, area, hose, duration": "Densidad, área, manguera, duración", "Friction loss": "Pérdida por fricción", "Hazen-Williams, by pipe size": "Hazen-Williams, según diámetro de tubería", "Building sewer and vent": "Alcantarillado y ventilación de la casa", "Stack, traps, vents, cleanout, sewer": "Bajante, trampas, ventilas, registro, alcantarilla", "Fixture unit calculator": "Calculadora de unidades de descarga", "Add drainage fixture units": "Sume unidades de descarga de desagüe", "Kitchen sink trap and vent": "Trampa y ventilación del fregadero", "2-bay, disposal, trap, Studor vent": "Dos tinas, triturador, trampa, ventila Studor", "Access points": "Puntos de acceso", "Cleanouts, fixtures, roof vent": "Registros, aparatos, ventila del techo", "Cable machine": "Máquina de cable (sonda)", "Drum, cable, cutter heads": "Tambor, cable, cabezales de corte", "Jetter": "Hidrolavadora de drenaje (jetter)", "Hose, nozzles, pump, reel": "Manguera, boquillas, bomba, carrete", "Descaler and heads": "Descalcificador y cabezales", "Chains, blades, nozzle chart": "Cadenas, cuchillas, tabla de boquillas", "Camera and locator": "Cámara y localizador", "Push camera, sonde, locate": "Cámara de empuje, sonda, localizar", "What the camera shows": "Lo que muestra la cámara", "Roots, scale, belly, offset": "Raíces, sarro, hundimiento, desalineación", "Excavation": "Excavación", "Locate, slope, shoring, bedding": "Localizar, pendiente, entibado, cama de apoyo", "Pipe bursting": "Rotura de tubería (pipe bursting)", "Trenchless replacement": "Reemplazo sin zanja", "Pipe liner": "Revestimiento de tubería", "Cured-in-place lining": "Revestimiento curado en sitio", "Water main pull-through": "Reemplazo de la tubería principal de agua", "New pipe inside an old main": "Tubo nuevo dentro de la tubería vieja", "Brake hydraulic system": "Sistema hidráulico de frenos", "Pedal, booster, master cylinder, calipers": "Pedal, servofreno, cilindro maestro, calibradores", "Starting and charging": "Arranque y carga", "Battery, starter, alternator, grounds": "Batería, motor de arranque, alternador, tierras", "Oil system": "Sistema de aceite", "Pump, filter, galleries, bearings": "Bomba, filtro, galerías, cojinetes", "Cooling system": "Sistema de enfriamiento", "Radiator, thermostat, pump, heater core": "Radiador, termostato, bomba, núcleo del calefactor", "Serpentine belt": "Banda serpentina", "Pulley layout and tensioner": "Disposición de poleas y tensor", "A/C refrigerant loop": "Circuito de refrigerante del A/C", "Compressor, condenser, drier, evaporator": "Compresor, condensador, deshidratador, evaporador", "Refrigerator coil diagram": "Diagrama del serpentín del refrigerador", "Sealed system, condenser, evaporator": "Sistema sellado, condensador, evaporador", "Refrigerator wiring": "Cableado del refrigerador", "Fans, cold control, compressor, defrost": "Ventiladores, control de frío, compresor, descongelación", "Ice maker and water line": "Máquina de hielo y línea de agua", "Shutoff, filter, fill tube, mold": "Llave de paso, filtro, tubo de llenado, molde", "Chest freezer": "Congelador horizontal", "Wrapped coil, skin condenser, relay": "Serpentín envuelto, condensador de pared, relevador", "Chest freezer wiring": "Cableado del congelador horizontal", "Relay, overload, thermostat": "Relevador, protector térmico, termostato", "Window air conditioner": "Aire acondicionado de ventana", "Blower, condenser fan, compressor": "Soplador, ventilador del condensador, compresor", "Window AC wiring": "Cableado del aire de ventana", "Selector, capacitor, fan, compressor": "Selector, capacitor, ventilador, compresor", "Electric stove wiring": "Cableado de la estufa eléctrica", "240 V elements, switches, oven loads": "Resistencias de 240 V, interruptores, cargas del horno", "Gas range wiring": "Cableado de la estufa de gas", "Spark ignition, bake igniter, safety valve": "Encendido por chispa, encendedor del horno, válvula de seguridad", "Wall oven and cooktop wiring": "Cableado de horno de pared y parrilla", "Breakers, cables, junction boxes": "Interruptores, cables, cajas de conexión", "Wall oven full wiring": "Cableado completo del horno de pared", "240 V elements, convection, controls": "Resistencias de 240 V, convección, controles", "Cooktop full wiring": "Cableado completo de la parrilla", "Infusion switches, elements, cable": "Interruptores de infinito, resistencias, cable", "Range hood": "Campana extractora", "Filters, blower, duct, roof cap": "Filtros, soplador, ducto, sombrerete del techo", "Range hood wiring": "Cableado de la campana extractora", "Speed taps, lamp, blower motor": "Velocidades, lámpara, motor del soplador", "Washing machine wiring": "Cableado de la lavadora", "Lid switch, motor, pump, valves": "Interruptor de tapa, motor, bomba, válvulas", "Washer inside view": "Vista interior de la lavadora", "Drum, bearings, springs, motor, pump": "Tambor, cojinetes, resortes, motor, bomba", "Washer plumbing": "Plomería de la lavadora", "Supply valves, standpipe, trap, vent": "Llaves de suministro, tubo vertical, trampa, ventila", "Electric dryer wiring": "Cableado de la secadora eléctrica", "240 V heater, fuse, limit, motor": "Calentador de 240 V, fusible, limitador, motor", "Gas dryer wiring": "Cableado de la secadora de gas", "Igniter, sensor, valve coils": "Encendedor, sensor, bobinas de válvula", "Dishwasher wiring": "Cableado del lavavajillas", "Latch, motor, pump, valve, heater": "Seguro, motor, bomba, válvula, resistencia", "Dishwasher plumbing": "Plomería del lavavajillas", "High loop, supply, drain hose": "Lazo alto, suministro, manguera de desagüe", "Garbage disposal": "Triturador de basura", "Cutaway, knockout, wiring": "Corte, tapón de desagüe, cableado", "Water heaters": "Calentadores de agua", "Tank vs tankless vs heat pump": "Con tanque, sin tanque y con bomba de calor", "Furnaces": "Calefactores", "80% vs 96% vs 98% AFUE": "80 % frente a 96 % frente a 98 % AFUE", "Air conditioners": "Aires acondicionados", "Standard vs two-stage vs variable": "Estándar, de dos etapas y de velocidad variable", "Age, cost and risk, in plain numbers": "Edad, costo y riesgo, en números claros", "Fault code lookup": "Búsqueda de códigos de falla", "Search boilers, furnaces, water heaters": "Busque calderas, calefactores, calentadores de agua", "Memory aid, nothing is saved": "Ayuda de memoria, no se guarda nada", "Brands, issues, codes, quick facts": "Marcas, problemas, códigos, datos rápidos", "Cat I to IV, diagrams, reminders": "Categorías I a IV, diagramas, recordatorios", "Terminals and diagrams": "Terminales y diagramas", "Sketch pad": "Bloc de bocetos", "Isometric, duct and gas line": "Isométrico, ducto y línea de gas", "Model lookup and matches": "Búsqueda de modelo y equivalencias", "Water filter lookup": "Búsqueda de filtros de agua", "Compare systems, city or well": "Compare sistemas, ciudad o pozo", "Furnace, AC and filters": "Calefactor, aire acondicionado y filtros", "Specs, codes, parts, compare": "Especificaciones, códigos, piezas, comparar", "Water heater parts": "Piezas de calentadores de agua", "Gas valves, burners, part numbers": "Válvulas de gas, quemadores, números de pieza", "JDK Tech Tools": "JDK Tech Tools", "JDK Manufacturing, Loveland CO": "JDK Manufacturing, Loveland, CO", "Circulator pump": "Bomba circuladora", "Inside view, pump data and checks": "Vista interior, datos de la bomba y revisiones", "Hydronic, gas, electrical": "Hidrónica, gas, electricidad", "Maintenance guides": "Guías de mantenimiento", "Step by step": "Paso a paso", "Boiler reference": "Referencia de calderas", "Zone valve wiring": "Cableado de válvulas de zona", "Quick reminders and official links": "Recordatorios rápidos y enlaces oficiales", "Fuel values and conversions": "Valores de combustible y conversiones", "Gasket drawing": "Dibujo de empaques", "Photo, drawing and price": "Foto, dibujo y precio", "System diagrams": "Diagramas de sistemas", "Heat pump, solar, tankless and more": "Bomba de calor, solar, sin tanque y más", "Filters, softeners, test ranges": "Filtros, suavizadores, rangos de prueba", "Loveland, Colorado": "Loveland, Colorado", "Building sewer, vent, repair methods": "Alcantarillado de la casa, ventilación, métodos de reparación", "Plain words, big type, side-by-side options": "Palabras sencillas, letra grande, opciones lado a lado", "A fair look at the numbers": "Un vistazo justo a los números", "Compare equipment": "Comparar equipos", "Efficiency, yearly cost, warranty, life": "Eficiencia, costo anual, garantía, vida útil", "Side by side": "Lado a lado", "Compare lower and higher efficiency equipment: yearly cost, warranty, expected life.": "Compare equipos de menor y mayor eficiencia: costo anual, garantía y vida útil esperada.", "Explain it simply": "Explíquelo de forma sencilla", "Tap a card, then hand over the phone. Big type, plain words.": "Toque una tarjeta y entregue el teléfono. Letra grande, palabras sencillas.", "Water heater: sediment and the anode rod": "Calentador de agua: sedimento y ánodo de sacrificio", "Why tanks wear out and what slows it down": "Por qué se desgastan los tanques y qué lo retrasa", "Thermal expansion and the expansion tank": "Expansión térmica y tanque de expansión", "Why a relief valve drips or pressure spikes": "Por qué gotea la válvula de alivio o sube la presión", "High water pressure": "Presión de agua alta", "What it does to fixtures and appliances": "Qué le hace a las llaves y los electrodomésticos", "Short cycling": "Ciclos cortos", "Furnace or AC turning on and off too quickly": "El calefactor o el aire se enciende y apaga demasiado rápido", "Dirty filter and airflow": "Filtro sucio y flujo de aire", "The cheapest way to protect the system": "La forma más barata de proteger el sistema", "Flame sensor": "Sensor de llama", "Furnace lights, then shuts off": "El calefactor enciende y luego se apaga", "Capacitor": "Capacitor", "Fan or compressor hums and will not start": "El ventilador o el compresor zumba y no arranca", "Low refrigerant": "Refrigerante bajo", "Why AC does not \"use up\" refrigerant": "Por qué el aire acondicionado no \"gasta\" el refrigerante", "A one-way safety valve for drinking water": "Una válvula de seguridad de un solo sentido para el agua potable", "Air in a heating system": "Aire en un sistema de calefacción", "Gurgling, cold radiators, noisy pump": "Gorgoteos, radiadores fríos, bomba ruidosa", "Carbon monoxide basics": "Lo básico del monóxido de carbono", "Why alarms matter with fuel-burning equipment": "Por qué importan las alarmas con equipos que queman combustible", "Drain clogs and the main line": "Obstrucciones y la línea principal", "One slow drain or the whole house": "Un desagüe lento o toda la casa", "Diagrams": "Diagramas", "Open any diagram in the app, then tap the expand button at the top right. It opens full screen with a large legend and zoom.": "Abra cualquier diagrama en la aplicación y toque el botón de ampliar, arriba a la derecha. Se abre a pantalla completa con leyenda grande y zoom.", "Search code reminders (drain slope, T&P...)": "Buscar recordatorios de códigos (pendiente del desagüe, T y P...)", "Close": "Cerrar", "General information only. Your technician will explain what applies to your home.": "Solo información general. Su técnico le explicará lo que aplica a su casa.", "Boilers, solar, wood-fired": "Calderas, solar, leña", "Field tools": "Herramientas de campo", "Level, glossary, payback": "Nivel, glosario, retorno", "Phone level": "Nivel del teléfono", "Drain slope, with a flip check": "Pendiente del desagüe, con prueba de giro", "Glossary and phrase book": "Glosario y libro de frases", "Trade terms in English and Spanish": "Términos del oficio en inglés y español", "Efficiency payback": "Retorno de la mejora de eficiencia", "Does the upgrade pay for itself?": "¿La mejora se paga sola?"};
+  var GLOSS = [["Plumbing", "Water heater", "calentador de agua", "The tank or unit that heats the water for taps and showers."], ["Plumbing", "Tankless water heater", "calentador de agua sin tanque (de paso)", "Heats water only when a tap is open, so there is no storage tank."], ["Plumbing", "Anode rod", "ánodo de sacrificio", "A metal rod inside a tank that corrodes first so the steel tank does not."], ["Plumbing", "Expansion tank", "tanque de expansión", "A small tank that gives heated water room to expand so pressure does not spike."], ["Plumbing", "T&P relief valve", "válvula de alivio de temperatura y presión", "A safety valve that opens if the tank gets too hot or too much pressure builds."], ["Plumbing", "Pressure-reducing valve (PRV)", "válvula reductora de presión", "Lowers the street water pressure to a safe level for the house."], ["Plumbing", "Backflow preventer", "dispositivo contra reflujo (preventor de contraflujo)", "Stops dirty water from flowing backward into the drinking water."], ["Plumbing", "Shutoff valve", "válvula de cierre (llave de paso)", "A valve that stops the flow to a fixture or the whole house."], ["Plumbing", "Ball valve", "válvula de bola", "A quarter-turn valve with a ball inside; the handle in line with the pipe means open."], ["Plumbing", "Gate valve", "válvula de compuerta", "An older valve that you turn many times to raise or lower a gate."], ["Plumbing", "Check valve", "válvula de retención (check)", "Lets water flow one way only."], ["Plumbing", "Union", "unión (unión universal)", "A fitting that lets you take a pipe apart without cutting it."], ["Plumbing", "Coupling", "cople (acoplamiento)", "A fitting that joins two pipes end to end."], ["Plumbing", "Elbow", "codo", "A fitting that turns the pipe, usually 45 or 90 degrees."], ["Plumbing", "Tee", "te", "A fitting with three openings that splits a line into a branch."], ["Plumbing", "Nipple", "niple", "A short piece of threaded pipe."], ["Plumbing", "Flange", "brida", "A flat ring that bolts two parts together, usually with a gasket between."], ["Plumbing", "Gasket", "empaque (junta)", "A soft ring or sheet that seals the joint between two parts."], ["Plumbing", "P-trap", "trampa en P (sifón)", "The curved pipe under a sink that holds water to block sewer gas."], ["Plumbing", "Cleanout", "registro de limpieza", "A capped opening that lets you reach inside a drain line."], ["Plumbing", "Vent (drain vent)", "ventila (respiradero del desagüe)", "A pipe that lets air into the drain system so water flows freely."], ["Plumbing", "Drain", "desagüe (drenaje)", "A pipe that carries used water away."], ["Plumbing", "Building sewer (main line)", "línea principal de alcantarillado", "The big pipe that carries all the house drains out to the street or septic."], ["Plumbing", "Sump pump", "bomba de sumidero", "A pump in a pit that removes groundwater from a basement."], ["Plumbing", "Garbage disposal", "triturador de basura", "A grinder under the sink that chops food waste."], ["Plumbing", "Faucet", "grifo (llave de agua)", "The tap that you open for water."], ["Plumbing", "Supply line", "manguera de suministro", "The flexible line from the shutoff valve to a faucet or toilet."], ["Plumbing", "Water softener", "suavizador de agua", "Removes hardness minerals from the water."], ["Plumbing", "Sediment", "sedimento", "Sand and minerals that settle at the bottom of a tank."], ["Plumbing", "Flush (a tank)", "vaciar y enjuagar el tanque", "Drain the tank to wash out sediment."], ["Plumbing", "Leak", "fuga (gotera)", "Water, gas or air escaping where it should not."], ["Plumbing", "Clog", "obstrucción (tapón)", "Something blocking a drain or pipe."], ["Plumbing", "Water pressure", "presión del agua", "How hard the water pushes, measured in psi."], ["Plumbing", "Thermal expansion", "expansión térmica", "Water takes more room when heated, which raises pressure in a closed system."], ["Plumbing", "Drain slope", "pendiente del desagüe", "How much a drain pipe falls per foot so water and waste move on."], ["Plumbing", "Copper pipe", "tubo de cobre", "Metal pipe, joined by soldering or press fittings."], ["Plumbing", "PEX", "PEX (tubería flexible de polietileno)", "Flexible plastic pipe used for hot and cold water."], ["Plumbing", "PVC / CPVC", "PVC / CPVC", "Rigid plastic pipe; CPVC handles hot water, PVC is for drains and cold water."], ["Plumbing", "Solder (to sweat a joint)", "soldar (soldadura de estaño)", "Join copper with melted metal filler."], ["Plumbing", "Flux", "fundente", "Paste that cleans the metal so solder sticks."], ["Plumbing", "Pipe thread sealant", "sellador de roscas", "Paste or tape that seals threaded joints."], ["Plumbing", "Teflon tape", "cinta de teflón", "Thin white tape wrapped on threads to seal them."], ["Plumbing", "Toilet", "inodoro (excusado)", "The fixture for waste; the word varies by region."], ["Plumbing", "Sink", "fregadero (lavabo)", "Fregadero is a kitchen sink; lavabo is a bathroom sink."], ["Hydronics", "Boiler", "caldera", "Heats water for radiators, baseboards or in-floor heat."], ["Hydronics", "Circulator pump", "bomba circuladora", "The pump that moves hot water around the heating loops."], ["Hydronics", "Zone valve", "válvula de zona", "Opens to let hot water into one heating zone."], ["Hydronics", "Air vent / air eliminator", "purgador de aire (eliminador de aire)", "Lets trapped air out of the heating water."], ["Hydronics", "Radiator", "radiador", "A heater that warms a room from hot water or steam."], ["Hydronics", "Baseboard", "radiador de zócalo (baseboard)", "A long low finned heater along the bottom of a wall."], ["Hydronics", "Radiant floor heat", "calefacción radiante por el piso", "Warm water tubes in the floor that heat the room from below."], ["Hydronics", "Pressure relief valve", "válvula de alivio de presión", "A safety valve that opens if the boiler pressure gets too high."], ["Hydronics", "Flow rate (GPM)", "caudal (galones por minuto)", "How much water moves through the pipe each minute."], ["Hydronics", "Delta-T", "diferencia de temperatura (delta T)", "The gap between supply and return water temperature."], ["Hydronics", "Supply / return", "suministro / retorno", "Supply carries hot water out; return brings the cooler water back."], ["Hydronics", "Glycol", "glicol (anticongelante)", "Antifreeze mixed into a heating loop to prevent freezing."], ["Hydronics", "Heat exchanger", "intercambiador de calor", "A part that passes heat from one fluid or gas to another."], ["Hydronics", "Mixing valve", "válvula mezcladora", "Blends hot and cold to deliver a safe, steady temperature."], ["Hydronics", "Low-water cutoff", "corte por bajo nivel de agua", "A safety control that shuts the boiler off if the water level is too low."], ["Hydronics", "Purge (the system)", "purgar (el sistema)", "Push the air out of the pipes."], ["Hydronics", "Condensate", "condensado", "Water formed when the flue gas of a high-efficiency unit cools."], ["Hydronics", "Flue (vent pipe)", "chimenea (tubo de ventilación)", "The pipe that carries exhaust gases outside."], ["HVAC", "Furnace", "calefactor (horno de aire forzado)", "Heats air and blows it through the ducts."], ["HVAC", "Heat pump", "bomba de calor", "Moves heat in or out of the house; heats and cools."], ["HVAC", "Air conditioner", "aire acondicionado", "Cools the house by moving heat outside."], ["HVAC", "Condenser (outdoor unit)", "condensador (unidad exterior)", "The outdoor part of the AC where heat is released."], ["HVAC", "Evaporator coil", "serpentín evaporador", "The indoor coil that absorbs heat from the air."], ["HVAC", "Compressor", "compresor", "The pump that moves refrigerant around the sealed loop."], ["HVAC", "Refrigerant", "refrigerante", "The fluid in the sealed loop that carries heat."], ["HVAC", "Air filter", "filtro de aire", "Catches dust before it reaches the equipment."], ["HVAC", "Thermostat", "termostato", "The control on the wall that sets the temperature."], ["HVAC", "Blower motor", "motor del soplador (ventilador)", "The fan motor that pushes air through the ducts."], ["HVAC", "Furnace heat exchanger", "intercambiador de calor del calefactor", "The metal chamber the flame heats; a crack here is a safety problem."], ["HVAC", "Flame sensor", "sensor de llama", "A rod that tells the furnace the flame is lit."], ["HVAC", "Igniter", "encendedor (ignitor)", "The hot surface or spark that lights the burner."], ["HVAC", "Gas valve", "válvula de gas", "Opens to let gas flow to the burners."], ["HVAC", "Pilot light", "piloto", "A small standing flame that lights the main burner."], ["HVAC", "Burner", "quemador", "Where the gas burns."], ["HVAC", "Duct", "ducto (conducto de aire)", "The sheet metal or flexible tube that carries air through the house."], ["HVAC", "Damper", "compuerta de aire (regulador)", "A flap inside a duct or flue that opens and closes to control flow."], ["HVAC", "Capacitor", "capacitor", "A part that gives a motor the boost it needs to start."], ["HVAC", "Contactor", "contactor", "An electric switch that turns the outdoor unit on."], ["HVAC", "Short cycling", "ciclos cortos (encendidos y apagados frecuentes)", "The system turns on and off too quickly."], ["HVAC", "Superheat / subcooling", "sobrecalentamiento / subenfriamiento", "Refrigerant temperature checks used to judge the charge."], ["HVAC", "Static pressure", "presión estática", "Air pressure inside the ducts, a measure of airflow resistance."], ["HVAC", "Drain pan", "bandeja de drenaje", "Catches the water the indoor coil drips."], ["HVAC", "Condensate drain line", "línea de drenaje de condensado", "The small pipe that carries coil water away."], ["HVAC", "Carbon monoxide (CO)", "monóxido de carbono (CO)", "A poisonous gas with no smell, made by poor burning."], ["HVAC", "CO alarm", "alarma de monóxido de carbono", "Sounds when carbon monoxide reaches a dangerous level."], ["HVAC", "Gas leak", "fuga de gas", "Fuel gas escaping; leave the building and call from outside."], ["HVAC", "Efficiency (AFUE, SEER, UEF)", "eficiencia (AFUE, SEER, UEF)", "How much of the energy becomes heat or cooling."], ["Electrical", "Circuit breaker", "interruptor automático (breaker)", "A switch that shuts off a circuit if it carries too much current."], ["Electrical", "Electrical panel", "panel eléctrico (tablero)", "The box with the breakers for the whole house."], ["Electrical", "Wire", "cable (alambre)", "The metal conductor that carries electricity."], ["Electrical", "Ground", "tierra (puesta a tierra)", "The safety path that carries stray current away."], ["Electrical", "Neutral", "neutro", "The return wire in a circuit."], ["Electrical", "Voltage", "voltaje (tensión)", "The electrical push, measured in volts."], ["Electrical", "Amps", "amperios (amperes)", "How much current flows."], ["Electrical", "Disconnect", "desconectador (interruptor de desconexión)", "A switch near the equipment to cut its power."], ["Electrical", "GFCI", "interruptor de falla a tierra (GFCI)", "A protective outlet or breaker that trips on a shock hazard near water."], ["Electrical", "Short circuit", "cortocircuito", "Current taking an unplanned path, usually causing a trip or damage."], ["Electrical", "Transformer", "transformador", "Changes voltage, for example 120 V to 24 V for a thermostat."], ["Electrical", "Relay", "relevador (relé)", "A switch that another small circuit controls."], ["Electrical", "Terminal", "terminal (borne)", "A screw or clip where a wire connects."], ["Electrical", "Wire nut", "conector de rosca (capuchón)", "A cap that twists on to join wires."], ["Electrical", "Multimeter", "multímetro", "A meter for volts, amps and ohms."], ["General", "Permit", "permiso (de construcción)", "Official approval to do the work."], ["General", "Inspection", "inspección", "A check of the work by the city or county."], ["General", "Warranty", "garantía", "The promise to fix a problem for a set time."], ["General", "Estimate", "presupuesto (estimado)", "The price quoted before the work."], ["General", "Installation", "instalación", "Putting new equipment in."], ["General", "Repair", "reparación", "Fixing what is broken."], ["General", "Replace", "reemplazar", "Take out the old and put in new."], ["General", "Maintenance", "mantenimiento", "Regular care that prevents problems."], ["General", "Emergency", "emergencia", "Needs help right away."], ["General", "Main shutoff", "llave de paso principal", "The valve that turns off water (or gas) to the whole house."]];
+  var PHRASES = [["Arriving", "Hello, I am from [company]. I am here for your service call.", "Hola, soy de [empresa]. Vengo por su llamada de servicio."], ["Arriving", "Can you show me where the problem is?", "¿Me puede mostrar dónde está el problema?"], ["Arriving", "How long has this been happening?", "¿Desde cuándo está pasando esto?"], ["Arriving", "Where is the water heater (furnace, main shutoff)?", "¿Dónde está el calentador de agua (el calefactor, la llave de paso principal)?"], ["Arriving", "Is there someone who can let me into the basement (attic)?", "¿Hay alguien que me pueda dejar entrar al sótano (al ático)?"], ["Safety", "I need to shut off the water. It will be off for about an hour.", "Necesito cerrar el agua. Estará cerrada aproximadamente una hora."], ["Safety", "I need to shut off the gas.", "Necesito cerrar el gas."], ["Safety", "I need to turn off the power to this equipment.", "Necesito apagar la corriente de este equipo."], ["Safety", "Please keep children and pets away from the work area.", "Por favor, mantenga a los niños y a las mascotas lejos del área de trabajo."], ["Safety", "Please do not touch this. It is hot.", "Por favor, no toque esto. Está caliente."], ["Safety", "If you smell gas, leave the house now and call 911 or the gas company from outside.", "Si huele a gas, salga de la casa ahora y llame al 911 o a la compañía de gas desde afuera."], ["Safety", "If the carbon monoxide alarm sounds, go outside and call 911.", "Si suena la alarma de monóxido de carbono, salga de la casa y llame al 911."], ["Safety", "Do not use the water heater until it is repaired.", "No use el calentador de agua hasta que se repare."], ["Findings", "I found the problem. Let me show you.", "Encontré el problema. Déjeme mostrárselo."], ["Findings", "This part needs to be replaced.", "Esta pieza necesita ser reemplazada."], ["Findings", "The filter is dirty. It should be changed every one to three months.", "El filtro está sucio. Debe cambiarse cada uno a tres meses."], ["Findings", "There is a leak here.", "Hay una fuga aquí."], ["Findings", "This is not safe to leave as it is.", "No es seguro dejar esto como está."], ["Findings", "I need to go to the truck for a part. I will be right back.", "Necesito ir a la camioneta por una pieza. Vuelvo enseguida."], ["Price and approval", "The estimate is [amount]. It includes parts and labor.", "El presupuesto es de [monto]. Incluye piezas y mano de obra."], ["Price and approval", "Do I have your permission to start?", "¿Tengo su permiso para comenzar?"], ["Price and approval", "Please sign here.", "Por favor, firme aquí."], ["Price and approval", "There is a warranty on the parts and on the work.", "Hay garantía en las piezas y en el trabajo."], ["Finishing", "The work is finished. Let me show you how it works.", "El trabajo está terminado. Déjeme mostrarle cómo funciona."], ["Finishing", "I will test the system now.", "Voy a probar el sistema ahora."], ["Finishing", "Please call us if you have any problems.", "Por favor, llámenos si tiene algún problema."], ["Finishing", "Thank you for your business.", "Gracias por su preferencia."], ["Finishing", "Thank you.", "Gracias."]];
+  var EXPL_ES = [{"t": "Calentador de agua: sedimento y ánodo de sacrificio", "s": "Por qué se desgastan los tanques y qué lo retrasa", "what": "Los minerales del agua se asientan poco a poco en el fondo del tanque como sedimento. Dentro del tanque hay una varilla de metal, el ánodo de sacrificio, hecha para corroerse primero y así proteger el tanque de acero.", "why": ["El sedimento hace que el calentador trabaje más y puede causar chasquidos o retumbos.", "Cuando el ánodo se acaba, el tanque mismo empieza a oxidarse.", "Un tanque que gotea por el cuerpo del tanque no se puede reparar."], "fix": "Vaciar y enjuagar el tanque y revisar el ánodo cada uno o dos años puede darle años más de vida. Si el tanque mismo gotea, hay que reemplazarlo."}, {"t": "Expansión térmica y tanque de expansión", "s": "Por qué gotea la válvula de alivio o sube la presión", "what": "El agua ocupa más espacio cuando se calienta. Si la casa tiene una válvula de un solo sentido o una válvula reductora de presión en la entrada, esa agua extra no tiene adónde ir y la presión sube cada vez que el calentador funciona.", "why": ["La subida de presión puede hacer que gotee la válvula de alivio.", "Fuerza el calentador, las llaves, las mangueras y las uniones de los tubos.", "Puede acortar la vida del calentador de agua."], "fix": "Un tanque de expansión pequeño en la línea de agua fría le da un lugar a esa agua extra. Debe ajustarse a la presión de la casa y revisarse cada pocos años."}, {"t": "Presión de agua alta", "s": "Qué le hace a las llaves y a los electrodomésticos", "what": "La plomería está diseñada para una presión moderada. La mayoría de los códigos de plomería ponen 80 psi como límite superior. El suministro de la ciudad puede ser más alto.", "why": ["Las lavadoras, las mangueras, las válvulas del inodoro, las llaves y los calentadores se desgastan más rápido.", "Las mangueras y las conexiones pueden reventar.", "Una válvula reductora de presión (PRV) se desgasta con el tiempo y puede necesitar reemplazo o ajuste."], "fix": "Un manómetro en una llave exterior muestra la presión real. Una PRV nueva o ajustada la baja a un nivel seguro."}, {"t": "Ciclos cortos", "s": "El calefactor o el aire se enciende y apaga demasiado rápido", "what": "El sistema arranca, funciona un rato corto y se apaga, en lugar de terminar un ciclo normal.", "why": ["Gasta energía y desgasta las piezas que arrancan y paran el sistema.", "La casa puede no calentarse o enfriarse de forma pareja."], "fix": "Las causas comunes son un filtro sucio o flujo de aire bloqueado, un sensor de llama sucio, poco refrigerante, un equipo demasiado grande o un termostato mal ubicado. Encontrar la causa suele costar menos que reemplazar el equipo."}, {"t": "Filtro sucio y flujo de aire", "s": "La forma más barata de proteger el sistema", "what": "Los equipos de calefacción y aire acondicionado necesitan que el aire pase por ellos. Un filtro tapado bloquea ese aire.", "why": ["Un calefactor puede sobrecalentarse y apagarse solo.", "El serpentín del aire puede congelarse hasta formar un bloque de hielo.", "El sistema trabaja más tiempo, cuesta más y se desgasta más rápido."], "fix": "Revise el filtro cada mes si el uso es intenso y cámbielo según el calendario de su tamaño y tipo. Un filtro más grueso y de mayor clasificación no siempre es mejor: puede reducir el flujo de aire en un sistema que no fue hecho para él."}, {"t": "Sensor de llama", "s": "El calefactor enciende y luego se apaga", "what": "Una varilla delgada de metal está dentro de la llama del quemador y le avisa al calefactor que la llama está encendida. Con el tiempo se le forma una capa.", "why": ["Un sensor sucio no puede leer la llama, así que el calefactor corta el gas después de unos segundos.", "Parece que el calefactor está descompuesto, pero la solución es pequeña."], "fix": "Limpiar el sensor es mantenimiento de rutina. Si está gastado, cambiarlo es una pieza de bajo costo."}, {"t": "Capacitor", "s": "El ventilador o el compresor zumba y no arranca", "what": "Un capacitor le da al motor un empujón para arrancar, como una batería para un arranque. El calor y la edad lo debilitan.", "why": ["Un capacitor débil puede hacer que un ventilador o un compresor zumbe, arranque lento o no arranque.", "Hacer funcionar un motor con un capacitor que falla puede dañar el motor."], "fix": "Es una de las reparaciones más comunes y baratas del aire acondicionado. Se revisa con un multímetro y se cambia cuando mide bajo."}, {"t": "Refrigerante bajo", "s": "Por qué el aire acondicionado no \"gasta\" el refrigerante", "what": "El refrigerante no se gasta como la gasolina de un carro. Circula en un circuito sellado. Si está bajo, hay una fuga.", "why": ["Agregar refrigerante sin encontrar la fuga es una solución temporal.", "El refrigerante bajo puede congelar el serpentín y forzar el compresor.", "Los sistemas viejos que usan R-22 cuestan más de reparar porque ya no se produce en Estados Unidos. Solo queda el recuperado."], "fix": "Las opciones son buscar y reparar la fuga, cambiar el serpentín que gotea o reemplazar el sistema. La mejor opción depende de la edad del sistema, de la fuga y del costo."}, {"t": "Preventor de contraflujo", "s": "Una válvula de seguridad de un solo sentido para el agua potable", "what": "Un preventor de contraflujo evita que el agua regrese por las tuberías de agua potable, por ejemplo desde un sistema de riego, una línea de llenado de caldera o una manguera.", "why": ["Sin él, el agua sucia o los químicos podrían regresar al suministro de la casa.", "Muchos deben ser probados cada año por un probador certificado."], "fix": "Mantenga al día el registro de pruebas. Si falta uno, falla o gotea, debe repararse o reemplazarse."}, {"t": "Aire en un sistema de calefacción", "s": "Gorgoteos, radiadores fríos, bomba ruidosa", "what": "La calefacción por agua caliente mueve el agua por la casa con una bomba llamada circuladora. El aire atrapado en las tuberías bloquea el flujo.", "why": ["Los radiadores o zócalos gorgotean o quedan fríos arriba.", "Una bomba que trabaja en seco o con sellos gastados se vuelve ruidosa o gotea."], "fix": "Purgar el aire y revisar la presión de llenado y el tanque de expansión resuelve la mayoría de los casos. Una circuladora gastada normalmente se cambia sola y cuesta mucho menos que una caldera nueva."}, {"t": "Lo básico del monóxido de carbono", "s": "Por qué importan las alarmas con equipos que queman combustible", "what": "Los calefactores, las calderas, los calentadores de agua, las estufas y las chimeneas pueden producir monóxido de carbono (CO) si no queman o no ventilan bien. El CO no tiene olor.", "why": ["Las alarmas de CO son la red de seguridad. Deben estar en cada nivel y fuera de las áreas de dormir.", "Las alarmas se vencen. Revise la fecha en la parte de atrás y cámbiela en la fecha impresa en la alarma."], "fix": "Pruebe las alarmas cada mes. Si suena una alarma, saque a todos al aire libre y llame al 911. No vuelva a entrar hasta que los bomberos digan que es seguro."}, {"t": "Obstrucciones y la línea principal", "s": "Un desagüe lento o toda la casa", "what": "Una obstrucción en un lavabo o una tina suele estar en ese aparato o en su ramal. Si varios desagües se rebosan o gorgotean, es probable que la línea principal esté bloqueada.", "why": ["Las raíces, la grasa y las toallitas causan obstrucciones repetidas.", "Los hundimientos o los tubos rotos hacen que las obstrucciones vuelvan."], "fix": "Una inspección con cámara muestra lo que hay en el tubo. La limpieza o el chorro a presión lo despeja. Una línea rota o hundida puede necesitar una reparación puntual o un revestimiento."}];
+  var toastT;
+  function say(m) { var t = $('jt-toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+  function addView(id, html) { var d = document.createElement('div'); d.id = 'v-' + id; d.className = 'view'; d.innerHTML = html; MAIN.appendChild(d); return d; }
+  function num(id) { var e = $(id), v = e ? parseFloat(e.value) : NaN; return isFinite(v) ? v : null; }
+  function usd(v) { return (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US'); }
+  var cxEl = $('cx');
+  function showCx(title, html) {
+    if (!cxEl) return;
+    $('cx-t').textContent = title; $('cx-body').innerHTML = html; cxEl.classList.add('on'); cxEl.scrollTop = 0;
+    document.documentElement.classList.add('cx-open');
+    if (lang === 'es') trTree(cxEl);
+  }
+
+  // ---------- titles ----------
+  TT.more = ['Field tools', 'Level, glossary, payback'];
+  TT.lvl = ['Phone level', 'Drain slope, with a flip check'];
+  TT.gls = ['Glossary and phrase book', 'Trade terms in English and Spanish'];
+  TT.pay = ['Efficiency payback', 'Does the upgrade pay for itself?'];
+
+  // ---------- folder view and tiles ----------
+  var ICON = function (p) { return '<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F28C28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg></div>'; };
+  addView('more',
+    '<div class="card"><h3>Field tools</h3><div class="tiles">' +
+    '<button class="tile" data-go="lvl" type="button">' + ICON('<rect x="3" y="9" width="18" height="6" rx="2"/><circle cx="12" cy="12" r="1.4"/><path d="M7 9v2M17 9v2"/>') + '<b>Phone level</b><span>Drain slope, with a flip check</span></button>' +
+    '<button class="tile" data-go="gls" type="button">' + ICON('<path d="M4 5h7a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5H4zM20 5h-3a3 3 0 0 0-3 3"/>') + '<b>Glossary and phrase book</b><span>Trade terms in English and Spanish</span></button>' +
+    '<button class="tile" data-go="pay" type="button">' + ICON('<path d="M4 18l5-6 4 3 7-9M16 6h4v4"/>') + '<b>Efficiency payback</b><span>Does the upgrade pay for itself?</span></button>' +
+    '</div></div>');
+  (function () {
+    var t = document.querySelector('#v-home .tiles'); if (!t) return;
+    var b = document.createElement('button'); b.className = 'tile'; b.type = 'button'; b.setAttribute('data-go', 'more');
+    b.innerHTML = ICON('<path d="M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-2.4 2.4-2.2-.6-.6-2.2z"/>') + '<b>Field tools</b><span>Level, glossary, payback</span>';
+    var contact = t.querySelector('[data-go="contact"]'); if (contact) t.insertBefore(b, contact); else t.appendChild(b);
+    var rr = document.querySelector('#v-cust [data-go="rr"]');
+    if (rr && rr.parentNode) {
+      var p = document.createElement('button'); p.className = 'tile'; p.type = 'button'; p.setAttribute('data-go', 'pay');
+      p.innerHTML = '<b>Efficiency payback</b><span>Does the upgrade pay for itself?</span>';
+      rr.parentNode.insertBefore(p, rr.nextSibling);
+    }
+  })();
+
+  // =====================================================================
+  // 11. PHONE LEVEL
+  // =====================================================================
+  var D2R = Math.PI / 180, R2D = 180 / Math.PI;
+  var LV = { on: false, hold: false, got: false, long: null, short: null, rawL: null, rawS: null, up: 1, cal: { long: 0, short: 0 }, flip: null, lastDraw: 0 };
+  try { var c0 = JSON.parse(localStorage.getItem('jdk_tt_lvl_cal') || 'null'); if (c0 && isFinite(c0.long) && isFinite(c0.short)) LV.cal = { long: c0.long, short: c0.short }; } catch (e) {}
+  var PIPES = [['small', '2 1/2 in and smaller', 0.25, '1/4 in per ft'], ['mid', '3 in to 6 in', 0.125, '1/8 in per ft'], ['big', '8 in and larger', 0.0625, '1/16 in per ft']];
+  addView('lvl',
+    '<div class="card"><h3>Phone level</h3>' +
+    '<p class="note" style="margin:0 0 10px;">Lay the phone flat, screen up, with its long edge along the pipe or board. Phone sensors are good to about 0.5 degree, which is about 1/10 inch per foot, so use a real level for a final or inspected check. Nothing is saved except the calibration offset.</p>' +
+    '<div class="lv-box"><div class="lv-deg" id="lv-deg">--</div><div class="lv-sub" id="lv-sub">Tap Start</div>' +
+    '<div class="lv-track"><div class="lv-band"></div><div class="lv-mid"></div><div class="lv-bub" id="lv-bub"></div></div>' +
+    '<div class="lv-grid"><div><b id="lv-pct">--</b><span>percent</span></div><div><b id="lv-inft">--</b><span>inch per foot</span></div><div><b id="lv-fr">--</b><span>nearest 1/16</span></div></div></div>' +
+    '<div class="fb-btns"><button class="btn" id="lv-go" type="button">Start</button><button class="btn g" id="lv-hold" type="button">Hold</button><button class="btn g" id="lv-zero" type="button">Zero here</button><button class="btn g" id="lv-flip" type="button">Flip check</button><button class="btn g" id="lv-clr" type="button">Reset calibration</button></div>' +
+    '<div id="lv-msg" class="note" style="margin-top:8px;min-height:18px;"></div>' +
+    '<div class="row" style="margin-top:6px;"><label>Measure along<select id="lv-axis"><option value="long">Long edge</option><option value="short">Short edge</option></select></label>' +
+    '<label>Drain pipe size<select id="lv-pipe">' + PIPES.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('') + '</select></label></div>' +
+    '<div id="lv-flag"></div></div>' +
+    '<div class="card"><h4 style="margin-top:0;">How to use it</h4><ul class="note" style="margin:0;padding-left:18px;line-height:1.55;">' +
+    '<li>Flip check: put the phone on a flat spot, tap Flip check, turn the phone end for end on the same spot, tap again. The phone then cancels its own error.</li>' +
+    '<li>Zero here: use it when the surface is known to be level. It sets the reading to 0 at this spot.</li>' +
+    '<li>Usual minimum drain slope in the model plumbing codes is 1/4 inch per foot for pipe 2 1/2 inch and smaller, 1/8 for 3 to 6 inch and 1/16 for 8 inch and larger. Check your local code.</li>' +
+    '<li>The low end of the pipe must be toward the drain. The readout says which end of the phone is higher.</li></ul></div>');
+  function lvMsg(m) { var e = $('lv-msg'); if (e) e.textContent = m || ''; }
+  function clampS(x) { return Math.max(-1, Math.min(1, x)); }
+  var lvTimer = null;
+  function lvOri(e) {
+    if (e.beta == null || e.gamma == null) return;
+    var b = e.beta * D2R, g = e.gamma * D2R;
+    var uy = Math.sin(b), ux = -Math.cos(b) * Math.sin(g), uz = Math.cos(b) * Math.cos(g);
+    var lo = Math.asin(clampS(uy)) * R2D, sh = Math.asin(clampS(ux)) * R2D;
+    LV.got = true; LV.up = uz;
+    if (LV.rawL === null || Math.abs(lo - LV.rawL) > 8 || Math.abs(sh - LV.rawS) > 8) { LV.rawL = lo; LV.rawS = sh; } else { LV.rawL += (lo - LV.rawL) * 0.2; LV.rawS += (sh - LV.rawS) * 0.2; }
+    if (!LV.hold) lvDraw();
+  }
+  function lvAngle() { var ax = $('lv-axis').value; return ax === 'long' ? LV.rawL - LV.cal.long : LV.rawS - LV.cal.short; }
+  function lvFrac(inft) { var a = Math.abs(inft), n = Math.round(a * 16); if (n === 0) return 'level'; var d = 16; while (n % 2 === 0 && d > 1) { n /= 2; d /= 2; } return (d === 1 ? String(n) : n + '/' + d) + ' in/ft'; }
+  function lvDraw() {
+    if (LV.rawL === null) return;
+    var ang = lvAngle(), ax = $('lv-axis').value;
+    var flat = Math.abs(LV.rawL) < 45 && Math.abs(LV.rawS) < 45 && LV.up > 0;
+    var pct = Math.tan(ang * D2R) * 100, inft = Math.tan(ang * D2R) * 12;
+    $('lv-deg').textContent = (ang >= 0 ? '+' : '-') + Math.abs(ang).toFixed(2) + '\u00b0';
+    $('lv-pct').textContent = Math.abs(pct).toFixed(2) + '%';
+    $('lv-inft').textContent = Math.abs(inft).toFixed(3);
+    $('lv-fr').textContent = lvFrac(inft);
+    var hiName = ax === 'long' ? (ang > 0 ? 'The top end of the phone (camera end) is higher' : 'The bottom end of the phone is higher') : (ang > 0 ? 'The right edge of the phone is higher' : 'The left edge of the phone is higher');
+    var sub = Math.abs(ang) < 0.05 ? 'Level' : hiName;
+    if (!flat) sub = 'Lay the phone flat, screen up';
+    $('lv-sub').textContent = sub;
+    var bub = $('lv-bub'); bub.style.left = (50 + clampS(ang / 3) * 44) + '%'; bub.className = 'lv-bub' + (Math.abs(ang) < 0.25 && flat ? ' ok' : '');
+    var pp = PIPES.filter(function (p) { return p[0] === $('lv-pipe').value; })[0], f = $('lv-flag');
+    if (!flat) { f.innerHTML = ''; return; }
+    if (Math.abs(inft) + 0.0001 >= pp[2]) f.innerHTML = '<div class="flag ok">At least ' + pp[3] + ', the usual minimum for ' + pp[1] + ' pipe. Make sure the low end is toward the drain.</div>';
+    else f.innerHTML = '<div class="flag warn">Less than ' + pp[3] + ', the usual minimum for ' + pp[1] + ' pipe. Check your local code and confirm with a real level.</div>';
+  }
+  function lvListen() {
+    window.removeEventListener('deviceorientation', lvOri); window.addEventListener('deviceorientation', lvOri);
+    LV.on = true; LV.got = false; LV.rawL = null; LV.rawS = null; $('lv-go').textContent = 'Stop'; lvMsg('Reading the sensor...');
+    clearTimeout(lvTimer);
+    lvTimer = setTimeout(function () { if (!LV.got) { lvMsg('This device did not report tilt. Try a phone, open the page in its browser, and allow motion access in the browser settings.'); $('lv-sub').textContent = 'No tilt data'; } else lvMsg(''); }, 1500);
+  }
+  function lvStop() { window.removeEventListener('deviceorientation', lvOri); LV.on = false; clearTimeout(lvTimer); var g = $('lv-go'); if (g) g.textContent = 'Start'; }
+  function lvStart() {
+    if (LV.on) { lvStop(); lvMsg('Stopped.'); return; }
+    var DOE = window.DeviceOrientationEvent;
+    if (DOE && typeof DOE.requestPermission === 'function') {
+      DOE.requestPermission().then(function (r) { if (r === 'granted') lvListen(); else lvMsg('Motion access was refused. Allow it for this site in the browser settings, then tap Start again.'); }).catch(function () { lvMsg('Could not ask for motion access. Try again from a tap.'); });
+    } else lvListen();
+  }
+  function lvSave() { try { localStorage.setItem('jdk_tt_lvl_cal', JSON.stringify(LV.cal)); } catch (e) {} }
+  $('lv-go').addEventListener('click', lvStart);
+  $('lv-hold').addEventListener('click', function () { LV.hold = !LV.hold; this.textContent = LV.hold ? 'Release' : 'Hold'; if (!LV.hold) lvDraw(); });
+  $('lv-zero').addEventListener('click', function () {
+    if (LV.rawL === null) { lvMsg('Tap Start first.'); return; }
+    LV.cal = { long: LV.rawL, short: LV.rawS }; lvSave(); lvDraw(); lvMsg('Zeroed at this spot. Offset saved on this phone.');
+  });
+  $('lv-flip').addEventListener('click', function () {
+    if (LV.rawL === null) { lvMsg('Tap Start first.'); return; }
+    if (!LV.flip) { LV.flip = { l: LV.rawL, s: LV.rawS }; lvMsg('Reading 1 stored. Turn the phone end for end on the same spot, wait a second, then tap Flip check again.'); return; }
+    var a = LV.flip, b = { l: LV.rawL, s: LV.rawS }; LV.flip = null;
+    if (Math.abs(a.l - b.l) < 0.02 && Math.abs(a.s - b.s) < 0.02 && Math.abs(a.l) > 0.3) { lvMsg('The reading did not change, so the phone was probably not turned. Try again.'); return; }
+    LV.cal = { long: (a.l + b.l) / 2, short: (a.s + b.s) / 2 }; lvSave(); lvDraw();
+    lvMsg('Phone error cancelled: ' + (Math.abs(LV.cal.long) < 0.005 ? '0.00' : LV.cal.long.toFixed(2)) + '\u00b0 along the long edge. The spot itself slopes ' + (Math.abs(a.l - b.l) / 2).toFixed(2) + '\u00b0.');
+  });
+  $('lv-clr').addEventListener('click', function () { LV.cal = { long: 0, short: 0 }; LV.flip = null; lvSave(); lvDraw(); lvMsg('Calibration cleared.'); });
+  $('lv-axis').addEventListener('change', lvDraw); $('lv-pipe').addEventListener('change', lvDraw);
+  window.__lvl = { feed: lvOri, state: LV, frac: lvFrac };
+
+  // =====================================================================
+  // 13. GLOSSARY AND PHRASE BOOK
+  // =====================================================================
+  var GL = { tab: 'terms', q: '', cat: 'All' };
+  var CATS = ['All'].concat(GLOSS.reduce(function (a, g) { if (a.indexOf(g[0]) < 0) a.push(g[0]); return a; }, []));
+  addView('gls',
+    '<div class="card"><h3>Glossary / Glosario</h3>' +
+    '<div class="chips" id="gl-tabs" style="margin-bottom:8px;"><button type="button" class="chip on" data-gt="terms">Terms / T\u00e9rminos</button><button type="button" class="chip" data-gt="phr">Phrase book / Frases</button></div>' +
+    '<div id="gl-body"></div>' +
+    '<p class="note">Spanish wording changes from region to region, and these translations were drafted with AI. Have a Spanish speaker you trust check the terms and phrases you use most. Safety phrases are general: follow your company\'s emergency procedure.</p></div>');
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function glDraw() {
+    var b = $('gl-body'), h = '';
+    if (GL.tab === 'terms') {
+      h += '<input class="gl-q" id="gl-q" type="search" placeholder="Search in English or Spanish / Buscar" value="' + esc(GL.q) + '" autocomplete="off">';
+      h += '<div class="chips" id="gl-cats" style="margin-bottom:10px;">' + CATS.map(function (c) { return '<button type="button" class="chip' + (c === GL.cat ? ' on' : '') + '" data-gc="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>';
+      var q = norm(GL.q.trim());
+      var list = GLOSS.filter(function (g) { return (GL.cat === 'All' || g[0] === GL.cat) && (!q || norm(g[1]).indexOf(q) >= 0 || norm(g[2]).indexOf(q) >= 0 || norm(g[3]).indexOf(q) >= 0); });
+      h += '<div class="note" style="margin:0 0 6px;">' + list.length + ' of ' + GLOSS.length + ' terms</div><div id="gl-list">' + (list.length ? list.map(function (g) { return '<div class="gl-item"><b>' + esc(g[1]) + '</b><span class="gl-es">' + esc(g[2]) + '</span><span class="gl-m">' + esc(g[3]) + '</span></div>'; }).join('') : '<div class="note">Nothing matches. Try a shorter word.</div>') + '</div>';
+    } else {
+      h += '<p class="note" style="margin:0 0 4px;">Tap a phrase to show it full screen in big type. Replace [company] and [amount] when you say it.</p>';
+      var last = '';
+      PHRASES.forEach(function (p, i) { if (p[0] !== last) { last = p[0]; h += '<div class="ph-grp">' + esc(last) + '</div>'; } h += '<button type="button" class="ph-item" data-ph="' + i + '"><b>' + esc(p[2]) + '</b><span>' + esc(p[1]) + '</span></button>'; });
+    }
+    b.innerHTML = h;
+    var q2 = $('gl-q'); if (q2) { q2.addEventListener('input', function () { GL.q = q2.value; var pos = q2.selectionStart; glDraw(); var n = $('gl-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }); }
+    if (lang === 'es') trTree($('v-gls'));
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-gt],[data-gc],[data-ph]') : null; if (!t || !$('v-gls').contains(t)) return;
+    if (t.hasAttribute('data-gt')) { GL.tab = t.getAttribute('data-gt'); var ch = $('gl-tabs').children, i; for (i = 0; i < ch.length; i++) ch[i].classList.toggle('on', ch[i] === t); glDraw(); }
+    else if (t.hasAttribute('data-gc')) { GL.cat = t.getAttribute('data-gc'); glDraw(); }
+    else { var p = PHRASES[+t.getAttribute('data-ph')]; if (p) showCx(p[0], '<h2 style="font-size:38px;line-height:1.2;">' + esc(p[2]) + '</h2><p style="font-size:20px;color:#596776;">' + esc(p[1]) + '</p>'); }
+  });
+  glDraw();
+
+  // =====================================================================
+  // 14. EFFICIENCY PAYBACK
+  // =====================================================================
+  var PAY = {
+    furnace: { n: 'Gas furnace', m: 'AFUE (%)', o: 80, w: 96, life: 18, unit: 'therms', un: 'gas bill for heating' },
+    boiler: { n: 'Gas boiler', m: 'AFUE (%)', o: 80, w: 95, life: 18, unit: 'therms', un: 'gas bill for heating' },
+    ac: { n: 'Central air conditioner', m: 'SEER or SEER2', o: 10, w: 16, life: 15, unit: 'kWh', un: 'electric bill for cooling' },
+    hpwh: { n: 'Electric tank water heater to heat pump water heater', m: 'UEF', o: 0.92, w: 3.5, life: 13, unit: 'kWh', un: 'electric bill for water heating' },
+    gwh: { n: 'Gas tank water heater to condensing or tankless', m: 'UEF', o: 0.6, w: 0.82, life: 11, unit: 'therms', un: 'gas bill for water heating' }
+  };
+  function payCalc(i) {
+    var o = { ok: false };
+    if (!(i.old > 0) || !(i.nw > 0) || !(i.cost > 0) || !(i.price >= 0)) { o.why = 'Fill in both efficiencies, the yearly energy cost and the installed price.'; return o; }
+    if (i.nw <= i.old) { o.why = 'The new equipment is not more efficient than the old, so there is no energy saving to count.'; return o; }
+    var life = i.life > 0 ? i.life : 15, g = (i.rise || 0) / 100, rebate = i.rebate || 0, maint = i.maint || 0;
+    var net = i.price - rebate, e1 = i.cost * (1 - i.old / i.nw), yr1 = e1 + maint;
+    function run(f) {
+      var cum = 0, y, pay = null, prevCum = 0, e;
+      for (y = 1; y <= life; y++) { e = f * e1 * Math.pow(1 + g, y - 1) + maint; prevCum = cum; cum += e; if (pay === null && cum >= net) pay = (y - 1) + (net - prevCum) / e; }
+      return { total: cum, netGain: cum - net, pay: pay };
+    }
+    o.ok = true; o.net = net; o.e1 = e1; o.yr1 = yr1; o.life = life;
+    o.simple = yr1 > 0 ? net / yr1 : null;
+    o.base = run(1); o.low = run(0.8); o.high = run(1.2);
+    o.pctSave = (1 - i.old / i.nw) * 100;
+    return o;
+  }
+  window.__payCalc = payCalc;
+  var payOpts = Object.keys(PAY).map(function (k) { return '<option value="' + k + '">' + PAY[k].n + '</option>'; }).join('');
+  addView('pay',
+    '<div class="card"><h3>Efficiency upgrade payback</h3><p class="note" style="margin:0 0 10px;">Does a more efficient unit pay for itself in energy? Type the numbers from the nameplate, the bills and the quote. Nothing is saved. The efficiencies below are typical examples: replace them with the real ones.</p>' +
+    '<div class="row"><label>What is being replaced<select id="pay-type">' + payOpts + '</select></label></div>' +
+    '<div class="row" style="margin-top:8px;"><label><span id="pay-ml">Old efficiency</span><input id="pay-old" type="number" inputmode="decimal" step="any"></label><label><span id="pay-mn">New efficiency</span><input id="pay-new" type="number" inputmode="decimal" step="any"></label></div>' +
+    '<div class="row" style="margin-top:8px;"><label>Yearly energy cost of this equipment now ($)<input id="pay-cost" type="number" inputmode="decimal" placeholder="e.g. 1200"></label></div>' +
+    '<div class="row" style="margin-top:8px;"><label><span id="pay-ul">Or: yearly use</span><input id="pay-use" type="number" inputmode="decimal" step="any" placeholder="optional"></label><label><span id="pay-pl">Price per unit ($)</span><input id="pay-unit" type="number" inputmode="decimal" step="any" placeholder="optional"></label></div>' +
+    '<div class="row" style="margin-top:8px;"><label>Installed price of the new equipment ($)<input id="pay-price" type="number" inputmode="decimal" placeholder="e.g. 6500"></label><label>Rebates and tax credits ($)<input id="pay-reb" type="number" inputmode="decimal" placeholder="0"></label></div>' +
+    '<div class="row" style="margin-top:8px;"><label>Maintenance saved per year ($)<input id="pay-maint" type="number" inputmode="decimal" placeholder="0"></label><label>Energy price rise per year (%)<input id="pay-rise" type="number" inputmode="decimal" step="any" value="2"></label><label>Years the new unit should last<input id="pay-life" type="number" inputmode="decimal"></label></div>' +
+    '</div><div id="pay-out"></div>' +
+    '<div class="card"><h4 style="margin-top:0;">What this does and does not count</h4><ul class="note" style="margin:0;padding-left:18px;line-height:1.55;">' +
+    '<li>The saving is the yearly cost times (1 minus old efficiency divided by new efficiency). It assumes the same fuel and the same heating, cooling or hot water use.</li>' +
+    '<li>It does not count comfort, quieter running, safety, or a unit that is already failing. If the old unit has to be replaced anyway, the better question is the extra cost of the efficient model over a standard one.</li>' +
+    '<li>Use the same rating on both sides. SEER2 numbers read lower than old SEER numbers for the same equipment.</li>' +
+    '<li>The price rise is an assumption you can change. The 20% rows show how the answer moves if energy prices differ.</li></ul></div>');
+  function payFill() {
+    var k = $('pay-type').value, p = PAY[k];
+    $('pay-old').value = p.o; $('pay-new').value = p.w; $('pay-life').value = p.life;
+    $('pay-ml').textContent = 'Old ' + p.m; $('pay-mn').textContent = 'New ' + p.m;
+    $('pay-ul').textContent = 'Or: yearly use (' + p.unit + ')'; $('pay-pl').textContent = 'Price per ' + (p.unit === 'therms' ? 'therm' : 'kWh') + ' ($)';
+    payRun();
+  }
+  function payRun() {
+    var k = $('pay-type').value, p = PAY[k], out = $('pay-out');
+    var cost = num('pay-cost'), use = num('pay-use'), pr = num('pay-unit');
+    if ((cost === null || cost <= 0) && use > 0 && pr > 0) cost = use * pr;
+    var r = payCalc({ old: num('pay-old'), nw: num('pay-new'), cost: cost, price: num('pay-price'), rebate: num('pay-reb') || 0, maint: num('pay-maint') || 0, rise: num('pay-rise') || 0, life: num('pay-life') });
+    if (!r.ok) { out.innerHTML = '<div class="card"><p class="note" style="margin:0;">' + esc(r.why) + '</p></div>'; return; }
+    function yrs(v) { return v === null ? 'beyond ' + r.life + ' years' : (Math.round(v * 10) / 10) + ' years'; }
+    var pb = r.base.pay, h = '<div class="card px-res"><h3>Result</h3>';
+    h += '<div class="px-big">' + (pb === null ? 'Does not pay back' : 'About ' + yrs(pb)) + '</div>';
+    h += '<p class="note" style="margin:4px 0 10px;">' + (pb === null ? 'on energy savings alone within ' + r.life + ' years' : 'to earn back the net cost from energy savings, with prices rising ' + (num('pay-rise') || 0) + '% a year') + '</p>';
+    h += '<table class="t"><tr><td>Efficiency gain (energy used)</td><td>' + Math.round(r.pctSave) + '% less</td></tr>' +
+      '<tr><td>Saving in year 1</td><td>' + usd(r.yr1) + '</td></tr>' +
+      '<tr><td>Net cost after rebates</td><td>' + usd(r.net) + '</td></tr>' +
+      '<tr><td>Simple payback (no price rise)</td><td>' + (r.simple === null ? 'none' : yrs(r.simple)) + '</td></tr>' +
+      '<tr><td>Savings over ' + r.life + ' years</td><td>' + usd(r.base.total) + '</td></tr>' +
+      '<tr><th>Savings minus net cost</th><th>' + usd(r.base.netGain) + '</th></tr></table>';
+    h += '<h4>If energy prices are different</h4><table class="t"><tr><th></th><th>Payback</th><th>Over ' + r.life + ' yrs</th></tr>' +
+      '<tr><td>20% lower</td><td>' + (r.low.pay === null ? 'none' : yrs(r.low.pay)) + '</td><td>' + usd(r.low.netGain) + '</td></tr>' +
+      '<tr><td>As entered</td><td>' + (r.base.pay === null ? 'none' : yrs(r.base.pay)) + '</td><td>' + usd(r.base.netGain) + '</td></tr>' +
+      '<tr><td>20% higher</td><td>' + (r.high.pay === null ? 'none' : yrs(r.high.pay)) + '</td><td>' + usd(r.high.netGain) + '</td></tr></table>';
+    if (pb === null) h += '<div class="flag warn">On energy alone this upgrade does not earn back its cost during the equipment life. It can still make sense for comfort, for safety, or because the old unit is at the end of its life. In that case compare only the extra cost of the efficient model.</div>';
+    else if (pb < r.life * 0.5) h += '<div class="flag ok">Pays back in less than half of the equipment life, which is a strong case on energy alone.</div>';
+    else h += '<div class="flag warn">Pays back, but takes more than half of the equipment life. The case depends on energy prices and how long the equipment really lasts.</div>';
+    h += '</div>';
+    out.innerHTML = h;
+    if (lang === 'es') { /* results are English only */ }
+  }
+  $('pay-type').addEventListener('change', payFill);
+  ['pay-old', 'pay-new', 'pay-cost', 'pay-use', 'pay-unit', 'pay-price', 'pay-reb', 'pay-maint', 'pay-rise', 'pay-life'].forEach(function (id) { $(id).addEventListener('input', payRun); });
+  payFill();
+
+  // =====================================================================
+  // 12. SPANISH
+  // =====================================================================
+  var lang = 'en';
+  try { lang = localStorage.getItem('jdk_tt_lang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  var swapped = [];
+  function trTree(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (nd) {
+      var t = nd.nodeValue, k = t.trim(); if (!k) return;
+      var v = ES[k]; if (v === undefined) return;
+      var at = t.indexOf(k);
+      swapped.push({ n: nd, o: t }); nd.nodeValue = t.slice(0, at) + v + t.slice(at + k.length);
+    });
+  }
+  function restoreAll() { swapped.forEach(function (s) { if (s.n.isConnected || true) s.n.nodeValue = s.o; }); swapped = []; }
+  function trPlaceholder() { var q = $('hs-q'); if (!q) return; if (lang === 'es') { if (!q.hasAttribute('data-ph-en')) q.setAttribute('data-ph-en', q.placeholder); q.placeholder = ES[q.getAttribute('data-ph-en')] || q.placeholder; } else if (q.hasAttribute('data-ph-en')) { q.placeholder = q.getAttribute('data-ph-en'); q.removeAttribute('data-ph-en'); } }
+  function applyLang() {
+    document.documentElement.classList.toggle('es-on', lang === 'es');
+    document.documentElement.setAttribute('lang', lang);
+    var b = $('lang-btn'); if (b) { b.textContent = lang === 'es' ? 'EN' : 'ES'; b.setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a espa\u00f1ol'); }
+    swapped = swapped.filter(function (s) { return s.n.isConnected; });
+    restoreAll();
+    if (lang === 'es') { trTree($('app-head')); var av = document.querySelector('.view.on'); if (av) trTree(av); if (cxEl) trTree(cxEl); }
+    trPlaceholder();
+  }
+  var head = $('app-head');
+  var lb = document.createElement('button'); lb.id = 'lang-btn'; lb.type = 'button'; lb.textContent = 'ES'; head.appendChild(lb);
+  var nt = document.createElement('div'); nt.id = 'lang-note'; nt.className = 'warnbox';
+  nt.textContent = 'Espa\u00f1ol parcial: los men\u00fas, las tarjetas para el cliente, el glosario y el libro de frases est\u00e1n en espa\u00f1ol. Las gu\u00edas, los diagramas y las calculadoras siguen en ingl\u00e9s.';
+  var hv = $('v-home'); if (hv) hv.insertBefore(nt, hv.firstChild);
+  lb.addEventListener('click', function () {
+    lang = lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('jdk_tt_lang', lang); } catch (e) {}
+    applyLang(); say(lang === 'es' ? 'Espa\u00f1ol' : 'English');
+  });
+  function explEs(x) { return '<h2>' + esc(x.t) + '</h2><h4>Qu\u00e9 est\u00e1 pasando</h4><p>' + esc(x.what) + '</p><h4>Por qu\u00e9 importa</h4><ul>' + x.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul><h4>Sus opciones</h4><p>' + esc(x.fix) + '</p>'; }
+  document.addEventListener('click', function (e) {
+    if (lang !== 'es') return;
+    var b = e.target.closest ? e.target.closest('[data-ex]') : null; if (!b) return;
+    var x = EXPL_ES[+b.getAttribute('data-ex')]; if (!x) return;
+    e.stopPropagation(); e.preventDefault(); showCx(x.t, explEs(x));
+  }, true);
+
+  // ---------- view changes ----------
+  var cur = 'home', prevShow = window.__onShow;
+  window.__onShow = function (n) {
+    if (prevShow) prevShow(n);
+    if ((n === 'lvl' || n === 'gls' || n === 'pay')) { if (cur === 'more' || cur === 'cust') window.__from = cur; }
+    if (n === 'more') window.__from = null;
+    if (n !== 'lvl' && LV.on) lvStop();
+    cur = n;
+    if (lang === 'es') { trTree($('app-head')); var av = document.querySelector('.view.on'); if (av) trTree(av); }
+  };
+  window.__lang = { get: function () { return lang; }, es: ES };
+  applyLang();
+})();
+</script><!--JDK-FIELD-END-->
 </body>
 </html>
